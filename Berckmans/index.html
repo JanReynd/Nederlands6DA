@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binnendoor naar Berckmans · literair traject 3de graad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16130f;--paper:#e7dfcd;--paper2:#f2ecdf;--sheet:#faf6ec;--rust:#b3261e;--rust-d:#7d1a14;--nic:#d9a31f;--grey:#6b655a;--ok:#2f6b3a;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --head:'Archivo Black','Arial Black',Impact,sans-serif;
+  --body:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --type:'Special Elite','Courier New',monospace;
+  --mono:'IBM Plex Mono',Consolas,'Courier New',monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#cbc2ae;color:var(--ink);font:16px/1.65 var(--body);}
+body::before{content:"";position:fixed;inset:0;background-image:var(--noise);opacity:.32;pointer-events:none;z-index:900;mix-blend-mode:multiply}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:899;background:
+  repeating-linear-gradient(93deg,transparent 0 230px,rgba(22,19,15,.05) 230px 231px,transparent 231px 610px),
+  repeating-linear-gradient(-87deg,transparent 0 410px,rgba(22,19,15,.04) 410px 411px,transparent 411px 900px);}
+a{color:var(--rust)}
+h1,h2,h3,h4{font-family:var(--head);font-weight:400;letter-spacing:.2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ===== header ===== */
+header.top{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--paper2);border-bottom:4px solid var(--rust);}
+header.top::before{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.18;pointer-events:none}
+.topin{max-width:1260px;margin:0 auto;padding:10px 22px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;position:relative}
+.logo{font-family:var(--head);font-size:1.25rem;line-height:1;text-transform:uppercase;white-space:nowrap}
+.logo span{background:var(--rust);color:var(--paper2);padding:2px 7px;display:inline-block;transform:rotate(-2deg)}
+.logo small{display:block;font:500 .66rem/1.4 var(--mono);letter-spacing:2px;opacity:.75;margin-top:6px}
+.road{position:relative;height:44px}
+.road .lbl{position:absolute;top:0;left:0;font:500 .68rem var(--mono);letter-spacing:2px;text-transform:uppercase;opacity:.85}
+.road .lane{position:absolute;left:0;right:46px;bottom:9px;border-top:3px dashed rgba(242,236,223,.55)}
+.road .fill{position:absolute;left:0;bottom:7px;height:7px;background:var(--nic);width:0;transition:width .6s cubic-bezier(.3,1.4,.5,1);box-shadow:0 0 0 1px var(--ink)}
+.road .bike{position:absolute;bottom:4px;left:0;width:44px;height:30px;transition:left .6s cubic-bezier(.3,1.4,.5,1);transform:translateX(-22px)}
+.road .flag{position:absolute;right:0;bottom:2px;font:400 .7rem var(--head);background:var(--paper2);color:var(--ink);padding:2px 5px;transform:rotate(3deg)}
+.who{font:400 .95rem var(--type);text-align:right;white-space:nowrap}
+.who b{display:block;font:400 1.4rem var(--head);color:var(--nic)}
+
+/* ===== layout ===== */
+.wrap{max-width:1260px;margin:0 auto;padding:26px 22px 80px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:34px;align-items:start}
+nav.side{position:sticky;top:96px;max-height:calc(100vh - 110px);overflow-y:auto;scrollbar-width:thin}
+.inlay{background:var(--ink);color:var(--paper2);padding:16px 14px 14px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--rust);position:relative}
+.inlay::before{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.2;pointer-events:none}
+.inlay h2{margin:0 0 8px;font-size:1rem;color:var(--nic);text-transform:uppercase;letter-spacing:1px}
+.inlay .side-lbl{font:500 .66rem var(--mono);letter-spacing:3px;opacity:.6;margin:12px 0 4px;text-transform:uppercase}
+.inlay ol{list-style:none;margin:0;padding:0}
+.inlay li button{all:unset;cursor:pointer;display:grid;grid-template-columns:30px 1fr 22px;gap:6px;align-items:center;width:100%;padding:7px 6px;border-bottom:1px dashed rgba(242,236,223,.18);font:400 .9rem var(--body);box-sizing:border-box}
+.inlay li button .n{font:400 .95rem var(--head);color:var(--rust);filter:brightness(1.45)}
+.inlay li button .mini{display:block;height:3px;background:rgba(242,236,223,.15);margin-top:4px}
+.inlay li button .mini i{display:block;height:3px;background:var(--nic);width:0}
+.inlay li button .ck{font:400 .8rem var(--head);color:var(--nic);text-align:right}
+.inlay li button:hover,.inlay li button:focus-visible{background:rgba(242,236,223,.08)}
+.inlay li button.on{background:var(--nic);color:var(--ink)}
+.inlay li button.on .n{color:var(--ink);filter:none}
+.inlay li button.on .mini i{background:var(--ink)}
+.inlay .sb{margin-top:14px;border:2px solid var(--nic);padding:10px;font:400 .85rem/1.9 var(--type)}
+.inlay .sb div{display:flex;justify-content:space-between;gap:8px}
+.inlay .sb .tt{font:400 .8rem var(--head);color:var(--nic);letter-spacing:1px}
+
+/* ===== tracks ===== */
+.track{display:none}
+.track.on{display:block;animation:drop .35s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.thead{position:relative;margin:0 0 18px;padding-top:4px}
+.tnum{font:400 5.6rem/0.8 var(--head);color:transparent;-webkit-text-stroke:2px var(--ink);position:absolute;right:0;top:-6px;opacity:.85;pointer-events:none}
+.side-tag{font:500 .72rem var(--mono);letter-spacing:3px;text-transform:uppercase;background:var(--ink);color:var(--paper2);display:inline-block;padding:3px 9px;transform:rotate(-1.5deg)}
+.thead h2{font-size:clamp(2rem,4.6vw,3.4rem);line-height:.95;text-transform:uppercase;margin:12px 0 10px;max-width:80%}
+.thead h2 .hl{background:var(--nic);padding:0 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.thead h2 .hr{background:var(--rust);color:var(--paper2);padding:0 6px}
+.lead{font-size:1.06rem;max-width:62ch}
+.lpd{display:inline-block;font:500 .72rem var(--mono);border:1.5px solid var(--ink);padding:1px 7px;margin:2px 4px 2px 0;background:var(--paper2)}
+
+/* paper blocks */
+.paper,.q,.ex{position:relative;background:linear-gradient(rgba(242,236,223,.9),rgba(242,236,223,.9)),var(--noise);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:20px 22px;margin:28px 0}
+.q:nth-of-type(3n+1){transform:rotate(-.22deg)}
+.q:nth-of-type(3n+2){transform:rotate(.18deg)}
+.tape::before{content:"";position:absolute;top:-13px;left:34px;width:96px;height:26px;background:rgba(217,163,31,.62);transform:rotate(-5deg);border-left:3px dotted rgba(22,19,15,.12);border-right:3px dotted rgba(22,19,15,.12)}
+.tape.r::before{left:auto;right:40px;transform:rotate(4deg);background:rgba(242,236,223,.75)}
+.q h3,.ex h3{display:inline-block;margin:0 0 12px;font-size:1rem;text-transform:uppercase;background:var(--ink);color:var(--paper2);padding:4px 11px;transform:rotate(-1deg)}
+.q h3 .qn,.ex h3 .qn{color:var(--nic);margin-right:6px}
+.q .done-stamp{display:none;position:absolute;right:14px;top:12px;font:400 .78rem var(--head);color:var(--rust);border:3px solid var(--rust);padding:1px 8px;transform:rotate(7deg);opacity:.85;letter-spacing:1px;-webkit-mask-image:var(--noise);mask-image:var(--noise);-webkit-mask-size:120px;mask-size:120px}
+.q.done .done-stamp{display:block}
+.q p,.ex p{margin:.4em 0 .7em}
+.hint{font-size:.9rem;color:var(--grey);font-style:italic}
+label.fl{display:block;font-weight:600;margin:14px 0 5px}
+textarea,input[type=text],select{width:100%;font:15px/28px var(--mono);color:var(--ink);border:2px solid var(--ink);border-radius:0;padding:0 10px;background:repeating-linear-gradient(var(--sheet) 0 27px,#ddd2bc 27px 28px);outline:none}
+textarea{min-height:88px;resize:vertical;padding-top:0}
+input[type=text],select{height:40px;line-height:36px;background:var(--sheet)}
+textarea:focus,input[type=text]:focus,select:focus{box-shadow:4px 4px 0 var(--nic);border-color:var(--ink)}
+.wc{font:500 .78rem var(--mono);text-align:right;margin-top:4px;color:var(--grey)}
+.wc.okc{color:var(--ok)}
+.btn{font:400 .82rem var(--head);text-transform:uppercase;letter-spacing:.6px;background:var(--ink);color:var(--paper2);border:2px solid var(--ink);padding:10px 16px;box-shadow:4px 4px 0 var(--rust);cursor:pointer;display:inline-flex;gap:8px;align-items:center;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rust)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--rust)}
+.btn.alt{background:var(--nic);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.btnrow{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.err{color:var(--rust);font:500 .85rem var(--mono);margin-top:6px;min-height:1em}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:20px;border-top:3px dashed var(--ink)}
+
+/* hero */
+.hero{background:radial-gradient(rgba(242,236,223,.13) 1.1px,transparent 1.6px) 0 0/7px 7px,var(--ink);color:var(--paper2);padding:38px 34px 34px;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--rust);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.25;pointer-events:none}
+.ransom{font:400 clamp(2.4rem,7vw,5rem)/1 var(--head);text-transform:uppercase;margin:0 0 18px}
+.ransom span{display:inline-block;padding:0 .12em;margin:.04em .02em}
+.c1{background:var(--paper2);color:var(--ink);transform:rotate(-2deg)}
+.c2{background:var(--nic);color:var(--ink);transform:rotate(1.5deg)}
+.c3{background:var(--rust);color:var(--paper2);transform:rotate(-1deg)}
+.c4{border:3px solid var(--paper2);transform:rotate(2deg)}
+.c5{font-family:var(--type);text-transform:lowercase;transform:rotate(-3deg)}
+.hero .lead{color:var(--paper)}
+.hero .quote{font:400 1.05rem/1.5 var(--type);border-left:4px solid var(--nic);padding-left:14px;margin:20px 0;max-width:52ch;color:var(--nic)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+
+/* info */
+.timeline{position:relative;margin:10px 0 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;border-left:4px solid var(--ink)}
+.tl{position:relative;margin:0 0 18px}
+.tl::before{content:"";position:absolute;left:-26px;top:7px;width:14px;height:14px;background:var(--rust);border:2px solid var(--ink)}
+.tl .yr{font:400 1rem var(--head);background:var(--nic);padding:1px 8px;display:inline-block;transform:rotate(-1.5deg);margin-bottom:3px}
+.kcard{background:var(--sheet);border:2px solid var(--ink);padding:14px 14px 12px;position:relative;box-shadow:4px 4px 0 var(--ink)}
+.kcard:nth-child(odd){transform:rotate(-.6deg)}
+.kcard:nth-child(even){transform:rotate(.5deg)}
+.kcard h4{margin:0 0 6px;text-transform:uppercase;font-size:.92rem}
+.kcard .ix{position:absolute;top:-12px;right:-8px;font:400 .85rem var(--head);background:var(--rust);color:var(--paper2);width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--ink)}
+.kcard p{margin:0;font-size:.93rem}
+.kcard em{font-family:var(--type);font-style:normal;background:rgba(217,163,31,.3)}
+.linkcard{display:block;text-decoration:none;color:var(--ink);background:var(--sheet);border:2px solid var(--ink);padding:16px;box-shadow:5px 5px 0 var(--rust);position:relative;transition:transform .15s}
+.linkcard:hover{transform:translate(-2px,-3px) rotate(-.5deg)}
+.linkcard b{font:400 1.05rem var(--head);text-transform:uppercase;display:block}
+.linkcard small{font:500 .74rem var(--mono);color:var(--grey);word-break:break-all}
+.linkcard .go{position:absolute;right:12px;top:12px;font:400 1.3rem var(--head);color:var(--rust)}
+.factbox{background:var(--ink);color:var(--paper2);padding:16px 18px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--nic);font-size:.95rem}
+.factbox b{color:var(--nic);font-family:var(--head);font-weight:400;text-transform:uppercase}
+
+/* stories */
+.storybox{position:relative;margin:30px 0}
+.letter{background:repeating-linear-gradient(var(--sheet) 0 29px,#d9e1e6 29px 30px);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:44px 34px 40px 74px;font:400 1.04rem/30px var(--type);position:relative}
+.letter::before{content:"";position:absolute;left:56px;top:0;bottom:0;border-left:2px solid rgba(179,38,30,.55)}
+.letter p{margin:0 0 30px}
+.letter .stamp{position:absolute;right:20px;top:18px}
+.stamp{font:400 .8rem var(--head);color:var(--rust);border:3px solid var(--rust);padding:3px 10px;transform:rotate(6deg);letter-spacing:1px;text-transform:uppercase;-webkit-mask-image:var(--noise);mask-image:var(--noise);-webkit-mask-size:140px;mask-size:140px;display:inline-block;background:transparent}
+.storytitle{font:400 clamp(1.5rem,3vw,2.2rem)/1.05 var(--head);text-transform:uppercase;margin:0 0 4px}
+.byline{font:500 .8rem var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--grey)}
+.frags{background:var(--sheet);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:26px 28px}
+.frag{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:2px dashed rgba(22,19,15,.25);scroll-margin-top:110px}
+.frag:last-child{border-bottom:0}
+.fnum{font:400 1.5rem/1 var(--head);color:var(--rust);text-align:right;padding-top:4px}
+.ftext p{margin:0 0 .7em}
+.frag.verse .ftext{font-family:var(--type);border-left:4px solid var(--nic);padding-left:14px}
+.frag.verse .ftext p{margin:0}
+.frag.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%{background:rgba(217,163,31,.55)}100%{background:transparent}}
+.dedic{font:400 .95rem var(--type);color:var(--grey);margin:6px 0 18px}
+.warn{border:2px dashed var(--rust);background:rgba(179,38,30,.07);padding:14px 16px;margin:18px 0;font-size:.95rem}
+.warn b{font-family:var(--head);font-weight:400;color:var(--rust);text-transform:uppercase;letter-spacing:.5px}
+.media{position:relative;width:100%;aspect-ratio:16/9;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:#000}
+.media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.audio iframe{width:100%;height:166px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);display:block}
+
+/* tables */
+table.t{width:100%;border-collapse:collapse;margin:10px 0;font-size:.93rem}
+table.t th,table.t td{border:2px solid var(--ink);padding:8px;vertical-align:top;text-align:left}
+table.t th{background:var(--ink);color:var(--paper2);font:400 .8rem var(--head);text-transform:uppercase;letter-spacing:.4px}
+table.t td textarea{min-height:70px}
+.tscroll{overflow-x:auto}
+table.rub td{font-size:.82rem;cursor:pointer;min-width:120px}
+table.rub td.crit{cursor:default;font-weight:600;background:var(--paper);min-width:150px}
+table.rub td label{display:block;cursor:pointer}
+table.rub td input{margin-right:6px}
+table.rub td:has(input:checked){background:var(--nic);box-shadow:inset 0 0 0 3px var(--ink)}
+.slider{margin:18px 0 8px}
+.slider .ends{display:flex;justify-content:space-between;font:500 .82rem var(--mono)}
+input[type=range]{width:100%;accent-color:var(--rust);height:26px}
+.stell{border:2px solid var(--ink);background:var(--sheet);padding:10px 12px;margin:10px 0}
+.stell>label{display:flex;gap:10px;font-weight:600;cursor:pointer}
+.stell .open{display:none;margin-top:8px}
+.stell.on{box-shadow:5px 5px 0 var(--nic)}
+.stell.on .open{display:block}
+.choice{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 6px}
+.choice label{border:2px solid var(--ink);padding:9px 14px;cursor:pointer;background:var(--sheet);font-weight:600}
+.choice label:has(input:checked){background:var(--ink);color:var(--paper2);box-shadow:4px 4px 0 var(--rust)}
+.choice input{margin-right:6px;accent-color:var(--rust)}
+.ckl{list-style:none;padding:0;margin:8px 0}
+.ckl li{padding:5px 0;border-bottom:1px dashed rgba(22,19,15,.25)}
+.ckl label{display:flex;gap:10px;cursor:pointer}
+.ckl input{accent-color:var(--rust);width:18px;height:18px;flex:none;margin-top:3px}
+.toolrow{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed rgba(22,19,15,.25)}
+.toolrow .n{font:400 1.1rem var(--head);color:var(--rust)}
+.grp-info{display:none;background:var(--ink);color:var(--paper2);padding:12px 14px;margin:10px 0;font-size:.95rem}
+.grp-info.on{display:block}
+.grp-info a{color:var(--nic);font-family:var(--head);text-decoration:none;margin-right:6px}
+.chopt{display:none}
+.chopt.on{display:block}
+.versions{font:400 .85rem var(--mono);margin-top:10px}
+.versions details{border:1px dashed var(--ink);padding:6px 10px;margin:6px 0;background:var(--sheet)}
+.versions pre{white-space:pre-wrap;font:inherit;margin:6px 0 0}
+details.guide{border:2px solid var(--ink);background:var(--sheet);margin:8px 0;padding:8px 12px}
+details.guide summary{cursor:pointer;font-weight:600}
+.callout{background:var(--nic);border:2px solid var(--ink);padding:12px 14px;margin:14px 0;box-shadow:4px 4px 0 var(--ink);font-weight:600}
+.quote2{font:400 1rem/1.6 var(--type);background:var(--sheet);border:2px solid var(--ink);padding:12px 14px}
+
+/* exercises */
+.ex .exbar{font:500 .7rem var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--rust);margin-bottom:6px}
+.ex ol.items{list-style:none;padding:0;margin:10px 0;counter-reset:it}
+.ex ol.items>li{counter-increment:it;padding:10px 12px 10px 44px;border:2px solid transparent;border-bottom:1px dashed rgba(22,19,15,.25);position:relative;transition:background .2s}
+.ex ol.items>li::before{content:counter(it);position:absolute;left:8px;top:10px;font:400 .95rem var(--head);background:var(--ink);color:var(--paper2);width:26px;height:26px;display:grid;place-items:center}
+.ex ol.items>li.ok{background:rgba(47,107,58,.13);border-left:6px solid var(--ok)}
+.ex ol.items>li.bad{background:rgba(179,38,30,.09);border-left:6px solid var(--rust)}
+.ex ol.items>li.ok::after{content:"✓";position:absolute;right:10px;top:8px;font:400 1.2rem var(--head);color:var(--ok)}
+.ex ol.items>li.bad::after{content:"✗";position:absolute;right:10px;top:8px;font:400 1.2rem var(--head);color:var(--rust)}
+.ex .gap{display:inline-block;width:auto;min-width:170px;max-width:100%;height:34px;margin:0 4px;vertical-align:middle}
+.ex .row-sel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:center}
+.ex .mcq{font-weight:600;margin-bottom:6px;padding-right:24px}
+.ex .mco label{display:flex;gap:9px;padding:4px 6px;cursor:pointer;align-items:flex-start}
+.ex .mco label:hover{background:rgba(217,163,31,.2)}
+.ex .mco input{accent-color:var(--rust);margin-top:5px;flex:none}
+.ex .sol{display:none;margin-top:6px;font:500 .86rem var(--mono);color:var(--ok);background:rgba(47,107,58,.08);padding:4px 8px}
+.ex.revealed .sol{display:block}
+.ex .fb{display:none;margin-top:6px;font-size:.9rem;font-style:italic}
+.ex.revealed .fb{display:block}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px;padding:10px;border:2px dashed var(--ink);background:rgba(217,163,31,.15)}
+.chip{font:500 .85rem var(--mono);border:2px solid var(--ink);background:var(--nic);padding:3px 10px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.chip:nth-child(3n){transform:rotate(-2deg)}.chip:nth-child(3n+1){transform:rotate(1.5deg)}
+.chip:hover{background:var(--paper2)}
+.exscore{font:400 1.1rem var(--head);margin-left:auto}
+.exscore b{background:var(--ink);color:var(--nic);padding:3px 10px}
+.exmsg{font:500 .85rem var(--mono);color:var(--rust)}
+
+/* scoreboard final */
+.board{background:var(--ink);color:var(--paper2);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--nic);padding:22px;position:relative}
+.board::before{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.2;pointer-events:none}
+.board table{width:100%;border-collapse:collapse;font:400 .98rem var(--type);position:relative}
+.board th{font:400 .78rem var(--head);color:var(--nic);text-align:left;border-bottom:2px solid var(--nic);padding:6px 4px;text-transform:uppercase;letter-spacing:1px}
+.board td{padding:7px 4px;border-bottom:1px dashed rgba(242,236,223,.25)}
+.board tfoot td{font:400 1.1rem var(--head);color:var(--nic);border-bottom:0;padding-top:12px}
+.bigpct{font:400 4rem/1 var(--head);color:var(--nic)}
+.bar{height:12px;background:rgba(242,236,223,.15);margin-top:3px}
+.bar i{display:block;height:12px;background:var(--nic)}
+
+#report{display:none}
+footer.foot{text-align:center;font:500 .75rem var(--mono);letter-spacing:2px;color:var(--grey);padding:0 20px 40px;text-transform:uppercase}
+
+@media (max-width:960px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:20px;padding:18px 14px 70px}
+  nav.side{position:static;max-height:none;overflow:visible}
+  .inlay{display:flex;gap:4px;overflow-x:auto;padding:8px}
+  .inlay h2,.inlay .side-lbl,.inlay .sb{display:none}
+  .inlay ol{display:contents}
+  .inlay li{flex:0 0 168px;list-style:none}
+  .hero{padding:26px 18px}
+  .paper,.q,.ex{padding:16px 14px}
+  .q:nth-of-type(n){transform:none}
+  .topin{grid-template-columns:1fr auto}
+  .road{grid-column:1/-1;order:3}
+  .tnum{font-size:3.6rem}
+  .thead h2{max-width:100%}
+  .letter{padding:40px 18px 30px 40px}.letter::before{left:28px}
+  .frag{grid-template-columns:50px minmax(0,1fr)}
+  .ex .row-sel,.toolrow{grid-template-columns:1fr}
+}
+@media print{
+  @page{margin:16mm 14mm}
+  body{background:#fff!important;font-size:11pt}
+  body::before,body::after{display:none!important}
+  body>*:not(#report){display:none!important}
+  #report{display:block!important;color:#000;font-family:Georgia,'Times New Roman',serif}
+  #report h1{font-family:var(--head);font-size:20pt;margin:0 0 4pt;text-transform:uppercase}
+  #report h2{font-family:var(--head);font-size:13pt;border-bottom:2px solid #000;padding-bottom:3pt;margin:18pt 0 6pt;text-transform:uppercase;page-break-after:avoid}
+  #report h3{font-family:Arial,sans-serif;font-weight:700;font-size:10.5pt;margin:10pt 0 3pt;page-break-after:avoid}
+  #report .ans{border-left:3px solid #999;padding:2pt 0 2pt 8pt;margin:2pt 0 5pt;white-space:pre-wrap;page-break-inside:avoid}
+  #report .lab{font-family:Arial,sans-serif;font-size:9pt;color:#444;margin-top:4pt}
+  #report .empty{color:#999;font-style:italic}
+  #report table{border-collapse:collapse;width:100%;font-size:9.5pt;margin:6pt 0}
+  #report td,#report th{border:1px solid #555;padding:3pt 5pt;text-align:left;vertical-align:top}
+  #report .meta{font-family:Arial,sans-serif;font-size:10pt}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topin">
+    <div class="logo">J.M.H. <span>Berckmans</span><small>literair traject · 3de graad</small></div>
+    <div class="road" aria-label="Voortgang">
+      <div class="lbl">Binnendoor naar Beverlo · <span id="pctTxt">0%</span></div>
+      <div class="lane"></div>
+      <div class="fill" id="roadFill"></div>
+      <svg class="bike" id="bike" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="#f2ecdf" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="28" r="10"/><circle cx="51" cy="28" r="10"/><path d="M13 28 L24 12 L44 12 L51 28 M24 12 L31 28 L44 12 M31 28 L13 28"/><path d="M21 7 L28 7 M44 12 L42 5 L48 4"/></g><circle cx="31" cy="28" r="2.6" fill="#d9a31f"/></svg>
+      <div class="flag">BEVERLO</div>
+    </div>
+    <div class="who"><span id="hdrName">— naamloos —</span><b id="hdrPct">0%</b></div>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="side" aria-label="Tracklist">
+  <div class="inlay">
+    <h2>Tracklist</h2>
+    <div class="side-lbl">Intro</div>
+    <ol><li><button data-go="t0"><span class="n">00</span><span>Start<span class="mini"><i></i></span></span><span class="ck"></span></button></li></ol>
+    <div class="side-lbl">Kant A</div>
+    <ol>
+      <li><button data-go="t1"><span class="n">01</span><span>Wie is J.M.H.?<span class="mini"><i></i></span></span><span class="ck"></span></button></li>
+      <li><button data-go="t2"><span class="n">02</span><span>Binnendoor naar Beverlo<span class="mini"><i></i></span></span><span class="ck"></span></button></li>
+      <li><button data-go="t3"><span class="n">03</span><span>Met Jan in de metropool<span class="mini"><i></i></span></span><span class="ck"></span></button></li>
+    </ol>
+    <div class="side-lbl">Kant B</div>
+    <ol>
+      <li><button data-go="t4"><span class="n">04</span><span>De stem nabouwen<span class="mini"><i></i></span></span><span class="ck"></span></button></li>
+      <li><button data-go="t5"><span class="n">05</span><span>Oefenzone<span class="mini"><i></i></span></span><span class="ck"></span></button></li>
+      <li><button data-go="t6"><span class="n">06</span><span>Exit-ticket<span class="mini"><i></i></span></span><span class="ck"></span></button></li>
+    </ol>
+    <div class="side-lbl">Outro</div>
+    <ol>
+      <li><button data-go="t7"><span class="n">07</span><span>Scorebord &amp; pdf</span><span class="ck"></span></button></li>
+      <li><button data-go="t8"><span class="n">LK</span><span>Voor de leraar</span><span class="ck"></span></button></li>
+    </ol>
+    <div class="sb" id="miniBoard"><div class="tt">SCOREBORD</div></div>
+  </div>
+</nav>
+
+<main>
+<!-- ================= T0 START ================= -->
+<section class="track" id="t0" data-title="00 · Start">
+  <div class="hero">
+    <div class="ransom"><span class="c1">Binnen</span><span class="c2">door</span> <span class="c5">naar</span> <span class="c3">Berck</span><span class="c4">mans</span></div>
+    <p class="lead">Een fanzine-traject over één van de meest eigenzinnige stemmen uit de Vlaamse literatuur. Je leest twee kortverhalen, ontdekt wie de schrijver was, oefent woordenschat en stijlmiddelen en schrijft daarna zelf een tekst in zijn stijl.</p>
+    <div class="quote">"een fiets een fiets een fiets een fiets een fiets"</div>
+  </div>
+
+  <div class="q tape" data-id="start" data-title="Wie speelt deze plaat af?">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">00</span>Wie speelt deze plaat af?</h3>
+    <div class="grid2">
+      <div><label class="fl" for="fNaam">Voornaam en naam</label><input type="text" id="fNaam" data-k="naam" placeholder="Lina De Smet" autocomplete="name"></div>
+      <div><label class="fl" for="fKlas">Klas</label><input type="text" id="fKlas" data-k="klas" placeholder="6 TSO-b"></div>
+    </div>
+    <div class="err" id="startErr"></div>
+    <div class="btnrow"><button class="btn" id="startBtn">▶ Start de plaat</button><span class="hint">Je werk wordt automatisch bewaard in deze browser.</span></div>
+  </div>
+
+  <div class="paper tape r">
+    <h3 style="display:inline-block;margin:0 0 10px;background:var(--rust);color:var(--paper2);padding:4px 11px;text-transform:uppercase;font-size:1rem">Na dit traject kun je …</h3>
+    <ul class="ckl" style="margin-top:0">
+      <li>… vertellen wie J.M.H. Berckmans was en wat zijn schrijven zo herkenbaar maakt.</li>
+      <li>… je eerste leesbeleving verwoorden en die onderbouwen met concrete passages.</li>
+      <li>… technieken als herhaling, opsomming, registerwissel en cirkelstructuur herkennen en hun effect uitleggen.</li>
+      <li>… met anderen in gesprek gaan over wat de verhalen zeggen over armoede, familie, ideologie en uitsluiting.</li>
+      <li>… een eigen creatieve tekst schrijven in de stijl van Berckmans en eerlijk reflecteren op je schrijfproces met AI.</li>
+    </ul>
+    <p class="hint">Zo werkt het: volg de tracks van 01 tot 07. De fiets bovenaan rijdt mee met je voortgang. Oefeningen in de Oefenzone en het Exit-ticket worden automatisch verbeterd. Op het einde exporteer je alles als pdf.</p>
+  </div>
+  <div class="pager"><span></span><button class="btn alt" data-go="t1">Track 01 ▶</button></div>
+</section>
+
+<!-- ================= T1 INFO ================= -->
+<section class="track" id="t1" data-title="01 · Wie is J.M.H. Berckmans?">
+  <div class="thead"><span class="tnum">01</span><span class="side-tag">Kant A · track 01</span>
+    <h2>Wie is <span class="hl">J.M.H.</span> <span class="hr">Berckmans</span>?</h2>
+    <p class="lead">Rocker zonder band, taalmuzikant, chroniqueur van de marge. Lees de achtergrond, en ga daarna zelf op zoek op drie websites.</p>
+    <div><span class="lpd">LPD 1</span><span class="lpd">LPD 2</span><span class="lpd">LPD 13</span><span class="lpd">LPD 14</span></div>
+  </div>
+
+  <div class="grid2" style="align-items:start">
+    <div class="paper tape">
+      <h3 style="margin-top:0;text-transform:uppercase">Tijdlijn</h3>
+      <div class="timeline">
+        <div class="tl"><span class="yr">1953</span><div>Jean-Marie Henri Berckmans wordt op 28 oktober geboren in Leopoldsburg, de garnizoensstad aan het Kamp van Beverlo. Hij groeit op in een arbeidersmilieu in de Kempen: de wereld van <i>Met Jan in de metropool</i>.</div></div>
+        <div class="tl"><span class="yr">jaren '70</span><div>Begint Germaanse filologie in Antwerpen, maar haakt snel af. Schrijft zijn eerste teksten, maakt muziek, doet performances en trekt rond met het Circus Bulderdrang.</div></div>
+        <div class="tl"><span class="yr">1977</span><div>Debuut met <i>Geschiedenis van de revolutie</i> en <i>Tranen voor Coltrane</i>, een knipoog naar jazzsaxofonist John Coltrane.</div></div>
+        <div class="tl"><span class="yr">jaren '80</span><div>Werkt jaren als verkoper, raakt in geldproblemen en belandt in de marge van Antwerpen. Hij kampt met een manisch-depressieve aandoening en verblijft geregeld in instellingen.</div></div>
+        <div class="tl"><span class="yr">1989–1990</span><div>Doorbraak via het tijdschrift <i>De Brakke Hond</i>, waar in 1990 ook <i>Binnendoor naar Beverlo</i> verschijnt. Bundels <i>Vergeet niet wat de zevenslaper zei</i> en <i>Café De Raaf nog steeds gesloten</i>.</div></div>
+        <div class="tl"><span class="yr">1993–2003</span><div><i>Het zomert in Barakstad</i>, <i>Bericht uit Klein Konstantinopel</i>, <i>Slecht nieuws voor Doctor Paf de Pierennaaier</i>, <i>Het onderzoek begint</i> (longlist Gouden Uil) en <i>As op Jazzwoensdag</i>.</div></div>
+        <div class="tl"><span class="yr">2008</span><div>Overlijdt op 31 augustus in Antwerpen. Hij is dan al een cultauteur: de Vlaamse <i>poète maudit</i>.</div></div>
+        <div class="tl"><span class="yr">2018</span><div>Chris Ceustermans publiceert de biografie <i>Schrijven in de Grauwzone</i>.</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="factbox"><b>Jean-Marie of J.M.H.?</b><br>Berckmans maakte zelf onderscheid tussen Jean-Marie, de sukkelaar die het allemaal meemaakte, en J.M.H., de schrijver die er literatuur van maakte. Zijn vertellers (zoals Pafke) lijken op hem, maar zijn het niet: houd auteur en verteller dus uit elkaar.</div>
+      <div class="factbox" style="margin-top:20px;box-shadow:5px 5px 0 var(--rust)"><b>De grauwzone</b><br>Zo noemde hij de schemerwereld waarin zijn personages leven: uitkeringstrekkers, kroegfiguren, psychiatrische patiënten, nachtmensen. Mensen aan de rand, die de samenleving liever niet ziet.</div>
+      <div class="factbox" style="margin-top:20px;background:var(--rust);box-shadow:5px 5px 0 var(--ink)"><b style="color:var(--paper2)">Rock 'n roll op papier</b><br>Berckmans wilde eigenlijk muzikant worden. Dat hoor je: hij schrijft in ritmes, refreinen en solo's, alsof hij taal als een instrument bespeelt. Later gingen zijn teksten steeds meer op jazzimprovisaties lijken.</div>
+    </div>
+  </div>
+
+  <h3 style="text-transform:uppercase;font-size:1.4rem;margin:40px 0 18px">10 kenmerken om te onthouden</h3>
+  <div class="grid3">
+    <div class="kcard"><span class="ix">1</span><h4>Taal als muziek</h4><p>Ritme, klank en tempo zijn even belangrijk als de inhoud. Lees hem hardop.</p></div>
+    <div class="kcard"><span class="ix">2</span><h4>Herhaling &amp; refrein</h4><p>Zinnen keren terug en krijgen telkens meer lading: <em>als ik een fiets had</em>.</p></div>
+    <div class="kcard"><span class="ix">3</span><h4>Opsomming &amp; stapeling</h4><p>Lange reeksen woorden die aanzwellen: <em>twee wielen en een kader en een ketting …</em></p></div>
+    <div class="kcard"><span class="ix">4</span><h4>Botsende registers</h4><p>Ambtelijke taal naast spreektaal, dialect en platte taal, vaak in één adem.</p></div>
+    <div class="kcard"><span class="ix">5</span><h4>Tragikomisch</h4><p>Je lacht, en net daardoor voel je de pijn van armoede en eenzaamheid scherper.</p></div>
+    <div class="kcard"><span class="ix">6</span><h4>Antihelden</h4><p>Hoofdpersonen uit de marge: arm, ziek, eenzaam, maar met een eigen, luide stem.</p></div>
+    <div class="kcard"><span class="ix">7</span><h4>Autobiografisch, toch fictie</h4><p>Hij put uit zijn eigen leven, maar vervormt en overdrijft het. Alter ego's nemen het woord.</p></div>
+    <div class="kcard"><span class="ix">8</span><h4>Kritiek op instellingen</h4><p>Ziekenfonds, kerk, Leger des Heils, partij: beloftes die de kleine mens weinig vooruithelpen.</p></div>
+    <div class="kcard"><span class="ix">9</span><h4>Collage &amp; sampling</h4><p>Kinderrijmpjes, schlagers, nieuws en popcultuur worden in het verhaal geknipt en geplakt.</p></div>
+    <div class="kcard"><span class="ix">10</span><h4>Eigenzinnige vorm</h4><p>Geen hoofdletters of leestekens, korte regels, oude spelling (<em>reflektoren</em>): vorm is betekenis.</p></div>
+  </div>
+
+  <h3 style="text-transform:uppercase;font-size:1.4rem;margin:44px 0 6px">Webquest: ga zelf op zoek</h3>
+  <p class="lead">Open de drie websites (ze openen in een nieuw tabblad) en beantwoord de vragen. Vind je iets niet? Schrijf dat dan eerlijk op.</p>
+  <div class="grid3" style="margin:18px 0 6px">
+    <a class="linkcard" href="https://nl.wikipedia.org/wiki/Jean-Marie_Berckmans" target="_blank" rel="noopener"><span class="go">↗</span><b>Wikipedia</b>Jean-Marie Berckmans<br><small>nl.wikipedia.org</small></a>
+    <a class="linkcard" href="https://schrijversgewijs.be/schrijvers/berckmans-j-m-h/" target="_blank" rel="noopener"><span class="go">↗</span><b>Schrijversgewijs</b>Berckmans, J.M.H.<br><small>schrijversgewijs.be</small></a>
+    <a class="linkcard" href="https://letterenhuis.be/nl/content/jmh-berckmans-hoe-een-gemankeerde-rocker-een-taalmuzikant-werd" target="_blank" rel="noopener"><span class="go">↗</span><b>Letterenhuis</b>Hoe een gemankeerde rocker een taalmuzikant werd<br><small>letterenhuis.be</small></a>
+  </div>
+
+  <div class="q" data-id="wq_wiki" data-title="Webquest · Wikipedia">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">A</span>Wikipedia</h3>
+    <label class="fl">1. Wanneer en waar werd Berckmans geboren, en wanneer en waar overleed hij?</label><textarea rows="2"></textarea>
+    <label class="fl">2. Welke bijnaam of alter ego's vind je terug? Waar komt die naam vandaan?</label><textarea rows="2"></textarea>
+    <label class="fl">3. Noteer drie titels uit zijn werk met het jaartal.</label><textarea rows="3"></textarea>
+  </div>
+  <div class="q" data-id="wq_sg" data-title="Webquest · Schrijversgewijs">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">B</span>Schrijversgewijs</h3>
+    <label class="fl">4. Welke kenmerken van zijn stijl worden genoemd? Noteer er minstens drie in je eigen woorden.</label><textarea rows="3"></textarea>
+    <label class="fl">5. Welke thema's, plaatsen of figuren keren in zijn werk terug?</label><textarea rows="3"></textarea>
+    <label class="fl">6. Kies één kenmerk en zoek er een voorbeeld van in <i>Binnendoor naar Beverlo</i> (track 02).</label><textarea rows="2"></textarea>
+  </div>
+  <div class="q" data-id="wq_lh" data-title="Webquest · Letterenhuis">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">C</span>Letterenhuis</h3>
+    <label class="fl">7. Wat bedoelt de titel met een "gemankeerde rocker"?</label><textarea rows="2"></textarea>
+    <label class="fl">8. Waarom kun je Berckmans een "taalmuzikant" noemen? Geef twee argumenten.</label><textarea rows="3"></textarea>
+    <label class="fl">9. Wat is het Letterenhuis, en waarom is een literair archief (manuscripten, brieven, foto's) waardevol?</label><textarea rows="2"></textarea>
+  </div>
+  <div class="q" data-id="wq_kritiek" data-title="Webquest · Bronnenkritiek">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">D</span>Bronnenkritiek</h3>
+    <label class="fl">10. Welke van de drie bronnen vertrouw je het meest voor biografische feiten, en welke voor uitleg over zijn stijl? Waarom? Denk aan: wie schrijft er, met welk doel, en kan iedereen de tekst aanpassen?</label><textarea rows="4"></textarea>
+  </div>
+  <div class="pager"><button class="btn ghost" data-go="t0">◀ Start</button><button class="btn alt" data-go="t2">Track 02 ▶</button></div>
+</section>
+
+<!-- ================= T2 LESUUR 1 ================= -->
+<section class="track" id="t2" data-title="02 · Binnendoor naar Beverlo (lesuur 1)">
+  <div class="thead"><span class="tnum">02</span><span class="side-tag">Kant A · track 02 · lesuur 1</span>
+    <h2>Van gewone vraag naar <span class="hr">wanhoopskreet</span></h2>
+    <p class="lead">Een man schrijft het ziekenfonds aan. Hij wil maar één ding: een fiets.</p>
+    <div><span class="lpd">LPD 3</span><span class="lpd">LPD 6</span><span class="lpd">LPD 8</span><span class="lpd">LPD 9</span><span class="lpd">LPD 11</span><span class="lpd">LPD 13</span></div>
+  </div>
+
+  <div class="q tape" data-id="l1_instap" data-title="1. Instap">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">1</span>Instap</h3>
+    <p>Denk na vóór je leest: <b>welk probleem kan een fiets oplossen, en welk probleem niet?</b></p>
+    <textarea rows="3"></textarea>
+  </div>
+
+  <div class="storybox" id="story1">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+      <div><div class="byline">Verhaal 1 · J.M.H. Berckmans</div><div class="storytitle">Binnendoor naar Beverlo</div></div>
+    </div>
+    <div class="letter"><span class="stamp">Ziekenfonds · ontvangen</span>
+<p>geachte heer adviserend geneesheer<br>ik wend mij tot u omdat ik ten einde raad ben<br>u bent de enige die mij kan helpen<br>ik wend mij in uw persoon natuurlijk tot het ziekenfonds als<br>zodanig<br>als staatsinstelling van openbaar nut en voor maatschappelijk<br>welzijn<br>ik wend mij tot u om u een fiets te vragen<br>of ik van het ziekenfonds een fiets kan krijgen<br>ik heb geen fiets<br>ik kan me ook geen fiets veroorloven<br>en ik zou er graag een hebben<br>u zal in uw dossiers kunnen lezen dat ik van een piepklein<br>uitkerinkje geniet en mijn vaste kosten zijn hoog<br>huur zesduizend fr<br>medikatie en verzorging zesduizend fr<br>dat is al twaalfduizend fr<br>het ziekenhuis komt voor die zesduizend fr medikatie en<br>verzorging niet tussen hoewel ik al verschillende keren een<br>speciale aanvraag in die zin heb gedaan<br>eten drinken vuur licht huishouding en sanitair<br>achtduizend fr<br>dat is tweeduizend fr per week<br>niet eens<br>daarvan kan ik onmogelijk geld over houden voor een fiets<br>en ik zou graag een fiets hebben<br>als ik een fiets had zou ik fietsen<br>dat de spetters in het rond vliegen<br>dan zou ik zo zwaarmoedig en zo neerslachtig niet zijn<br>dan kwam ik eens buiten<br>dan kon ik er eens op uit<br>de landweg op<br>naar het dorp<br>ook zou een fiets goed zijn voor mijn ademhaling en voor<br>de circulatie van mijn bloed<br>dat heeft dokter matthijs gezegd<br>het is mogelijk dat dokter matthijs u binnenkort opbelt in<br>verband met mijn fiets<br>u kan het haar dan vragen<br>zij zal het u zeggen<br>dat ik een fiets moet hebben<br>dat een fiets belangrijk voor me is<br>dat ik onder de mensen moet komen<br>als ik een fiets had zou ik naar het dorp fietsen en met de<br>lui een praatje maken<br>dat zou ik doen<br>niet dat ik over veel onderwerpen kan meepraten<br>ik kan me sedert mijn ziekte geen krant meer veroorloven<br>en sinds ik de radio en de televisie heb moeten verkopen<br>blijf ik van nieuws uit de buitenwereld noodgedwongen<br>haast verstoken<br>dokter matthijs vertelt me wel eens wat<br>dat de oostduitsers uit oost duitsland weglopen<br>dat laing dood is<br>dat lemond wereldkampioen fietsen geworden is<br>dat madonna een nieuwe hit heeft<br>als ik een fiets had zou ik niet zo teruggetrokken hoeven te<br>leven<br>als ik een fiets had en een goeie dag zou ik er kunnen op<br>uittrekken en mijn vader en mijn moeder gaan bezoeken in<br>het asiel<br>mijn vader en mijn moeder zitten namelijk in een asiel<br>het is een asiel van het ziekenfonds en dus van de staat<br>maar ik moet toegeven dat het een keurig asiel is<br>twintig jaar geleden heb ik mijn vader en mijn moeder voor<br>het laatst bezocht en toen was het toch een keurig asiel<br>laatst zijn mijn vader en mijn moeder in het asiel gevierd<br>en doordat ik geen fiets heb ben ik niet naar de viering<br>kunnen gaan<br>en er was gratis eten en drinken</p><p>u zal in uw dossiers lezen dat er een tijdje sprake van is<br>geweest dat ook ik naar het asiel zou gaan<br>daar was ik gelukkig te arm voor<br>ik heb geen zin om naar het asiel te gaan<br>dokter matthijs zegt dat ik zo lang mogelijk m&#x27;n<br>zelfstandigheid moet behouden<br>ik ben niet oud of ziek of schizofreen<br>ik ben alleen zwaarmoedig en arm<br>zwaarmoedig omdat ik geen fiets heb en arm omdat ik geen<br>geld heb<br>toch niet voor een fiets<br>u zou eens kunnen binnenspringen om over die fiets te<br>praten<br>u zal er versteld van staan in wat voor een armoede en wat<br>voor een ontbering ik hier dag in dag uit van &#x27;s morgens<br>vroeg tot &#x27;s avonds laat op mijn stoel zit te tobben en te<br>piekeren en zwaarmoedige gedachten te hebben aan een fiets<br>die ik niet eens bezit<br>zelfs de muizen zijn bij me weggelopen<br>de mussen zijn weggevlogen<br>uitgemergeld is een eufemisme<br>mijn broek zakt af en ik heb zelfs geen eind touw om ze op<br>te houden<br>ik bezit slechts 1 onderbroek<br>eten doe ik van wat dokter matthijs soms voor me<br>meebrengt<br>overschotjes<br>drinken doe ik van de pomp<br>roken doe ik niet<br>u zal zeggen die man moet rijk worden<br>die man houdt geld over zal u zeggen<br>maar dat is niet zo<br>wat ik overhoud besteed ik aan liefdadige werken<br>dokter matthijs neemt wekelijks het geld mee en stort<br>het op de bankrekening van het leger des heils<br>die zorgen ervoor dat het goed terechtkomt<br>bij het leger des heils ben je tenminste zeker dat het geld<br>niet in de verkeerde handen of zakken verdwijnt<br>in ruil voor mijn liefdadigheid heb ik van het leger des heils<br>een bed en een tafel en een stoel gekregen<br>ik had hen om een fiets gevraagd maar er was geen fiets<br>voorradig</p><p>het moet wel een fiets met reflektoren zijn<br>de wet schrijft die voor<br>voor het overige is een gewone fiets me dunkt goed genoeg<br>hoe noemt men dat<br>een toerismefiets<br>twee wielen en een kader<br>een ketting en een stuur<br>een zadel en een bel<br>remmen en pedalen<br>van die dingen is een fiets gemaakt<br>zonder die dingen heb je geen fiets<br>het liefst heb ik torpedoremmen<br>versnellingen hoef ik niet eens<br>de kleur doet er niet toe<br>het mag zelfs een tweedehandse fiets zijn<br>daar beslist u zelf over<br>zolang het maar een fiets is<br>zolang hij maar twee wielen en een kader en een ketting en<br>een stuur en een zadel en een bel en remmen en pedalen<br>heeft<br>en reflektoren<br>u zal zeggen als u mij m&#x27;n fiets geeft moet u binnenkort aan<br>de een een wasmachine of een platendraaier geven en aan de<br>ander een diepvriezer of een video of wandkasten of<br>keukenserviezen of een reis naar benidorm<br>de fiets moet me dan ook in het grootste geheim worden<br>afgeleverd en alle administratieve stukken die op m&#x27;n fiets<br>betrekking hebben moeten na ondertekening onmiddellijk in<br>de papierversnipperaar verdwijnen<br>anders zou het een mooie boel worden<br>u zou het niet meer in de hand kunnen houden<br>als u mij een fiets geeft en het wordt bekend zou er<br>plotseling een storm van de stoutmoedigste verzoekschriften<br>de kop opsteken<br>u zou mijn fiets ook maar als bizondere uitzondering moeten<br>beschouwen<br>u hoeft niet bang te zijn dat ik u na m&#x27;n fiets een bromfiets<br>of een scooter zal vragen<br>een fiets is genoeg<br>van een fiets zou ik opleven<br>van een fiets zou ik misschien weer de oude worden<br>als ik een fiets had zou ik ermee door de velden en de<br>bossen achter het dorp gaan rijden<br>langs het kanaal<br>binnendoor naar beverlo<br>naar julia en donaat<br>ze zouden niet weten wat ze zagen als ze me zo plots<br>op m&#x27;n fiets zouden zien aankomen<br>julia zou naar het dorp snellen om taart<br>daarna zouden we om de tafel zitten en koffie drinken en<br>herinneringen ophalen<br>of met de fiets naar dokter matthijs<br>helemaal langs asfaltwegen naar de stad<br>in het drukke stadsverkeer mat m&#x27;n witte haren wapperend<br>in de wind<br>tussen bussen en trams laveren<br>belletje rinkelen<br>slalommen<br>de bocht invliegen<br>ontsnappen<br>het hele peloton achter me laten<br>de eindstreep overvliegen<br>de bloemen wegkapen<br>aan de haal gaan met de dorpsschone<br>allemaal als ik een fiets had<br>geeft u me asjeblieft een fiets<br>ik zou ineens helemaal opfleuren als ik een fiets had<br>dan zou mijn zwaarmoedigheid smelten als sneeuw voor de<br>zon<br>dan zou ik misschien weer aan de slag kunnen<br>als handlanger<br>of als hoogtewerker of fabriekenschilder of stratenmaker of<br>metselaarsknecht<br>dat zou voor het ziekenfonds een goede zaak zijn<br>misschien zou ik zelfs aan de slag kunnen als fietser<br>als ik een fiets had hoefde dokter matthijs het steungeld voor<br>het leger des heils niet meer mee te nemen<br>ik zou door het hele land fietsen en het zelf aan de meer<br>hulpbehoevenden dan ik gaan uitdelen<br>zo zou ik weer eens wat van ons mooie landje zien<br>ik woon nu al twintig jaar in dit vochtige gammele oude<br>koude krot en ik kom niet buiten behalve om m&#x27;n behoeften<br>te doen en om aan de stand van de zon te zien hoe laat het<br>is<br>want een klok of een horloge heb ik niet meer<br>die heb ik via dokter matthijs door het leger des heils laten<br>ophalen<br>in ruil voor de klok en het horloge heb ik twee flanellen<br>lakens en een wollen deken gekregen<br>om u de waarheid te zeggen over de radio en de televisie<br>die heb ik ook al aan het leger des heils gegeven<br>in ruil voor de radio en de televisie had luitenant vanderloef<br>me een fiets beloofd maar toen puntje bij paaltje kwam<br>bleek er weer geen fiets voorradig en hadden ze de radio en<br>de televisie al weggegeven en gaven me een jas en een pet<br>en een paar handschoenen voor de radio en de televisie<br>dat stelletje naarlingen van het leger des heils<br>dat zootje ongeregeld<br>een jas en een pet en een paar handschoenen<br>alsof ik een jas en een pet en een paar handschoenen nodig<br>heb<br>een fiets heb ik nodig en niets anders<br>een fiets een fiets een fiets een fiets een fiets<br>een stalen ros<br>een ijzeren monster<br>twee wielen en een kader en een ketting en een stuur en een<br>zadel en een bel en remmen en pedalen<br>en reflektoren<br>vergeet u vooral de reflektoren niet</p><p>ik hoor van dokter matthijs dat de ziekenfondsen schatrijk<br>zijn<br>dat ze meer dan geld genoeg hebben<br>dat er weinig zieken zijn en dat de ziekenfondsen geld<br>overhouden op hun begroting<br>dat de direkteurs en de adviserend geneesheren van de<br>ziekenfondsen in mercedessen van de firma rijden<br>dat ze in villa&#x27;s wonen<br>dat ze er personeel op na houden dat hun huishouding en<br>hun was en hun plas doet en hun tuinen onderhoudt en hun<br>onkruid wiedt<br>allemaal op kosten van het ziekenfonds<br>en een eenvoudige fiets zou er bij het ziekenfonds niet af<br>kunnen<br>kom nou<br>maakt u dat aan de ganzen wijs<br>een peulschil als een fiets<br>voor iemand die na twintig jaar werken en bijdragen aan<br>lager wal is geraakt en zich geen fiets kan veroorloven</p><p>kom nou<br>dokter matthijs zegt dat ik moet aandringen tot ik een fiets<br>krijg<br>daarom is deze brief wellicht de eerste van een lange reeks<br>brieven<br>begrijpt u me toch<br>weest u me toch welgezind<br>het gaat niet over buitenissige buitensporige onzinnige<br>wensdromen<br>het gaat alleen maar om een fiets<br>om twee wielen en een kader en een ketting en een stuur en<br>een zadel en een bel en remmen en pedalen en reflektoren<br>kom nou<br>een doodgewone alledaagse fiets<br>om mee binnendoor naar beverlo te rijden<br>naar donaat en julia<br>toe nou</p>
+    </div>
+  </div>
+
+  <div class="q" data-id="l1_beleving" data-title="2. Ervaringsgericht lezen">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">2</span>Ervaringsgericht lezen</h3>
+    <p>Schrijf kort je eerste indrukken op. Wat raakte je, wat deed je lachen, wat stoorde je?</p>
+    <textarea rows="4"></textarea>
+  </div>
+
+  <div class="q" data-id="l1_gevoel" data-title="3. Eerste reactie: de gevoelslijn">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">3</span>Eerste reactie: de gevoelslijn</h3>
+    <p>Plaats het verhaal op de twee schalen.</p>
+    <div class="slider"><div class="ends"><span>vooral grappig</span><span>vooral schrijnend</span></div><input type="range" min="0" max="10" step="1" value="5" data-label="Schaal grappig (0) ⟷ schrijnend (10)"></div>
+    <div class="slider"><div class="ends"><span>geloofwaardige verteller</span><span>onbetrouwbare verteller</span></div><input type="range" min="0" max="10" step="1" value="5" data-label="Schaal geloofwaardig (0) ⟷ onbetrouwbaar (10)"></div>
+    <label class="fl">"Ik plaats het verhaal hier, omdat …"</label><textarea rows="3"></textarea>
+    <label class="fl">Denkt jouw buur hetzelfde? Noteer waar jullie verschillen.</label><textarea rows="2"></textarea>
+  </div>
+
+  <div class="q" data-id="l1_close" data-title="4. Close reading: hoe bouwt de schrijver de tekst op?">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">4</span>Close reading</h3>
+    <p>Zoek voorbeelden van vier technieken. Citeer kort en beschrijf het effect.</p>
+    <div class="tscroll"><table class="t">
+      <tr><th style="width:16%">Techniek</th><th style="width:26%">Onderzoeksvraag</th><th>Voorbeeld uit de tekst</th><th>Effect</th></tr>
+      <tr><td><b>Herhaling</b></td><td>Welke formulering keert terug? Verandert het effect?</td><td><textarea data-label="Herhaling · voorbeeld"></textarea></td><td><textarea data-label="Herhaling · effect"></textarea></td></tr>
+      <tr><td><b>Opsomming</b></td><td>Waarom worden alle onderdelen van de fiets telkens opnieuw genoemd?</td><td><textarea data-label="Opsomming · voorbeeld"></textarea></td><td><textarea data-label="Opsomming · effect"></textarea></td></tr>
+      <tr><td><b>Register</b></td><td>Waar verandert de beleefde brief in spreektaal, verwijt of smeekbede?</td><td><textarea data-label="Register · voorbeeld"></textarea></td><td><textarea data-label="Register · effect"></textarea></td></tr>
+      <tr><td><b>Ritme en vorm</b></td><td>Welk effect hebben de korte regels en het ontbreken van leestekens?</td><td><textarea data-label="Ritme en vorm · voorbeeld"></textarea></td><td><textarea data-label="Ritme en vorm · effect"></textarea></td></tr>
+    </table></div>
+  </div>
+
+  <div class="q" data-id="l1_samenvatting" data-title="5. Samenvatting">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">5</span>Samenvatten</h3>
+    <p>Vat <i>Binnendoor naar Beverlo</i> samen in <b>ongeveer 60 woorden</b> (50–70). Schrijf een doorlopende tekst in je eigen woorden: wie schrijft, aan wie, wat vraagt hij, waarom, en hoe verandert de toon?</p>
+    <p class="hint">Tip: neem geen zinnen letterlijk over, en laat details zoals bedragen en namen weg.</p>
+    <textarea rows="5" data-wc="50-70"></textarea><div class="wc"></div>
+  </div>
+
+  <div class="q" data-id="l1_stell" data-title="6. Interpretatie: stellingen">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">6</span>Interpretatie</h3>
+    <p>Kies <b>twee</b> stellingen. Geef je standpunt en verwijs telkens naar een concrete passage. Bespreek ze daarna met je buur.</p>
+    <div class="stellingen">
+      <div class="stell"><label><input type="checkbox" class="st" data-label="Gekozen: De fiets is in dit verhaal vooral een symbool.">"De fiets is in dit verhaal vooral een symbool."</label><div class="open"><textarea rows="3" data-label="Standpunt + passage: fiets als symbool"></textarea></div></div>
+      <div class="stell"><label><input type="checkbox" class="st" data-label="Gekozen: De verteller manipuleert de adviserend geneesheer.">"De verteller manipuleert de adviserend geneesheer."</label><div class="open"><textarea rows="3" data-label="Standpunt + passage: manipulatie"></textarea></div></div>
+      <div class="stell"><label><input type="checkbox" class="st" data-label="Gekozen: De humor maakt het verhaal pijnlijker.">"De humor maakt het verhaal pijnlijker."</label><div class="open"><textarea rows="3" data-label="Standpunt + passage: humor maakt pijnlijker"></textarea></div></div>
+      <div class="stell"><label><input type="checkbox" class="st" data-label="Gekozen: De verteller heeft niet alleen een fiets nodig, maar vooral contact.">"De verteller heeft niet alleen een fiets nodig, maar vooral contact."</label><div class="open"><textarea rows="3" data-label="Standpunt + passage: contact"></textarea></div></div>
+      <div class="stell"><label><input type="checkbox" class="st" data-label="Gekozen: De instellingen in het verhaal helpen de man niet werkelijk vooruit.">"De instellingen in het verhaal helpen de man niet werkelijk vooruit."</label><div class="open"><textarea rows="3" data-label="Standpunt + passage: instellingen"></textarea></div></div>
+    </div>
+    <div class="err" id="stErr"></div>
+  </div>
+
+  <div class="q" data-id="l1_exit" data-title="7. Exit-ticket lesuur 1">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">7</span>Exit-ticket</h3>
+    <label class="fl">"De fiets staat volgens mij voor …"</label><input type="text">
+    <label class="fl">"Dat blijkt uit …"</label><textarea rows="2"></textarea>
+  </div>
+  <div class="pager"><button class="btn ghost" data-go="t1">◀ Track 01</button><button class="btn alt" data-go="t3">Track 03 ▶</button></div>
+</section>
+
+<!-- ================= T3 LESUUR 2 ================= -->
+<section class="track" id="t3" data-title="03 · Met Jan in de metropool (lesuur 2)">
+  <div class="thead"><span class="tnum">03</span><span class="side-tag">Kant A · track 03 · lesuur 2</span>
+    <h2>Herinneringen onder <span class="hl">tien miljoen ton zand</span></h2>
+    <p class="lead">Een jeugd in Leopoldsburg in de jaren vijftig en zestig, in 34 fragmenten. Met een communistische oudoom, een vrome grootmoeder en een vader die "maalt".</p>
+    <div><span class="lpd">LPD 6</span><span class="lpd">LPD 8</span><span class="lpd">LPD 9</span><span class="lpd">LPD 10</span><span class="lpd">LPD 11</span><span class="lpd">LPD 13</span></div>
+  </div>
+
+  <div class="q tape" data-id="l2_titel" data-title="1. Titel en verwachtingen">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">1</span>Titel en verwachtingen</h3>
+    <p>Lees alleen de titel: <i>Met Jan in de metropool of De Ballade van Wasted Youth</i>.</p>
+    <label class="fl">Wie kan Jan zijn?</label><input type="text">
+    <label class="fl">Waarom wordt Leopoldsburg een "metropool" genoemd?</label><textarea rows="2"></textarea>
+    <label class="fl">Wat kan "Wasted Youth" betekenen?</label><textarea rows="2"></textarea>
+    <label class="fl">Waarom noemt Berckmans de tekst een ballade?</label><textarea rows="2"></textarea>
+  </div>
+
+  <div class="warn"><b>Contextnoot vooraf</b><br>Dit verhaal gebruikt grove, soms platte taal, en fragment II beschrijft de verwekking van de verteller expliciet. In fragment IV citeert de verteller de titel van een oud kinderliedje met een woord dat vandaag terecht als racistisch en kwetsend geldt. Berckmans gebruikt zulke taal bewust om de rauwe wereld en het taalgebruik van toen te tonen, vaak met bijtende ironie. Dat betekent niet dat die woorden vandaag oké zijn. Je mag dit in de klas bespreken: waarom kiest een schrijver voor zulke taal, en wat doet dat met jou als lezer?</div>
+
+  <div class="audio paper" style="padding:16px">
+    <div class="byline" style="margin-bottom:8px">🎧 Luister mee · Jeroen Olyslaegers leest Berckmans</div>
+    <iframe title="Audio: Met Jan in de metropool" allow="autoplay" loading="lazy" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A997836295&color=%23b3261e&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false"></iframe>
+    <p class="hint" style="margin:12px 0 0">Speelt de speler niet af? Beluister het fragment rechtstreeks: <a href="https://soundcloud.com/user-860935052/met-jan-in-de-metropool-of-de-ballade-van-wasted-youth" target="_blank" rel="noopener">Jeroen Olyslaegers leest J.M.H. Berckmans (B&amp;L) ↗</a></p>
+  </div>
+
+  <div class="storybox" id="story2">
+    <div class="byline">Verhaal 2 · J.M.H. Berckmans</div>
+    <div class="storytitle">Met Jan in de metropool<br><span style="color:var(--rust)">of De Ballade van Wasted Youth</span></div>
+    <div class="dedic">Dit verhaal is opgedragen aan de nagedachtenis van Jan</div>
+    <div class="frags">
+<article class="frag verse" id="f-I"><span class="fnum">I</span><div class="ftext"><p>Tien miljoen ton zand bedekt de tijd.</p><p>Tien miljoen herinneringen bedelven de comateuze Wasted Youth.</p></div></article><article class="frag" id="f-II"><span class="fnum">II</span><div class="ftext"><p>Wel is waar dat de ruggengraat van een gezonde maatschappij gevormd wordt door een sterke arbeidersklasse.</p><p>Toch kan mijn moeder, Wouters Camilla, niet of nauwelijks beseffen wat er gebeurt of wat haar te wachten staat als haar man, mijn vader, Berckmans Armand, vroeg in het jaar 1953, op een ijskoude, gure, bitsige januariavond, in het meest volslagen donker en duister van de voorkamer van een huis aan de steenweg naar Lommel, in een onverwoestbaar gebleken eikenhouten bed, onder een ruige wollen deken of vier en een dikke wijnrode beddensprei, met slechts weinige, goed ingeoefende en raak geplaatste stoten van z&#x27;n proletarische pik in het zachte, murwe holst van mijn moeder, de produktie start van wat snel allesbehalve een aanwinst voor het menselijk ras, laat staan voor de arbeidersklasse zal blijken te zijn: een waardeloze troep haveloos tuig, ik voorop, een schots en scheef in elkaar geflanste bende schorem, ik op kop.</p></div></article><article class="frag" id="f-III"><span class="fnum">III</span><div class="ftext"><p>Zwoegend en zwetend ben ik halverwege de Tourmalet weggepeddeld uit de spits van het peloton in de buik van mijn moeder en heb al een heel poosje voorsprong op mijn broer, die de achtervolging op gang probeert te brengen, en mijn zusters die, ondanks hevige tegenwind, goed blijven aanklampen.</p><p>Velen geven op en staken de strijd, geveld door buikloop, kroep, pokken, kinkhoest, stuipen, miskramen en plotselinge loopbaanonderbrekingen die de renners grondig selecteren, zowel voor de aanvang van de wedstrijd als tijdens de wedstrijd zelf.</p><p>Ik finish als eerste, pardoes in een kraambed in het hospitaal van Mol nota bene, maar koester daarbij geen noemenswaardige gevoelens van trots of tevredenheid.</p><p>Op de plaats en het ogenblik van de aankomst regent en stormt het en rukt de wind hard en genadeloos aan de bladerloze kruinen van de vlierboom en de pruimelaars op het bleekveld naast de mesthoop. Het is een troosteloze grijze dag.</p><p>‘Schorpioen,’ zegt mijn moeder.</p><p>‘Een goed begin,’ zegt mijn vader.</p></div></article><article class="frag" id="f-IV"><span class="fnum">IV</span><div class="ftext"><p>Na mij en mijn broer en mijn zusters volgen tien kleine negertjes, zeven dwergen en honderdenéén Dalmatiërs elkaar in spoedtempo op.</p><p>We wonen met z&#x27;n allen in de achterkeuken van het huis van mijn grootmoeder en Jan in Leopoldsburg.</p><p>Terwijl de stal annex de kippen- en kolenhokken meer plaats zouden bieden.</p></div></article><article class="frag verse" id="f-V"><span class="fnum">V</span><div class="ftext"><p>Poezeminnetje is gelegen</p><p>op een kussentje van satijn.</p><p>Ze heeft zo veel kleine poesjes gekregen,</p><p>zeven grote en daarbij nog een klein.</p><p>Ratten en muizen</p><p>moeten verhuizen</p><p>omdat er zoveel Poezeminnetjes zijn.</p><p>Ook zit er nog eens een aapje op een stokje achter moeders keukendeur.</p></div></article><article class="frag" id="f-VI"><span class="fnum">VI</span><div class="ftext"><p>In de keuken zetelen, aan de ene kant van de Leuvense stoof, mijn grootmoeder, een bebrilde en besnorde negentiende-eeuwse koningin in een duffe crapaud en, aan de andere kant van de Leuvense stoof, Jan, haar broer, mijn oudoom, een Andreas Baader van zijn tijd, een Aboe Nidal van de late jaren vijftig, in een zetel met houten leuningen en bruine bloemen op de bekleding.</p><p>Altijd zit Jan, een vloekende en scheldende steunpilaar van het plaatselijke rode rijk, in zijn zetel te sakkeren en te schimpen.</p><p>Hij zegt: ‘Prominenten van m&#x27;n reet! Bommen onder hun konten! Stroppen om hun strotten!’</p><p>Mijn grootmoeder zegt: ‘Ach Jan toch.’</p><p>Ik zeg: ‘Wie is de president van Finland?’</p><p>Jan zegt: ‘Dat is Kekkonen.’</p><p>Ik zeg: ‘En wie is de eerste minister van Italië?’</p><p>En Jan zegt: ‘Dat is Fanfani.’</p><p>En ik zeg: ‘Wie is de kanselier van Duitsland?’</p><p>Jan zegt: ‘Willy Brandt.’</p><p>Mijn grootmoeder rust uit van een bestaan dat haar sedert 1895 onuitputtelijk heeft vermoeid. Om half acht gaat ze met de kippen op stok en pas laat in de voormiddag staat ze weer op en maakt bessenjam of gaat zoevend door het dorp sjezen met mij aan haar wapperende rokken en de mensen zeggen tegen elkaar: ‘Kijk als je kijken kan, daar vliegt Elvire Willemoens met haar kleinzoon voorbij.’</p><p>Jan schept twee emmertjes mortel van onder de betonmolen vandaan en loopt ermee over de bouwwerf tot waar metsers en dienders stenen op elkaar stapelen tot vroeg of laat het karkas van een huis ontstaat. Altijd loopt hij te brommen en te knorren, die Jan.</p><p>Mijn grootmoeder zegt: ‘Trap dan op je fiets naar Moskou.’</p></div></article><article class="frag" id="f-VII"><span class="fnum">VII</span><div class="ftext"><p>In de ondoordringbaar geheimzinnige, altijd naar kamfer en mottenballen geurende voorkamer langs de steenweg naar Lommel slapen mijn vader en moeder de slaap der onschuldige kinderen en produceren er vlot en vrolijk, lustig en kwistig, kleine arbeidertjes op los.</p><p>‘Ons gezin groeit,’ zegt mijn vader op een dag.</p><p>‘Het is al veel te groot,’ zegt mijn moeder.</p><p>‘Maar het is jong,’ zegt mijn vader.</p><p>Onuitgenodigde gastarbeidertjes van het bestaan, met de nek aangekeken immigrantjes van het tranendal, ja dat zijn wij, en vrolijke vrienden.</p></div></article><article class="frag" id="f-VIII"><span class="fnum">VIII</span><div class="ftext"><p>In de voorkamer boven slaapt Jan in een hoog en plechtig bed op korte houten pootjes die onderaan uitlopen in glimmende bollen.</p><p>Onder z&#x27;n bed staat een witte geëmailleerde pispot die hij &#x27;s morgens, voor z&#x27;n ontbijt, naar de mesthoop draagt en onder het murmelen van geheime formules uit de mesteucharistie op de mesthoop uitgiet.</p><p>Jan ontbijt met bruin brood, spek en spekvet.</p><p>Hij snijdt dikke sneden van het bruine brood, dopt ze in het knisperende vet en strooit er zout op, werkt ze haastig naar binnen terwijl hij de redactionele stukken van de Volksgazet leest en luid z&#x27;n weerbarstige commentaren bij de gebeurtenissen van de voorpagina ten beste geeft.</p><p>Dan trekt hij z&#x27;n dikke winterjas aan, hangt z&#x27;n knapzak over z&#x27;n schouder en slaat de deur achter zich dicht en stapt over de kasseien en door het frêle zonlicht naar de bushalte. Met de bus rijdt hij naar Zon- of Eindhoven, naar Houthalen of het hele eind naar Genk of Luik, of nog verder, naar waar de dagen korter zijn omdat de zon later wakker wordt en vroeger slapen gaat. In een rieten koffer naast de pispot steekt de mysterieuze schat van Jan. Aandelen van de IJzerweg, al jaren uit circulatie gehaalde zilveren munten, een foto uit zijn jonge jaren in lichtbruin en verdoezeld wit.</p></div></article><article class="frag" id="f-IX"><span class="fnum">IX</span><div class="ftext"><p>In de achterkamer boven slaapt mijn grootmoeder in een tweelingbed van dat van Jan; dan mijn grootmoeder en ik, ik op een strozak; dan mijn grootmoeder, ik en mijn broer, mijn broer in een beddenbakje; dan mijn grootmoeder, ik, mijn broer en mijn zusters en gaandeweg al het schorremorrie dat beneden geproduceerd wordt en gepromoveerd naar de hogere afdeling in de kamer waar eerst mijn grootmoeder slaapt, dan mijn grootmoeder en ik, dan mijn grootmoeder, ik en mijn broer, dan mijn grootmoeder, mijn broer en mijn zusters en ik, allen soezend en dommelend onder het waakzame oog van de Heilige Maagd Maria en haar zoon, die arme Jezus Christus, die voor ons geleden heeft op de Kalvarieberg en die voor ons gestorven is aan het kruis, maar Jan beweert dat het allemaal alleen maar politieke propaganda is.</p></div></article><article class="frag verse" id="f-X"><span class="fnum">X</span><div class="ftext"><p>Piep zegt de muis</p><p>in het vogelhuis.</p></div></article><article class="frag" id="f-XI"><span class="fnum">XI</span><div class="ftext"><p>Op de binnenkoer staan het sanitair met het hartje in het deurtje van het kleine bruine huisje en de pomp.</p><p>Aan de pomp kun je twee emmertjes water halen, twee emmertjes pompen.</p><p>Met je billen in wankel evenwicht over de vervaarlijke strontafgrond kan je je in het huisje met het hartje in het deurtje van de vaste voedselresten ontdoen, restjes brood en rode kool of vermaalde worteltjes en erwten.</p><p>Jan zegt: ‘Stront en zeik is de beste mest, daarna koeiendarmen.’</p><p>We zijn met z&#x27;n velen en de voorziening in tonnen menselijke mest komt dan ook nooit in het gedrang, de mesthoop is bovendien een lust voor het oog.</p><p>We wonen naast het slachthuis en Jan en ik stappen, twee mestboekaniers gelijk, met de kruiwagen door de wei naar de afvalcellen, prikken onze rieken diep in de berg koeiendarmen, blazen en hersenen en laden de kruiwagen boordevol, sjokken met onze blubberige vracht naar de tuin, dan met de mest van de mesthoop naast het bleekveld met de pruimelaars en de vlierboom en ten slotte met twee emmertjes stront en ik breek er haast mijn nek mee.</p><p>We hebben, dat moet gezegd, een vruchtbare tuin, en in de hete oogsttijd is het labeur hard.</p><p>Op een stukje grasland achter de tuin bouwt mijn vader, als hij voor het eerst een poosje gek wordt, een duiventil op stelten. Een kwakzalver heeft tegen mijn moeder gezegd dat het wel zal koelen zonder blazen met mijn vader en dat ze niet bang hoeft te zijn voor genetische beërving, dat het zich zou voortzetten op de kinderen.</p><p>Hij had ongelijk, maar dat kon mijn moeder toen nog niet weten.</p></div></article><article class="frag" id="f-XII"><span class="fnum">XII</span><div class="ftext"><p>Achter het huis liggen de stal en de kippen-, konijnen-, honden- en kolenhokken.</p><p>De kippen en konijnen hebben geen namen maar de hond is een Duitse herdershond die Rex heet.</p><p>Op een dag kiest Rex het hazenpad omdat hij het niet naar z&#x27;n zin heeft bij m&#x27;n vader.</p><p>Achter de stal, kippen-, konijnen-, honden- en kolenhokken liggen het bleekveld en de mesthoop.</p><p>Achter het bleekveld en de mesthoop ligt de tuin.</p><p>Achter de tuin ligt een stukje braakliggende grond waarop mijn vader een duiventil heeft gebouwd, maar op een dag vliegen al z&#x27;n duiven weg. Ze hadden het ook niet naar hun zin bij m&#x27;n vader.</p><p>Achter m&#x27;n vader z&#x27;n duiventil liggen de velden en de weilanden van de boer.</p><p>Achter de velden en de weilanden van de boer ligt het dennenbos.</p><p>Achter het dennenbos liggen de exercitieterreinen.</p><p>Achter de exercitieterreinen liggen de kazernes van het Kamp van Beverlo.</p><p>Achter de kazernes van het Kamp van Beverlo liggen de zandbergen en achter de zandbergen ligt Hechtel.</p><p>Er wordt beweerd dat de lui van Hechtel niet helemaal goed snik zijn, maar dat heeft Jan ten stelligste ontkend. Hij heeft gezegd: ‘Larie en apekool, lulkoek en gezwets. Die lui van Hechtel zijn net zo normaal als jij en ik en iedereen, je vader daargelaten,’ en dat het allemaal alleen maar politieke propaganda is.</p><p>Ik zeg: ‘Hoe heet de burgemeester van Hechtel?’</p><p>Jan zegt dat de burgemeester van Hechtel Remi Vangenechten heet.</p><p>En ik: ‘En hoe heet de burgemeester van Leopoldsburg?’</p><p>En Jan: ‘De burgemeester van Leopoldsburg heet Gaston Oeyen,’ en dat die Oeyen zelfs verre aangetrouwde familie is, maar dat Jan het desondanks niet met hem eens is omtrent het bestuur van de gemeente Leopoldsburg.</p></div></article><article class="frag" id="f-XIII"><span class="fnum">XIII</span><div class="ftext"><p>Het dorp is vierkant en hoekig.</p><p>Alle straten staan er loodrecht op elkaar en brede lanen leiden er regelrecht naar het station, naar de kerk, naar het gemeentehuis, naar het karmelietessenklooster en naar het postkantoor. Op een open stuk grond voor het gemeentehuis staat een monument dat hulde brengt en postume eer bewijst aan de gesneuvelden van de twee wereldoorlogen, voorstellende een brullende en klauwende leeuw en Jan heeft met z&#x27;n kameraden de sokkel gemetseld.</p><p>In de sokkel staan de namen gebeiteld van enkele tientallen gevallen Leopoldsburgers.</p><p>In de vitrines van de kroegen tegenover het witte station hangen foto&#x27;s van schaars geklede meisjes met streepjes zwarte plakband over hun borst en over hun onderbuik.</p><p>&#x27;s Avonds en &#x27;s zaterdags en &#x27;s zondags krioelt het in het dorp van de jonge binken in kaki uniformen en puilt er luide muziek en feestelijk gejoel uit de deuren van de kroegen.</p><p>Op zaterdagvoormiddagen komt het volk van heinde en verre naar de reuzegrote markt van Leopoldsburg gefietst om er nieuwe broeken, nieuwe petten of nieuwe schoenen of verse bakharing te kopen. Op zaterdagmiddag na schooltijd overhandigt Jan mij met een plechtstatig gebaar een kwartje met een gaatje en ik zet het op een hollen naar de markt en koop voor het kwartje vier zure, piramidevormige gele toffees met fijne witte lijntjes erop.</p><p>Het is een plezierig dorp en het leven valt er best te leiden.</p></div></article><article class="frag" id="f-XIV"><span class="fnum">XIV</span><div class="ftext"><p>Het is ten strengste verboden het militaire domein te betreden. Borden met doodskoppen en röntgenfoto&#x27;s van skeletten weerhouden de argeloze toerist ervan de wegen en de vele rulle paadjes van het militaire domein te betreden.</p><p>Wie het desondanks aandurft riskeert zonder pardon dat zijn hoofd afgehakt wordt of voor eeuwig levend begraven te worden in een van de talloze bunkers, hopeloos als vergeetputten. Ik zit op het muurtje voor ons huis en zie de tanks en de jeeps ratelend voorbijdonderen en bedenk dat Jan misschien gelijk heeft, dat de Russen onderweg zijn om ons te bevrijden van die nare Gaston Oeyen en Hechtel van Remi Vangenechten. En dat die Willy Brandt alles toch wel goed bekeken heeft.</p><p>Maar &#x27;s avonds zit ik op hetzelfde muurtje in de ondergaande zon en zie een lange gele stoet Coca Cola-voertuigen naar hun stelplaats op Strooien Dorp rijden en bedenk wat een welvaart de Amerikanen ons toch gebracht hebben en of mijn grootmoeder het misschien bij het rechte eind heeft en Jan bij het verkeerde, het kortste.</p></div></article><article class="frag" id="f-XV"><span class="fnum">XV</span><div class="ftext"><p>De grootouders van mijn betovergrootouders ranselen de ouders van mijn betovergrootouders.</p><p>De ouders van mijn betovergrootouders ranselen mijn betovergrootouders.</p><p>Mijn betovergrootouders ranselen mijn overgrootouders.</p><p>Mijn overgrootouders ranselen mijn grootouders.</p><p>Mijn grootouders ranselen mijn ouders, Berckmans Armand en Wouters Camilla.</p><p>Geheel in overeenstemming met de ancestrale logica ligt het dan ook in de lijn der verwachtingen dat het nergens verwondering, verontwaardiging of deernis zal wekken als ik voortdurend alle kleuren van de regenboog zie, vooral de bont en blauwe tinten, en dat ik opgroei tot een beduusd, teruggetrokken en mistroostig jongetje dat met z&#x27;n akelige ziekenfondsbrilletje en z&#x27;n altijd in de wind flapperende uitstaande oortjes binnen de kortste keren het mis- en mikpunt zal worden van de modale kindermaatschappij.</p></div></article><article class="frag" id="f-XVI"><span class="fnum">XVI</span><div class="ftext"><p>Boven het gezelschap van mijn klas- of straatgenootjes geef ik de voorkeur aan mijn eigen gezelschap.</p><p>Dat past het best bij mijn karakter en bij mijn breedgeribbelde donkerbruine ribfluwelen broek met grijze bretels, m&#x27;n groene truitje met de twee gele strepen en m&#x27;n groene petje met de twee blikken sterretjes.</p><p>Wit fit, rood groot, geel veel, groen koen, zwart hard, blauw trouw.</p><p>Een verloren gevlogen duif van m&#x27;n vader schijt haar bruinwitte decoratie op mijn petje.</p><p>Toch doen wij ons best om het Akela, Ka en Baghera naar de zin te maken, alle baten helpen, maar niet veel.</p></div></article><article class="frag verse" id="f-XVII"><span class="fnum">XVII</span><div class="ftext"><p>Wat?</p><p>Werkelijk?</p><p>Hoor ik dat goed?</p><p>Heeft de jongen met de kauwgumballenfoto ‘Lazer op!’ gezegd?</p><p>Heb ik hem dan geen 50 Elvissen, 25 James Deans, 20 Fabians en 10 Pat Boones geboden voor 1enkele Kim Novak?</p></div></article><article class="frag" id="f-XVIII"><span class="fnum">XVIII</span><div class="ftext"><p>Leopoldsburgs arbeidersmenu uit de tijd van de door Jan zo geheten Koude Oorlog.</p><p>Op doordeweekse dagen smikkelen en smakkelen we &#x27;s morgens bruin brood met spek en vet, &#x27;s middags smikkelen en smakkelen we korsten en &#x27;s avonds vasten we en drinken we pompwater.</p><p>Op zaterdagen smikkelen en smakkelen we verse bakharing die mijn vader gekocht heeft op de markt en die stinkt tot ver voorbij m&#x27;n vader z&#x27;n duiventil. De graten en de staarten geeft hij aan Rex, de trouwe hond.</p><p>Op zondagen smikkelen en smakkelen we kip met appelmoes en aardappelpuree, bloedworst, rijstebrij en pudding, taart en koek met mokkaparels en likeuren en sigaren toe en kotsen daarna de achterkeuken vol.</p><p>Soms, zelden, smikkelen en smakkelen we Fourré Praliné, Nerva of Moka Rhum.</p><p>Soms graait Jan, op zondagmiddag, in een grote kartonnen doos onderaan de trap naar de slaapkamers en haalt er wafels, sinaasappelen of peertjes uit tevoorschijn en bedeelt ons rijkelijk met exotische heerlijkheden. Soms krijgen we twintig centiem op de koop toe, maar niet altijd.</p></div></article><article class="frag verse" id="f-XIX"><span class="fnum">XIX</span><div class="ftext"><p>Ikkeltje Kramikkeltje komt aangetreden.</p><p>Ikkeltje Kramikkeltje komt aangegaan.</p><p>Er komen twee paar boeren</p><p>al op mijn wegje staan.</p></div></article><article class="frag" id="f-XX"><span class="fnum">XX</span><div class="ftext"><p>Op het braakliggende terrein achter het slachthuis hak ik met het door m&#x27;n vader in een zeldzame actieve bui in elkaar getimmerde en van koperen klinknagels voorziene Excalibur tegelijkertijd de Kongolezen van Lumumba en de Mongolen van Djenghis Khan in m&#x27;n eentje in de braadpan.</p><p>Na afloop van het verschrikkelijke bloedbad scheur ik door het dorp op het onderstel van een afgedankte kinderwagen van mijn moeder en de mensen in de straten zeggen tegen elkaar: ‘Kijk, als je de kans hebt, daar vliegt Manuel Fangio of Stirling Moss weer voorbij in z&#x27;n razende bolide.’</p><p>Op de Strontbeek bouw ik een graszoden dam.</p><p>Drie dagen later spoelt Leopoldsburg met man en muis het kanaaldok in, van de landkaart en de aardbol, eerst de steenweg naar Lommel en de Kanaalstraat, dan gaandeweg het hele dorp met al z&#x27;n huizen en alle inwoners.</p><p>Wie weet waarom wordt ons gezin op wonderbaarlijke wijze gespaard.</p><p>Later vis ik geraamten van drenkelingen uit het kanaaldok op en breng ze met m&#x27;n fietsje naar de rijkswachtkazerne van Hechtel.</p><p>De rijkswachtkazerne van Hechtel verwittigt de vuilnisdienst van Beringen en die komt de skeletten ophalen.</p><p>Van niemand, laat staan van Remi Vangenechten, krijg ik ooit een bedankje of een pluim, laat staan een geldelijke beloning.</p></div></article><article class="frag verse" id="f-XXI"><span class="fnum">XXI</span><div class="ftext"><p>Twee kleine Italiaantjes willen zo dolgraag terug naar Napoli.</p><p>Naar Tina en Marina.</p><p>Tom Pilibi heeft twee kastelen: eentje in de lucht en eentje op de bodem van de zee.</p></div></article><article class="frag" id="f-XXII"><span class="fnum">XXII</span><div class="ftext"><p>Jan zegt dat het paradijs voor de arbeiders op aarde echt bestaat, het ligt achter het zogeheten IJzeren Gordijn in de buurt van Duitsland en Rusland.</p><p>Mijn grootmoeder zegt: ‘Neem dan de bus naar Diest en in Diest de trein naar Moskou, en dat het je wel bekomen mag.’</p><p>Jan mompelt wat binnensmondse vervloekingen en leest verder in het feuilleton van de Volksgazet.</p><p>Ik zeg: ‘Hoe heet de keizer van Ethiopië?’</p><p>Jan zegt: ‘Haile Selassie heet de keizer van Ethiopië.’</p><p>Op de bouwwerf drinkt hij koude koffie uit een drinkbus en eet hij een aardappelslaatje uit een gamel.</p><p>Soms brengt hij van de werf kersen of aardbeien mee, in de zomer, in de winter hakhout voor de Leuvense stoof, of ook wel eens een verloren gewaande, rondslingerende hamer of een hakbijl. Die legt hij dan in de stal bij zijn zagen en beitels, zijn schaven en vijlen. Bij het bouwen van z&#x27;n duiventil heeft mijn vader het hele instrumentarium van Jan naar de definitieve verdommenis geholpen, en sedertdien beziet Jan mijn vader met een scheef oog, vooral ook sinds is komen vast te staan dat het malen van mijn vader erger wordt in plaats van beter. In de zomer draagt Jan een kort, grijs katoenen jasje, in de winter een dikke overjas en soldatenhandschoenen.</p><p>In de hete zomer van de Koude Oorlog neemt hij me mee naar café Les Quatre Bras en trakteert me op chocola van Jacques en op Coca Cola.</p><p>Soms stuurt hij me op m&#x27;n fietsje naar het dorp om de Volksgazet te halen en mag ik het wisselgeld houden. Ik spaar het wisselgeld op in een steriliseerpot en koop er maanden later een Lustige Kapoentjes-album van.</p></div></article><article class="frag verse" id="f-XXIII"><span class="fnum">XXIII</span><div class="ftext"><p>Er komt een boer uit Zwitserland,</p><p>Kadee Kadulleke Kada.</p><p>En hij heeft een ezel aan zijn hand,</p><p>Laberdie Laberda Laberdoria.</p><p>Cecilia.</p></div></article><article class="frag" id="f-XXIV"><span class="fnum">XXIV</span><div class="ftext"><p>&#x27;s Avonds komt mijn vader thuis uit de fabriek of uit de mijn van Winterslag of Zwartberg met een beroet gezicht en pikzwarte handen.</p><p>Dan haalt mijn moeder twee emmertjes water aan de pomp en verwarmt het water in een zinken teil op de gloeiende kookplaat van de Fobrux Haren. Haren Buda.</p><p>Het sissen van het speeksel op de kookplaat, de grijsblauwe kringetjes die het speeksel er op achterlaat.</p><p>De voeten die in de zijovens steken.</p><p>De Noorse sokken aan de voeten.</p><p>De avonturen van Simbad de Zeeman. Twintigduizend mijlen onder zee.</p><p>Johan.</p><p>Lassie.</p><p>Fury.</p><p>De Texas Rangers.</p><p>Manko Kapak.</p></div></article><article class="frag" id="f-XXV"><span class="fnum">XXV</span><div class="ftext"><p>De jongens heten François Fillée, Boudewijn Geypen (wiens peter niemand minder dan de koning zelf is), Roger Nagels, Leopold Vereecken, Martin Van Weydenveld, Marc Kenens en Philemon Janssens of Walter Vleugels en Johan Costrop.</p><p>Met z&#x27;n allen laten we de papieren Fuga Magisters en Flying Boxcars over het schoolplein scheren en leggen we zakdoeken waar we het niemand zeggen.</p><p>De meisjes heten Denise of Marie-Thérèse, Christine of Monique of Marleen, Julia of Ria, Brigitte of Rita.</p><p>Een zonderlinge uitzondering heet Nico Pistorius.</p><p>Nico Pistorius draagt klompen aan z&#x27;n voeten en heeft grote gaten in zijn broek. Van de Sint heeft hij helemaal niets gekregen. Ter compensatie mag hij de hele week het bord afvegen.</p><p>De president van Amerika, zegt Jan, heet John Fitzgerald Kennedy, en mijn grootmoeder krijgt een hartaanval als ze hoort dat een schurk hem doodgeschoten heeft in Dallas.</p></div></article><article class="frag" id="f-XXVI"><span class="fnum">XXVI</span><div class="ftext"><p>Bim Bom Bam.</p><p>Bim Bom Bam.</p><p>De paasklok luidt, doorklieft op gulden vlerk het luchtruim.</p><p>Het mesten roept.</p><p>Zwiep zwiep stappen Jan en ik door het natte gras met de kruiwagen naar de afvalcellen van het slachthuis.</p><p>Twee mestpiraten bij zonsopgang.</p><p>Bim Bom Bam.</p><p>Bim Bom Bam.</p><p>In dreigend zwijgen gehuld schuifelen de zwarte drommen gelovigen naar de kerk van Leopoldsburg, bijna struikelend over de zomen van hun rokken en broeken.</p><p>De paasklok luidt, het mesten roept: Bim Bom Bam, Bim Bom Bam.</p><p>Hemelse vader, vrijwaar ons van de coloradokever.</p><p>Jan zegt: ‘Hemelse vader van mijn reet’ en dat het allemaal alleen maar politieke propaganda is.</p><p>Hij vloekt en tiert tot mijn grootmoeder haar tweede hartaanval krijgt en er bijna aan bezwijkt. Terwijl de chirurgen van het hospitaal van Mol de handen aan haar vol hebben, zit Jan in Les Quatre Bras en in het Volkshuis geuze te drinken en met z&#x27;n kameraden te klaverjassen.</p><p>Mijn vader blijft hartstikke goed malen.</p><p>Ons gezinnetje breidt zich verder uit.</p><p>Jan en ik planten de aardappelen, op een stuk braak gebleven tuin bouwt mijn vader een tweede duiventil.</p><p>Opnieuw vliegen al z&#x27;n duiven weg.</p><p>Geen enkele komt ooit terug.</p></div></article><article class="frag verse" id="f-XXVII"><span class="fnum">XXVII</span><div class="ftext"><p>Er loopt een oude vrouw op straat,</p><p>in de Keizerstraat.</p></div></article><article class="frag" id="f-XXVIII"><span class="fnum">XXVIII</span><div class="ftext"><p>Mijn zusters lopen op tot een grienend en jankend combo dat met snot- en bloedneuzen, schrammen en builen door de tuin of door het huis loopt en onophoudelijk aan de rok van mijn moeder hangt te zeuren van de honger of de dorst omdat het er gewoon de pest in heeft die dag.</p><p>Ze hebben van mijn vader en moeder de allerstomste, aller-idiootste namen meegekregen en de mensen moeten tot driemaal toe vragen hoe ze heten en schieten dan in een onbedaarlijke lachstuip.</p><p>Een handvol trezebezen.</p><p>Aan elke vinger van mijn moeder gemiddeld een halve trezebees.</p><p>Ze slapen op doorzeken paljassen in de kamer van mijn grootmoeder en mij en mijn broer.</p><p>Jankend en grienend gaan ze &#x27;s morgens naar het speelschooltje, jankend en grienend brengen ze daar de dag door en jankend en grienend komen ze &#x27;s avonds weer naar huis waar ze lopen te janken en grienen tot ze jankend en grienend gaan slapen.</p><p>Pas als ze slapen houden ze op met hun gejank en hun gegrien.</p><p>Zulke trezebezen als mijn zusters zijn.</p></div></article><article class="frag" id="f-XXIX"><span class="fnum">XXIX</span><div class="ftext"><p>Op studiereis door de Kempen.</p><p>Het is 10 mei. Een heel bijzondere middag hoor. Ja! Want we gaan op studiereis. Op studiereis door de Kempen. Dat belooft prettig te zullen worden.</p><p>De jongens, zwaar beladen van rugzakken, stappen om ongeveer negen uur op de autobus. Bij café Les Quatre Bras nemen we de weg naar Antwerpen, waar we als eerste gemeente Balen ontmoeten. We bemerken de Molnethe die vele kronkelingen vertoont.</p><p>De rustig grazende koeien kijken op naar de plots genaderde bussen. Een eindje verder vloeit de Hoofdgracht. Balen ligt gemiddeld vierendertig meter boven de zeespiegel.</p><p>Na een tijdje arriveren we in Mol. Daar stappen we voor de eerste maal af. We wandelen langs de drie à vier meter brede Molnethe die ook hier vele krommingen vertoont. Een eindje op de Molnethe ligt een druk hoveniersbedrijf. De vriendelijke tuinman leidt ons rond de met gras omringde kunstmatig aangelegde vijver. Af en toe een bloempje plukkend gaan we naar de bloemist. Voor de serres zit een kleurige fazant in zijn hok. Het is behoorlijk warm in de glazen huizen.</p><p>Na een wandeling in de stad en langs de muur van het verbeteringsgesticht zetten we onze reis verder. We stappen af aan sluis 6 die net opendraait. Het schip daalt met het water. De lichter is uitgevaren en wij stappen terug in de bus. Langs het Zilverstrand komen we aan het Zilvermeer. Langs het mooie terras komen we in het hotel. We lessen onze dorst en stillen onze honger. Doch het weer laat niet toe dat we op de speelpleinen spelen. We rijden terug naar Leopoldsburg. Jammer, want er is veel te leren en te zien op zo&#x27;n studiereis door de Kempen. Het regent dat het giet. Onder aan de bladzijde heeft Meester Jacobs ‘9,5/10’ en ‘Heel Goed’ geschreven.</p><p>Als ik hem aanklamp en al z&#x27;n Frans uit hem schud als appelen uit perenbomen zegt hij: ‘Het huis la maison de jongen le garçon het meisje la fille de broer le frère de zuster la soeur de vader le père de moeder la mère où est le garçon le garçon est dans la rue où est la fille la fille est dans la maison qu&#x27;est-ce que c&#x27;est c&#x27;est une plume qu&#x27;est-ce que c&#x27;est c&#x27;est un arbre qu&#x27;est-ce que c&#x27;est c&#x27;est une table.’</p></div></article><article class="frag verse" id="f-XXX"><span class="fnum">XXX</span><div class="ftext"><p>Sjarel, ik heb uw gat gezien.</p><p>Sjarel &#x27;t was net een vliegmasjien.</p></div></article><article class="frag" id="f-XXXI"><span class="fnum">XXXI</span><div class="ftext"><p>De specialist in Hasselt heeft gezegd dat mijn vader manisch-depressief is en dat er niets aan te doen is behalve pillen en verder wachten tot het weer is overgewaaid.</p><p>Mijn moeder begrijpt er niets van, van manisch-depressief.</p><p>Jan heeft z&#x27;n schouders opgehaald en gezegd: ‘Specialist van mijn reet.’</p><p>Mijn grootmoeder is luidkeels gaan jammeren.</p><p>Soms doet mijn vader de eigenaardigste dingen. Met een batterij blauwe geschelpten onder z&#x27;n snelbinder snort hij naar Dikke Louis die tussen Kerkhoven en Balen in een soort schoongemaakte stallingen aan de oever van het kanaal woont en komt pas dagen later strontlazarus en met een paar waardeloze witpennen van Dikke Louis weer naar huis en kruipt stante pede onder de wol voor een uur of vierentwintig.</p><p>Soms haalt hij de deur van de voorkamer uit haar hengsels en kiepert die op de mesthoop.</p><p>Aan de domste dingen geeft hij z&#x27;n laatste centiemen uit: op een dag heeft hij zelfs een fiets met een sportstuur en versnellingen voor me meegebracht.</p><p>Mijn vader is net als alle andere vaders van alle andere kinderen van heel Leopoldsburg, soms vriendelijk, soms boos, een jonge, nog sterke man, een man in de kracht van zijn bestaan. Soms neemt hij mij op z&#x27;n ene knie en m&#x27;n broer op z&#x27;n andere en zingt: ‘Ju ju paardje, we rijden naar Diest, koekjes halen, een volle kist.’</p><p>Op een dag snort hij op z&#x27;n Vespa naar Diest en komt weer thuis met een volle kist koekjes. Zulke dingen doet mijn vader als hij manisch-depressief is. Soms schiet hij, om niet naar de mijn te hoeven trekken, een kogel van z&#x27;n Long Rifle door de dikke teen van z&#x27;n rechtervoet en brult en briest dat horen en zien vergaan.</p></div></article><article class="frag" id="f-XXXII"><span class="fnum">XXXII</span><div class="ftext"><p>Mijn grootmoeder zegt dat Jan een goddeloze man is, maar dat hij z&#x27;n gerechte straf niet zal kunnen ontlopen.</p><p>Soms komt de pastoor even bij ons aanlopen en informeert bij m&#x27;n grootmoeder naar de stand van zaken omtrent Jan en bij m&#x27;n moeder naar de stand van zaken omtrent mijn vader. Beiden hebben haast alle hoop laten varen en de pastoor suggereert een noveen. En dat is van het goede te veel.</p><p>Op 1 mei staat Jan goedgemutst en welgeluimd laat op en trekt hij z&#x27;n beste pak, z&#x27;n zondagse, aan. Het is een smetteloos en fijngesteven donkergrijs pak in drie delen met een fijn wit krijtstreepje er verticaal overheen.</p><p>Hij neemt de tijd om uitgebreid te ontbijten, smult ingespannen van z&#x27;n brood en z&#x27;n spek en z&#x27;n vet en z&#x27;n suiker en z&#x27;n zout en leest er de redactionele stukken van de Volksgazet van 30 april nog eens aandachtig op na.</p><p>Dan stapt hij zingend en fluitend naar het dorp en gaat er aan het hoofd van de optocht staan. Later marcheert hij fier in de spits van de optocht en zwaait zijn reusachtige vlaggenstok met de enorme rode doek rakelings over de hoofden van z&#x27;n kameraden heen.</p><p>Het is het vaandel der vrijheid, heeft Jan gezegd, maar m&#x27;n grootmoeder heeft gezegd dat Jan z&#x27;n gerechte straf wel in het vagevuur zal krijgen.</p><p>Trots en uit volle borst bezingt Jan de zogeheten Internationale die alle mensen geluk brengt.</p><p>Ik zeg: ‘Wat is die Internationale waarover Jan het heeft?’</p><p>En mijn grootmoeder zegt dat het alleen maar een goddeloos lied is en dat Gaston Oeyen wel aan de macht zal blijven, hoe hard Jan en z&#x27;n kameraden tot in het holst van de nacht ook in het Volkshuis tekeer mogen gaan.</p><p>Maar Jan zegt dat achter de oostelijke horizon de vrijheid, de broederlijkheid en de gelijkheid eraan komen gezet en nu niet lang meer op zich zullen laten wachten, op z&#x27;n hoogst tot na de zomer.</p><p>Mijn grootmoeder blijft herhalen dat Jan een goddeloze is en dat hij z&#x27;n gerechte straf wel zal krijgen in het hiernamaals.</p><p>Ik zeg: ‘Wat is dat hiernamaals waarover grootmoeder het heeft?’</p><p>En Jan antwoordt dat het allemaal alleen maar politieke propaganda is en dat alles binnenkort beter wordt, ten laatste volgend jaar.</p></div></article><article class="frag verse" id="f-XXXIII"><span class="fnum">XXXIII</span><div class="ftext"><p>Oh mein Papa, er war ein wunderbarer Clown,</p><p>Oh mein Papa, er war ein groszer Künstler,</p><p>Oh mein Papa,</p><p>Oh mein Papa.</p></div></article><article class="frag verse" id="f-XXXIV"><span class="fnum">XXXIV</span><div class="ftext"><p>Ach, tien miljoen ton zand bedekt opnieuw de tijd.</p><p>Tien miljoen herinneringen bedelven opnieuw de comateuze Wasted Youth.</p></div></article>
+    </div>
+  </div>
+
+  <div class="q" data-id="l2_cirkel" data-title="2. Cirkelstructuur">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">2</span>Cirkelstructuur</h3>
+    <p>Lees fragment I en fragment XXXIV na elkaar.</p>
+    <div class="grid2"><div class="quote2"><b>I</b><br>Tien miljoen ton zand bedekt de tijd.<br>Tien miljoen herinneringen bedelven de comateuze Wasted Youth.</div><div class="quote2"><b>XXXIV</b><br>Ach, tien miljoen ton zand bedekt opnieuw de tijd.<br>Tien miljoen herinneringen bedelven opnieuw de comateuze Wasted Youth.</div></div>
+    <label class="fl">Wat verandert er tussen beide fragmenten?</label><textarea rows="2"></textarea>
+    <label class="fl">Wat betekent het zand?</label><textarea rows="2"></textarea>
+    <label class="fl">Waarom worden herinneringen "bedolven"?</label><textarea rows="2"></textarea>
+    <label class="fl">Is vertellen een poging om het verleden terug te winnen?</label><textarea rows="2"></textarea>
+  </div>
+
+  <div class="q" data-id="l2_expert" data-title="3. Expertgroepen">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">3</span>Expertgroepen</h3>
+    <p>Kies je expertgroep, lees je fragmenten opnieuw (klik op een nummer om ernaartoe te springen) en beantwoord de vijf vragen.</p>
+    <div class="choice">
+      <label><input type="radio" name="l2_groep" value="A" data-label="Expertgroep">Groep A</label>
+      <label><input type="radio" name="l2_groep" value="B" data-label="Expertgroep">Groep B</label>
+      <label><input type="radio" name="l2_groep" value="C" data-label="Expertgroep">Groep C</label>
+      <label><input type="radio" name="l2_groep" value="D" data-label="Expertgroep">Groep D</label>
+    </div>
+    <div class="grp-info" data-g="A"><b>Groep A: refreinen, liedjes, ballade en compositie</b><br>Fragmenten: <a href="#f-I">I</a><a href="#f-V">V</a><a href="#f-X">X</a><a href="#f-XIX">XIX</a><a href="#f-XXIII">XXIII</a><a href="#f-XXXIII">XXXIII</a><a href="#f-XXXIV">XXXIV</a></div>
+    <div class="grp-info" data-g="B"><b>Groep B: Jan, politiek, religie en ideologie</b><br>Fragmenten: <a href="#f-VI">VI</a><a href="#f-XXII">XXII</a><a href="#f-XXVI">XXVI</a><a href="#f-XXXII">XXXII</a></div>
+    <div class="grp-info" data-g="C"><b>Groep C: familie, armoede, geweld en psychische kwetsbaarheid</b><br>Fragmenten: <a href="#f-II">II</a><a href="#f-III">III</a><a href="#f-XI">XI</a><a href="#f-XV">XV</a><a href="#f-XVIII">XVIII</a><a href="#f-XXXI">XXXI</a></div>
+    <div class="grp-info" data-g="D"><b>Groep D: ruimte, geschiedenis, school en kinderfantasie</b><br>Fragmenten: <a href="#f-XII">XII</a><a href="#f-XIII">XIII</a><a href="#f-XIV">XIV</a><a href="#f-XX">XX</a><a href="#f-XXIX">XXIX</a></div>
+    <label class="fl">1. Wat gebeurt er letterlijk?</label><textarea rows="3"></textarea>
+    <label class="fl">2. Welk thema staat centraal?</label><textarea rows="2"></textarea>
+    <label class="fl">3. Welke twee stijlmiddelen vallen op? Geef een kort citaat.</label><textarea rows="3"></textarea>
+    <label class="fl">4. Horen we vooral de stem van het kind of van de volwassene? Waaraan merk je dat?</label><textarea rows="2"></textarea>
+    <label class="fl">5. Wat zegt het fragment over de samenleving waarin het kind opgroeit?</label><textarea rows="3"></textarea>
+  </div>
+
+  <div class="q" data-id="l2_mix" data-title="4. Nieuwe groepen">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">4</span>Nieuwe groepen</h3>
+    <p>Vorm een nieuwe groep met minstens één leerling uit elke expertgroep. Elke expert licht zijn of haar fragmenten toe in maximaal één minuut. Noteer per expert het belangrijkste inzicht.</p>
+    <div class="grid2">
+      <div><label class="fl">Inzicht expert groep A</label><textarea rows="2"></textarea></div>
+      <div><label class="fl">Inzicht expert groep B</label><textarea rows="2"></textarea></div>
+      <div><label class="fl">Inzicht expert groep C</label><textarea rows="2"></textarea></div>
+      <div><label class="fl">Inzicht expert groep D</label><textarea rows="2"></textarea></div>
+    </div>
+    <label class="fl">Samen: "De jeugd van de verteller wordt voorgesteld als …"</label><textarea rows="3"></textarea>
+  </div>
+
+  <div class="q" data-id="l2_verbind" data-title="5. Verbinding met Binnendoor naar Beverlo">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">5</span>Verbinding met verhaal 1</h3>
+    <label class="fl">In beide verhalen betekent een fiets …</label><textarea rows="2"></textarea>
+    <label class="fl">In <i>Binnendoor naar Beverlo</i> wil de verteller ontsnappen aan …, terwijl de verteller in <i>Met Jan in de metropool</i> terugkeert naar …</label><textarea rows="2"></textarea>
+    <label class="fl">Beide verhalen zijn tragikomisch omdat …</label><textarea rows="2"></textarea>
+  </div>
+
+  <div class="q" data-id="l2_exit" data-title="6. Exit-ticket lesuur 2">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">6</span>Exit-ticket</h3>
+    <p>"De titel <i>Wasted Youth</i> is …"</p>
+    <div class="choice">
+      <label><input type="radio" name="l2_exitkeuze" value="passend" data-label="De titel is">passend</label>
+      <label><input type="radio" name="l2_exitkeuze" value="niet volledig passend" data-label="De titel is">niet volledig passend</label>
+    </div>
+    <label class="fl">… omdat</label><textarea rows="3"></textarea>
+    <label class="fl">Tekstsignaal 1 (citaat of fragmentnummer)</label><input type="text">
+    <label class="fl">Tekstsignaal 2 (citaat of fragmentnummer)</label><input type="text">
+  </div>
+  <div class="pager"><button class="btn ghost" data-go="t2">◀ Track 02</button><button class="btn alt" data-go="t4">Kant B ▶</button></div>
+</section>
+
+<!-- ================= T4 LESUUR 3 ================= -->
+<section class="track" id="t4" data-title="04 · De stem van Berckmans nabouwen (lesuur 3)">
+  <div class="thead"><span class="tnum">04</span><span class="side-tag">Kant B · track 04 · lesuur 3</span>
+    <h2>De stem van Berckmans <span class="hl">nabouwen</span></h2>
+    <p class="lead">Van lezer naar schrijver: je bouwt een gereedschapskist, kijkt naar de auteur zelf en schrijft een eigen tekst. Daarna reflecteer je eerlijk op je schrijfproces met AI.</p>
+    <div><span class="lpd">LPD 4</span><span class="lpd">LPD 5</span><span class="lpd">LPD 6</span><span class="lpd">LPD 8</span><span class="lpd">LPD 11</span><span class="lpd">LPD 12</span><span class="lpd">LPD 14</span></div>
+  </div>
+
+  <div class="q tape" data-id="l3_retrieval" data-title="1. Retrieval: stijlkenmerken">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">1</span>Retrieval</h3>
+    <p>Noteer uit je geheugen, zonder terug te bladeren, zoveel mogelijk kenmerken van Berckmans' stijl.</p>
+    <textarea rows="4"></textarea>
+  </div>
+
+  <div class="q" data-id="l3_video" data-title="2. Video's">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">2</span>Video's</h3>
+    <p>Bekijk de twee video's en beantwoord de kijkvragen.</p>
+    <div class="grid2">
+      <div><div class="media"><iframe loading="lazy" title="Video 1 over J.M.H. Berckmans" src="https://www.youtube-nocookie.com/embed/5dSWqQgth_U" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><p class="hint" style="margin-top:12px">Video 1 · <a href="https://youtu.be/5dSWqQgth_U" target="_blank" rel="noopener">open op YouTube</a></p></div>
+      <div><div class="media"><iframe loading="lazy" title="Video 2 over J.M.H. Berckmans" src="https://www.youtube-nocookie.com/embed/8lS4DlbazVA" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><p class="hint" style="margin-top:12px">Video 2 · <a href="https://youtu.be/8lS4DlbazVA" target="_blank" rel="noopener">open op YouTube</a></p></div>
+    </div>
+    <label class="fl">Welke geschreven stijlkenmerken hoor je in zijn spreken?</label><textarea rows="2"></textarea>
+    <label class="fl">Hoe gebruikt hij tempo, herhaling en intonatie?</label><textarea rows="2"></textarea>
+    <label class="fl">Welke verschillen bestaan er tussen de auteur en zijn literaire vertellers?</label><textarea rows="2"></textarea>
+    <label class="fl">Verandert de video je interpretatie van de verhalen? Hoe?</label><textarea rows="2"></textarea>
+  </div>
+
+  <div class="q" data-id="l3_kist" data-title="3. Mijn Berckmans-gereedschapskist">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">3</span>Jouw Berckmans-gereedschapskist</h3>
+    <p>Vul elk gereedschap in voor je eigen tekst: welke plaats, welk voorwerp, welk refrein kies jij?</p>
+    <div class="toolrow"><span class="n">1</span><b>een concrete plaats</b><input type="text" data-label="Concrete plaats"></div>
+    <div class="toolrow"><span class="n">2</span><b>een gewoon voorwerp</b><input type="text" data-label="Gewoon voorwerp"></div>
+    <div class="toolrow"><span class="n">3</span><b>een herkenbare vertellersstem</b><input type="text" data-label="Vertellersstem"></div>
+    <div class="toolrow"><span class="n">4</span><b>herhaling of refrein</b><input type="text" data-label="Herhaling/refrein"></div>
+    <div class="toolrow"><span class="n">5</span><b>een uitgebreide opsomming</b><input type="text" data-label="Opsomming"></div>
+    <div class="toolrow"><span class="n">6</span><b>botsende taalregisters</b><input type="text" data-label="Botsende registers"></div>
+    <div class="toolrow"><span class="n">7</span><b>overgang van humor naar pijn</b><input type="text" data-label="Humor → pijn"></div>
+    <div class="toolrow"><span class="n">8</span><b>vermenging van werkelijkheid en verbeelding</b><input type="text" data-label="Werkelijkheid + verbeelding"></div>
+    <div class="toolrow"><span class="n">9</span><b>een onderliggende behoefte of verlieservaring</b><input type="text" data-label="Behoefte/verlies"></div>
+  </div>
+
+  <div class="q" data-id="l3_schrijf" data-title="4. Creatieve schrijfopdracht">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">4</span>Creatieve schrijfopdracht</h3>
+    <p>Kies één van de twee mogelijkheden.</p>
+    <div class="choice">
+      <label><input type="radio" name="l3_keuze" value="A" data-label="Gekozen opdracht">Keuze A · Het verzoekschrift</label>
+      <label><input type="radio" name="l3_keuze" value="B" data-label="Gekozen opdracht">Keuze B · De ballade van een plaats</label>
+    </div>
+    <div class="chopt" data-c="A">
+      <p>Schrijf een tekst van <b>ongeveer 250 woorden</b> waarin iemand een officiële instantie om een eenvoudig voorwerp vraagt. Vink de voorwaarden af terwijl je schrijft:</p>
+      <ul class="ckl">
+        <li><label><input type="checkbox" data-label="A · formele aanspreking">formele aanspreking</label></li>
+        <li><label><input type="checkbox" data-label="A · minstens drie herhalingen">minstens drie herhalingen</label></li>
+        <li><label><input type="checkbox" data-label="A · uitgebreide opsomming">één uitgebreide opsomming</label></li>
+        <li><label><input type="checkbox" data-label="A · beleefd → emotioneel">overgang van beleefd naar emotioneel</label></li>
+        <li><label><input type="checkbox" data-label="A · crescendo">crescendo</label></li>
+        <li><label><input type="checkbox" data-label="A · voorwerp met symbolische betekenis">het voorwerp krijgt een symbolische betekenis</label></li>
+      </ul>
+    </div>
+    <div class="chopt" data-c="B">
+      <p>Schrijf <b>vijf genummerde herinneringsfragmenten</b> over een echte of fictieve plaats. Vink de voorwaarden af terwijl je schrijft:</p>
+      <ul class="ckl">
+        <li><label><input type="checkbox" data-label="B · openingszin keert terug">een openingszin die aan het einde terugkeert</label></li>
+        <li><label><input type="checkbox" data-label="B · rijmpje of refrein">minstens één kort rijmpje of refrein</label></li>
+        <li><label><input type="checkbox" data-label="B · voorwerp als leidmotief">een concreet voorwerp als leidmotief</label></li>
+        <li><label><input type="checkbox" data-label="B · kinderblik vs volwassen inzicht">een botsing tussen kinderlijke waarneming en volwassen inzicht</label></li>
+        <li><label><input type="checkbox" data-label="B · opsomming">één opsomming</label></li>
+        <li><label><input type="checkbox" data-label="B · humor → ernst">één overgang van humor naar ernst</label></li>
+      </ul>
+    </div>
+    <p class="hint">Je mag volledig fictief schrijven. Persoonlijke onthullingen zijn niet vereist.</p>
+    <div class="callout">Gebruik de AI-schrijfcoach als je vastloopt. Bewaar je gesprekken en tussenversies: je hebt ze nodig voor de reflectie.
+      <div class="btnrow" style="margin-top:10px"><a class="btn" href="https://m365.cloud.microsoft/chat/?titleId=T_5beaa625-f74a-ab43-5979-de138b3e5826&amp;source=embedded-builder" target="_blank" rel="noopener">✎ Open de AI-schrijfcoach ↗</a><span style="font-weight:400;font-size:.88rem">Je logt in met je schoolaccount (Microsoft 365).</span></div>
+    </div>
+    <label class="fl" for="schrijfTekst">Mijn tekst</label>
+    <textarea id="schrijfTekst" rows="14" data-wc="230-270" data-label="Mijn creatieve tekst"></textarea><div class="wc"></div>
+    <div class="btnrow"><button class="btn ghost" id="saveVersion">⧉ Bewaar deze versie</button><span class="hint">Maak een momentopname vóór en na elke AI-hulp.</span></div>
+    <div class="versions" id="versions"></div>
+  </div>
+
+  <div class="q" data-id="l3_zelfeval" data-title="5. Zelfevaluatie schrijfwerk">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">5</span>Evalueer je eigen schrijfwerk</h3>
+    <p class="hint">Klik per criterium op het niveau dat bij jouw tekst past.</p>
+    <div class="tscroll"><table class="t rub" id="rubWrite"></table></div>
+  </div>
+
+  <div class="paper" style="background:var(--ink);color:var(--paper2);box-shadow:8px 8px 0 var(--rust)">
+    <div class="side-tag" style="background:var(--nic);color:var(--ink)">Reflectie</div>
+    <h3 style="font-size:1.8rem;text-transform:uppercase;margin:12px 0 8px">Wie schreef mijn tekst?</h3>
+    <p>Je schreef een verzoekschrift of een herinneringsballade met stijltechnieken uit de verhalen van Berckmans, en je kon daarbij een AI-assistent als schrijfcoach gebruiken. Nu onderzoek je hoe jouw tekst ontstond: welke ideeën en formuleringen kwamen van jou, wat droeg AI bij, en welke beslissingen nam jij?</p>
+    <p style="color:var(--nic);font-weight:600">Je wordt beoordeeld op de concreetheid en diepgang van je reflectie. Een eerlijk beschreven moeilijkheid is waardevoller dan een mooi verhaal over een probleemloos schrijfproces.</p>
+    <p><b>1. Bewaar sporen van je schrijfproces.</b> Gebruik je bewaarde versies en gesprekken. Kun je iets niet meer reconstrueren? Zeg dat dan, en verzin geen tussenstappen.</p>
+  </div>
+
+  <div class="q" data-id="l3_aitabel" data-title="6. Mijn bijdrage en de AI-bijdrage">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">6</span>Maak jouw bijdrage en de AI-bijdrage zichtbaar</h3>
+    <p>Vul de tabel in met concrete voorbeelden. Schrijf gerust <b>"geen AI-bijdrage"</b> als dat zo is. Ideeën, structuur, volledige zinnen en spellingcorrecties zijn verschillende soorten hulp: maak dat onderscheid zichtbaar.</p>
+    <div class="tscroll"><table class="t">
+      <tr><th style="width:17%">Onderdeel</th><th>Mijn oorspronkelijke inbreng</th><th>Bijdrage van AI</th><th>Mijn uiteindelijke keuze en reden</th></tr>
+      <tr><td><b>Onderwerp, personage en onderliggende betekenis</b></td><td><textarea placeholder="Wat bedacht ik zelf?" data-label="Onderwerp · eigen inbreng"></textarea></td><td><textarea placeholder="Welke ideeën stelde AI voor?" data-label="Onderwerp · AI"></textarea></td><td><textarea placeholder="Wat behield of veranderde ik? Waarom?" data-label="Onderwerp · keuze en reden"></textarea></td></tr>
+      <tr><td><b>Structuur</b></td><td><textarea placeholder="Hoe wilde ik mijn tekst opbouwen?" data-label="Structuur · eigen inbreng"></textarea></td><td><textarea placeholder="Welke wijzigingen stelde AI voor?" data-label="Structuur · AI"></textarea></td><td><textarea placeholder="Welke opbouw koos ik uiteindelijk?" data-label="Structuur · keuze en reden"></textarea></td></tr>
+      <tr><td><b>Stijl en formuleringen</b></td><td><textarea placeholder="Welke zin of techniek kwam van mij?" data-label="Stijl · eigen inbreng"></textarea></td><td><textarea placeholder="Welke formulering of techniek kwam van AI?" data-label="Stijl · AI"></textarea></td><td><textarea placeholder="Wat nam ik letterlijk over, paste ik aan of verwierp ik?" data-label="Stijl · keuze en reden"></textarea></td></tr>
+    </table></div>
+    <label class="fl">Maximaal drie relevante AI-uitwisselingen (plak ze hier, kort)</label><textarea rows="5"></textarea>
+  </div>
+
+  <div class="q" data-id="l3_reflectie" data-title="7. Mijn reflectie (200–300 woorden)">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">7</span>Schrijf je reflectie</h3>
+    <p>Schrijf een samenhangende tekst van <b>200–300 woorden</b>. Gebruik de vragen hieronder als leidraad en verwerk minstens <b>twee korte tekstvoorbeelden</b>.</p>
+    <div class="warn" style="margin-top:6px"><b>Schrijf de reflectie zelf, zonder AI.</b> Je mag je gesprekken en tekstversies raadplegen. Als AI je reflectie schrijft, wordt juist jouw eigen inzicht in het schrijfproces onzichtbaar.</div>
+    <details class="guide"><summary>A. Wat wilde ik zelf vertellen?</summary><p>Wat was jouw oorspronkelijke idee? Waarom koos je dit onderwerp, deze plaats of dit voorwerp? Welke emotie of betekenis wilde je overbrengen?<br>– <b>Verzoekschrift:</b> wat verlangt je personage eigenlijk, achter de vraag om een voorwerp?<br>– <b>Ballade:</b> wat wil je over de plaats of de herinnering voelbaar maken?</p></details>
+    <details class="guide"><summary>B. Waarvoor gebruikte ik AI?</summary><p>Beschrijf één concrete hulpvraag. Wat liep er vast en wat hoopte je dat AI zou doen? Was de hulp vooral gericht op ideeën, structuur, stijl, formulering of taalzorg? Vermijd algemene uitspraken zoals <i>"AI hielp mij beter schrijven"</i>, en beschrijf wat er echt veranderde.</p></details>
+    <details class="guide"><summary>C. Welke beslissing nam ik zelf?</summary><p>Bespreek één AI-suggestie die je overnam of aanpaste en, als die er was, één suggestie die je niet gebruikte. Vergelijk je oorspronkelijke formulering met de uiteindelijke versie. Leg uit waarom jouw keuze de tekst sterker maakte, of waarom je achteraf twijfelt. Nam je alle suggesties over? Welke had je dan kritischer moeten bekijken?</p></details>
+    <details class="guide"><summary>D. Hoe herkenbaar bleef mijn eigen stem?</summary><p>Welk fragment vind je het meest van jezelf, en waarom? Is er ook een passage die goed klinkt, maar die je zelf niet zo zou formuleren of moeilijk kunt uitleggen? Wat zegt dat over jouw aandeel in het eindresultaat? Bespreek ook één stijltechniek, zoals herhaling, opsomming, registerwissel of crescendo (verzoekschrift) of refrein, cirkelstructuur, zintuiglijke details of kinderblik tegenover volwassen terugblik (ballade). Wie bracht die techniek in, en welk effect heeft ze op de lezer?</p></details>
+    <details class="guide"><summary>E. Wat kan ik nu zelf beter?</summary><p>Welke concrete schrijfvaardigheid heb je geoefend? Wat kun je bij een volgende opdracht zonder AI proberen? Eindig met één uitvoerbaar voornemen:<br><i>"Bij mijn volgende schrijfopdracht zal ik eerst zelf … Daarna zal ik AI eventueel gebruiken om … Ik controleer dan of …"</i></p></details>
+    <label class="fl" for="reflTekst">Mijn reflectie</label>
+    <textarea id="reflTekst" rows="14" data-wc="200-300"></textarea><div class="wc"></div>
+  </div>
+
+  <div class="q" data-id="l3_zelfst" data-title="8. Zelfstandigheidscheck">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">8</span>Zelfstandigheidscheck</h3>
+    <p>Kies één zin uit je eindtekst die door AI werd voorgesteld of sterk beïnvloed. Gebruikte je geen AI-formuleringen? Kies dan een eigen zin en maak een tweede versie met een andere stijltechniek.</p>
+    <label class="fl">De gekozen zin</label><textarea rows="2"></textarea>
+    <label class="fl">Mijn herschrijving zonder AI (andere woorden, zelfde bedoelde effect)</label><textarea rows="2"></textarea>
+    <label class="fl">In twee zinnen: wat veranderde ik, en welke versie verkies ik?</label><textarea rows="3"></textarea>
+  </div>
+
+  <div class="q" data-id="l3_zelfcontrole" data-title="9. Zelfcontrole vóór het indienen">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">9</span>Zelfcontrole</h3>
+    <ul class="ckl">
+      <li><label><input type="checkbox" data-label="Ik maak onderscheid tussen mijn ideeën, AI-voorstellen en mijn uiteindelijke beslissingen.">Ik maak onderscheid tussen mijn ideeën, AI-voorstellen en mijn uiteindelijke beslissingen.</label></li>
+      <li><label><input type="checkbox" data-label="Ik geef concrete voorbeelden uit mijn schrijfproces.">Ik geef concrete voorbeelden uit mijn schrijfproces.</label></li>
+      <li><label><input type="checkbox" data-label="Ik leg uit waarom ik iets veranderde, behield of verwierp.">Ik leg uit waarom ik iets veranderde, behield of verwierp.</label></li>
+      <li><label><input type="checkbox" data-label="Ik bespreek het effect van minstens één stijltechniek.">Ik bespreek het effect van minstens één stijltechniek.</label></li>
+      <li><label><input type="checkbox" data-label="Ik formuleer een haalbare volgende stap.">Ik formuleer een haalbare volgende stap.</label></li>
+    </ul>
+  </div>
+
+  <div class="q" data-id="l3_rubric" data-title="10. Evalueer je reflectie">
+    <span class="done-stamp">ingevuld</span>
+    <h3><span class="qn">10</span>Evalueer je eigen reflectie</h3>
+    <p class="hint">Klik per criterium op het niveau dat bij jouw reflectie past.</p>
+    <div class="tscroll"><table class="t rub" id="rubRefl"></table></div>
+  </div>
+  <div class="pager"><button class="btn ghost" data-go="t3">◀ Track 03</button><button class="btn alt" data-go="t5">Track 05 ▶</button></div>
+</section>
+
+<!-- ================= T5 OEFENZONE ================= -->
+<section class="track" id="t5" data-title="05 · Oefenzone">
+  <div class="thead"><span class="tnum">05</span><span class="side-tag">Kant B · track 05</span>
+    <h2>De <span class="hr">oefenzone</span></h2>
+    <p class="lead">Leestests, woordenschat, stijlmiddelen en spelling. Alles wordt automatisch verbeterd. Je score telt bij elke controle; kijk je de oplossingen in, dan ligt je score vast.</p>
+    <div><span class="lpd">LPD 1</span><span class="lpd">LPD 10</span><span class="lpd">LPD 11</span><span class="lpd">LPD 12</span><span class="lpd">LPD 13</span></div>
+  </div>
+  <div class="ex tape" data-ex="lees1"></div>
+  <div class="ex" data-ex="lees2"></div>
+  <div class="ex tape r" data-ex="woord"></div>
+  <div class="ex" data-ex="woord2"></div>
+  <div class="ex tape" data-ex="stijl"></div>
+  <div class="ex" data-ex="sort"></div>
+  <div class="ex tape r" data-ex="spel"></div>
+  <div class="ex" data-ex="spelmc"></div>
+  <div class="pager"><button class="btn ghost" data-go="t4">◀ Track 04</button><button class="btn alt" data-go="t6">Track 06 ▶</button></div>
+</section>
+
+<!-- ================= T6 EXIT ================= -->
+<section class="track" id="t6" data-title="06 · Exit-ticket quiz">
+  <div class="thead"><span class="tnum">06</span><span class="side-tag">Kant B · track 06</span>
+    <h2>Exit-<span class="hl">ticket</span></h2>
+    <p class="lead">Tien vragen over de kern. Begrijp je waar het in deze verhalen echt om draait?</p>
+    <div><span class="lpd">LPD 1</span><span class="lpd">LPD 8</span><span class="lpd">LPD 11</span></div>
+  </div>
+  <div class="ex tape" data-ex="exit"></div>
+  <div class="pager"><button class="btn ghost" data-go="t5">◀ Track 05</button><button class="btn alt" data-go="t7">Scorebord ▶</button></div>
+</section>
+
+<!-- ================= T7 FINISH ================= -->
+<section class="track" id="t7" data-title="07 · Scorebord">
+  <div class="thead"><span class="tnum">07</span><span class="side-tag">Outro</span>
+    <h2>Eindstreep: <span class="hl">scorebord</span></h2>
+    <p class="lead">Je hele traject in één oogopslag. Exporteer daarna alles als pdf en dien die in.</p>
+  </div>
+  <div class="grid2" style="align-items:start">
+    <div class="board"><table id="boardTable"></table></div>
+    <div class="paper tape" style="margin-top:0">
+      <div class="byline">Voortgang traject</div>
+      <div class="bigpct" style="color:var(--ink)" id="finPct">0%</div>
+      <div class="bar" style="background:rgba(22,19,15,.15)"><i id="finBar" style="width:0"></i></div>
+      <p id="finOpen" class="hint"></p>
+      <h3 style="text-transform:uppercase;margin:22px 0 6px">Exporteer als pdf</h3>
+      <p style="font-size:.95rem">Je krijgt een nette pdf met al je antwoorden, je teksten, je zelfevaluaties en je scores. Kies in het afdrukvenster bij <b>Bestemming</b> voor <b>"Opslaan als PDF"</b>.</p>
+      <div class="btnrow"><button class="btn" id="exportBtn">⬇ Exporteer als pdf</button></div>
+      <div class="err" id="exportErr"></div>
+      <details class="guide" style="margin-top:24px"><summary>Opnieuw beginnen</summary><p>Dit wist al je antwoorden en scores in deze browser. Exporteer eerst je pdf.</p><button class="btn ghost" id="resetBtn">Alles wissen</button></details>
+    </div>
+  </div>
+  <div class="pager"><button class="btn ghost" data-go="t6">◀ Track 06</button><button class="btn ghost" data-go="t8">Voor de leraar ▶</button></div>
+</section>
+
+<!-- ================= T8 LERAAR ================= -->
+<section class="track" id="t8" data-title="Voor de leraar">
+  <div class="thead"><span class="tnum">LK</span><span class="side-tag">Leraarsluik</span>
+    <h2>Leerplan&shy;koppeling <span class="hr">III-Ned-da</span></h2>
+    <p class="lead">Leerplan Nederlands 3de graad D/A-finaliteit (Katholiek Onderwijs Vlaanderen, D/2024/13.758/276). Per onderdeel staan alle gerealiseerde leerplandoelen, gevolgd door een dekkingscheck.</p>
+  </div>
+  <div class="paper tscroll">
+    <table class="t">
+      <tr><th style="width:22%">Onderdeel</th><th style="width:14%">LPD</th><th>Wat de leerling doet</th></tr>
+      <tr><td><b>01 Info + webquest</b></td><td>1, 2, 13, 14</td><td>Haalt hoofdpunten uit drie webteksten (LPD 1), selecteert relevante info en beoordeelt de betrouwbaarheid van Wikipedia, Schrijversgewijs en het Letterenhuis (LPD 2), verwerft literaire vaktaal: grauwzone, alter ego, register, poète maudit (LPD 13), en zet zoek- en leesstrategieën in (LPD 14).</td></tr>
+      <tr><td><b>02 Lesuur 1 · Binnendoor naar Beverlo</b></td><td>3, 6, 8, 9, 11, 13, 14</td><td>Vat de tekst samen in ±60 woorden in eigen woorden (LPD 3), bespreekt de gevoelslijn en stellingen met een buur (LPD 6), verwoordt beleving en interpretatie (LPD 8), bespreekt de relevantie: armoede, eenzaamheid, falende instellingen (LPD 9), analyseert herhaling, opsomming, registerwissel en ritme (LPD 11), en gebruikt laagfrequente woorden (LPD 13).</td></tr>
+      <tr><td><b>03 Lesuur 2 · Met Jan in de metropool</b></td><td>6, 8, 9, 10, 11, 13, 14</td><td>Jigsaw met expertgroepen (LPD 6), interpreteert cirkelstructuur, titel en perspectief (LPD 8), koppelt aan samenleving: klasse, Koude Oorlog, religie, psychische kwetsbaarheid (LPD 9), onderzoekt hoe dialect, kinderrijmpjes, grof taalgebruik en kwetsende woorden identiteit en sociale omgang kleuren (LPD 10), compositie en stijlmiddelen (LPD 11), woordenschat (LPD 13).</td></tr>
+      <tr><td><b>04 Lesuur 3 · De stem nabouwen + AI-reflectie</b></td><td>4, 5, 6, 8, 11, 12, 14</td><td>Schrijft een doelgericht verzoekschrift of een ballade (LPD 4), drukt zich creatief uit met stijltechnieken (LPD 5), werkt in interactie met een AI-coach en verwerkt feedback (LPD 6), linkt video en verhaal aan interpretatie (LPD 8), crescendo en fragmentstructuur (LPD 11), taalzorg en bewust afwijkende vormen (LPD 12), en reflecteert metacognitief op het schrijfproces en AI-gebruik (LPD 14).</td></tr>
+      <tr><td><b>05 Oefenzone</b></td><td>1, 10, 11, 12, 13</td><td>Leestests over de hoofdlijnen en details (LPD 1), streektaal en ouder Vlaams (LPD 10, 13), stijlmiddelen en register (LPD 11), functionele spelling: progressieve spelling tegenover de huidige norm (LPD 12), en woordenschat in context (LPD 13).</td></tr>
+      <tr><td><b>06 Exit-ticket</b></td><td>1, 8, 11</td><td>Controleert de kern: symboliek, tragikomiek, perspectief, maatschappijkritiek, stijl.</td></tr>
+    </table>
+  </div>
+  <div class="grid2">
+    <div class="paper"><h3 style="margin-top:0;text-transform:uppercase">Dekkingscheck</h3>
+      <p><b>Gedekt:</b> LPD 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13 en 14.</p>
+      <p><b>Gedeeltelijk:</b> LPD 7+ (een eigen mening beargumenteren). Leerlingen argumenteren bij de stellingen (lesuur 1) en bij het exit-ticket over "Wasted Youth" (lesuur 2), maar er is geen afzonderlijke argumentatieve tekst of debat. Wil je dit uitbreiden, dan kun je een klasdebat koppelen aan de stelling "De instellingen helpen de man niet werkelijk vooruit".</p>
+      <p><b>Aandachtspunt LPD 6:</b> de interactie (buur, expertgroepen, nieuwe groepen) gebeurt in de klas. De app ondersteunt die met notitievelden, maar evalueert de interactie zelf niet.</p>
+    </div>
+    <div class="paper"><h3 style="margin-top:0;text-transform:uppercase">Praktisch</h3>
+      <ul style="padding-left:18px;margin:0">
+        <li>Alle antwoorden worden lokaal bewaard in de browser van de leerling (geen server, geen login). Op een gedeeld toestel kun je via track 07 alles wissen.</li>
+        <li>De leerling dient de pdf-export in. Die bevat alle open antwoorden, de schrijftekst, de bewaarde versies, de rubricscores en de automatische scores (met het aantal pogingen en of de oplossingen bekeken werden).</li>
+        <li>Video's, audio en lettertypes hebben internet nodig. De rest werkt ook offline.</li>
+        <li>De AI-schrijfcoach linkt naar je Microsoft 365 Copilot-agent. Leerlingen moeten aangemeld zijn met hun schoolaccount.</li>
+        <li>Verhaal 2 bevat expliciet en kwetsend taalgebruik. Leerlingen zien daarover een contextnoot vóór de tekst.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pager"><button class="btn ghost" data-go="t7">◀ Scorebord</button><span></span></div>
+</section>
+</main>
+</div>
+<footer class="foot">Binnendoor naar Berckmans · literair traject Nederlands 3de graad · verhalen © J.M.H. Berckmans, voor klasgebruik</footer>
+
+<div id="report"></div>
+
+<script>
+(function(){
+'use strict';
+var LS='berckmans_traject_v1';
+var S={f:{},sc:{},seen:{},v:[],cur:'t0'};
+try{var raw=localStorage.getItem(LS);if(raw){var o=JSON.parse(raw);for(var k in o)S[k]=o[k];}}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ---------- rubrics ---------- */
+var RUB_W={levels:['Uitstekend','Goed','Redelijk','Slecht'],crit:[
+ 'Vertellersstem en doelgerichtheid (LPD 4 en 5): heeft de tekst een herkenbare stem en bedoeling?',
+ 'Structuur (LPD 4 en 11): is er een crescendo of een betekenisvolle fragmentstructuur?',
+ 'Stijltechnieken (LPD 5): zijn herhaling, ritme, opsomming en registerwisseling bewust ingezet?',
+ 'Thematische gelaagdheid (LPD 5 en 8): gaat de tekst onder de oppervlakte over een behoefte, herinnering of verlies?',
+ 'Taalzorg en herwerking (LPD 4): zijn afwijkingen functioneel en is feedback verwerkt?']};
+var RUB_R={levels:['Uitstekend','Goed','Redelijk','Zwak','Ontbreekt volledig'],crit:[
+ ['Schrijfproces en eigen input versus AI-input zichtbaar maken',[
+  'Reconstrueert het proces helder: eigen vertrekpunt, AI-bijdragen en eindversie. Onderscheidt ideeën, structuur, formuleringen en taalcorrecties. Onderbouwt dit met minstens twee concrete voorbeelden en relevante processtukken.',
+  'Beschrijft het proces en maakt eigen en AI-bijdragen grotendeels duidelijk. Geeft minstens twee concrete voorbeelden, maar een stap of bijdrage blijft minder precies.',
+  'Beschrijft enkele stappen, maar het onderscheid tussen eigen werk en AI blijft gedeeltelijk onduidelijk. Geeft één bruikbaar voorbeeld of beperkt ondersteunend materiaal.',
+  'Geeft vooral algemene uitspraken zoals "AI hielp mij". Eigen bijdragen en AI-bijdragen zijn nauwelijks te onderscheiden; concrete voorbeelden ontbreken.',
+  'Geeft geen informatie over het schrijfproces of over de gebruikte hulp.']],
+ ['Eigen schrijfkeuzes kritisch verantwoorden',[
+  'Legt met concrete redenen uit waarom suggesties werden overgenomen, aangepast of verworpen. Vergelijkt mogelijkheden en bespreekt ook een beperking, twijfel of minder geslaagde keuze.',
+  'Verantwoordt concrete keuzes en legt uit wat daardoor verbeterde. Bespreekt een beperking of alternatief, maar werkt dit beperkt uit.',
+  'Beschrijft keuzes, maar motiveert ze vooral met algemene oordelen zoals "mooier" of "beter". Vergelijkt nauwelijks alternatieven.',
+  'Somt veranderingen op zonder te verklaren waarom ze passend zijn. Aanvaardt of verwerpt AI-suggesties zonder inhoudelijke afweging.',
+  'Bespreekt geen eigen beslissingen of afwegingen.']],
+ ['Inzicht in stijl, lezereffect en eigen stem',[
+  'Analyseert minstens één relevante stijltechniek met een precies tekstvoorbeeld. Legt het lezereffect én de bedoeling van de tekst uit. Onderzoekt concreet hoe de eigen stem behouden bleef of veranderde.',
+  'Bespreekt een passende stijltechniek met een tekstvoorbeeld en een aannemelijk effect. Licht ook de eigen stem toe, maar één van beide onderdelen blijft beperkt.',
+  'Herkent een techniek, maar legt het effect vaag uit. Bespreekt de eigen stem vooral algemeen of zonder ondersteunend voorbeeld.',
+  'Noemt een techniek zonder passende toelichting, of verwart technieken. Uitspraken over de eigen stem blijven ongefundeerd.',
+  'Bespreekt geen stijltechniek, lezereffect of eigen stem.']],
+ ['Leren, zelfstandig herwerken en feedforward',[
+  'Benoemt een concrete geleerde vaardigheid en een werkpunt. De zelfstandige herschrijving toont een bewuste poging om het gewenste effect te behouden of te veranderen; de vergelijking is inhoudelijk onderbouwd. Formuleert een haalbaar voornemen met een duidelijke rol voor eigen werk en eventuele AI-hulp.',
+  'Benoemt een vaardigheid en werkpunt. Maakt de herschrijving en verantwoordt de voorkeur. Het voornemen is uitvoerbaar, maar de aanpak of controle blijft beperkt uitgewerkt.',
+  'Benoemt vooral algemeen wat geleerd is. De herschrijving of toelichting is beperkt. Het voornemen geeft enige richting, maar nog weinig concrete stappen.',
+  'Zegt vooral dat de opdracht "leerzaam" of "moeilijk" was. De zelfstandige herwerking is nauwelijks uitgewerkt; het voornemen blijft vaag.',
+  'Geeft geen leerreflectie, zelfstandige herschrijving of voornemen.']]]};
+(function(){
+  var h='<tr><th>Criterium</th>'+RUB_W.levels.map(function(l){return '<th>'+l+'</th>'}).join('')+'</tr>';
+  RUB_W.crit.forEach(function(c,i){h+='<tr><td class="crit">'+esc(c)+'</td>'+RUB_W.levels.map(function(l){return '<td><label><input type="radio" name="rubw_'+i+'" value="'+l+'" data-label="'+esc(c)+'">'+l+'</label></td>'}).join('')+'</tr>'});
+  $('#rubWrite').innerHTML=h;
+  h='<tr><th>Criterium</th>'+RUB_R.levels.map(function(l){return '<th>'+l+'</th>'}).join('')+'</tr>';
+  RUB_R.crit.forEach(function(c,i){h+='<tr><td class="crit">'+esc(c[0])+'</td>'+c[1].map(function(d,j){return '<td><label><input type="radio" name="rubr_'+i+'" value="'+RUB_R.levels[j]+'" data-label="'+esc(c[0])+'"><b>'+RUB_R.levels[j]+'</b><br>'+esc(d)+'</label></td>'}).join('')+'</tr>'});
+  $('#rubRefl').innerHTML=h;
+})();
+
+/* ---------- exercises ---------- */
+var EX={
+lees1:{title:'Leestest · Binnendoor naar Beverlo',lpd:'LPD 1 · 13',type:'mc',intro:'Kies telkens het juiste antwoord.',items:[
+ {q:'Aan wie richt de verteller zijn brief?',o:['Aan dokter Matthijs','Aan de adviserend geneesheer van het ziekenfonds','Aan luitenant Vanderloef van het Leger des Heils','Aan Julia en Donaat'],a:1,f:'De brief opent met "geachte heer adviserend geneesheer". Via hem spreekt hij het ziekenfonds als instelling aan.'},
+ {q:'Wat kreeg hij van het Leger des Heils in ruil voor zijn radio en televisie?',o:['Een tweedehandse fiets','Twee flanellen lakens en een wollen deken','Een jas, een pet en een paar handschoenen','Een bed, een tafel en een stoel'],a:2,f:'De beloofde fiets was "weer niet voorradig". De lakens en de deken kreeg hij voor zijn klok en horloge.'},
+ {q:'Waar verblijven zijn ouders?',o:['In een asiel van het ziekenfonds','In Beverlo, bij Julia en Donaat','In het ziekenhuis van dokter Matthijs','In een villa in de stad'],a:0,f:'Hij bezocht hen twintig jaar geleden voor het laatst: een pijnlijk detail over zijn isolement.'},
+ {q:'Waarom moet de fiets "in het grootste geheim" worden geleverd?',o:['Omdat hij zich schaamt voor zijn armoede','Omdat het Leger des Heils het niet mag weten','Omdat er anders een storm van verzoekschriften zou volgen','Omdat fietsen zonder reflectoren verboden zijn'],a:2,f:'Hij denkt mee met de instelling en voorspelt aanvragen voor wasmachines, video\'s en reizen naar Benidorm: komisch, maar ook berekenend.'},
+ {q:'Welk onderdeel mag volgens de verteller zeker niet ontbreken?',o:['Versnellingen','De reflektoren','Een sportstuur','Een bagagedrager'],a:1,f:'"de wet schrijft die voor", en later: "vergeet u vooral de reflektoren niet".'},
+ {q:'Naar wie wil hij "binnendoor naar Beverlo" fietsen?',o:['Naar zijn ouders','Naar dokter Matthijs','Naar Julia en Donaat','Naar de dorpsschone'],a:2,f:'Daar zou hij taart eten, koffie drinken en herinneringen ophalen. De fiets staat voor contact.'},
+ {q:'Hoe lang woont hij al in zijn "vochtige gammele oude koude krot"?',o:['Twee jaar','Tien jaar','Twintig jaar','Sinds zijn kindertijd'],a:2,f:'"Twintig jaar" keert vaker terug: twintig jaar werken, twintig jaar zijn ouders niet gezien.'},
+ {q:'Hoe beschrijft hij zichzelf?',o:['Oud en ziek','Schizofreen','Alleen zwaarmoedig en arm','Tevreden maar eenzaam'],a:2,f:'"ik ben niet oud of ziek of schizofreen / ik ben alleen zwaarmoedig en arm". Maar hij betaalt wel elke maand voor medicatie en verzorging. Is hij betrouwbaar?'},
+ {q:'Wat zou hij met een fiets doen met het steungeld voor het Leger des Heils?',o:['Het zelf gaan uitdelen aan mensen die het nog harder nodig hebben','Er een bromfiets van kopen','Het op een spaarrekening zetten','Er een krant mee kopen'],a:0,f:'Een grootse dagdroom: de arme man wordt een fietsende weldoener die het hele land rondtrekt.'},
+ {q:'Wat beweert hij over de ziekenfondsen (via dokter Matthijs)?',o:['Ze zijn bijna failliet','Ze zijn schatrijk en de directeurs rijden in Mercedessen','Ze geven elke patiënt een fiets','Ze werken samen met het Leger des Heils'],a:1,f:'Hier slaat de beleefde toon om in verwijt: "kom nou / maakt u dat aan de ganzen wijs".'}]},
+lees2:{title:'Leestest · Met Jan in de metropool',lpd:'LPD 1 · 13',type:'mc',intro:'Kies telkens het juiste antwoord.',items:[
+ {q:'Wie is Jan?',o:['De vader van de verteller','De broer van de grootmoeder: de oudoom van de verteller','Een buurjongen','De pastoor'],a:1,f:'Fragment VI: "Jan, haar broer, mijn oudoom".'},
+ {q:'Welke krant leest Jan aan het ontbijt?',o:['Het Laatste Nieuws','De Standaard','De Volksgazet','Het Belang van Limburg'],a:2,f:'De Volksgazet was een socialistische krant. Dat past bij Jan, "steunpilaar van het plaatselijke rode rijk".'},
+ {q:'Welke overtuiging heeft Jan?',o:['Hij is diepgelovig katholiek','Hij is een overtuigde communist en noemt alles "politieke propaganda"','Hij is een fan van de Amerikanen','Politiek interesseert hem niet'],a:1,f:'Hij zingt de Internationale en droomt van een arbeidersparadijs achter het IJzeren Gordijn.'},
+ {q:'Hoe reageert de grootmoeder op Jans dromen?',o:['Ze steunt hem volledig','Ze stuurt hem spottend met de fiets of de trein naar Moskou','Ze geeft hem gelijk over de Amerikanen','Ze zegt nooit iets'],a:1,f:'Geloof en communisme botsen in één keuken. Het kind zit ertussen.'},
+ {q:'In welk hospitaal wordt de verteller volgens fragment III geboren?',o:['Leopoldsburg','Hasselt','Mol','Antwerpen'],a:2,f:'Opvallend: de echte Berckmans werd in Leopoldsburg geboren. Autobiografie en fictie lopen door elkaar.'},
+ {q:'Met welk beeld beschrijft de verteller zijn geboorte?',o:['Een voetbalmatch','Een wielerwedstrijd met peloton en Tourmalet','Een veldslag','Een treinreis'],a:1,f:'Een uitgewerkte metafoor: broer en zussen "klampen aan", ziektes "selecteren de renners".'},
+ {q:'Wat bouwt de vader twee keer, met telkens hetzelfde resultaat?',o:['Een duiventil, en de duiven vliegen weg','Een schuur, en die stort in','Een dam, en die breekt','Een fiets, en die wordt gestolen'],a:0,f:'Net als de hond Rex "hadden ze het niet naar hun zin bij m\'n vader". Tragikomisch en veelzeggend.'},
+ {q:'Welke diagnose stelt de specialist in Hasselt bij de vader?',o:['Schizofrenie','Manisch-depressief','Een longziekte','Er is niets aan de hand'],a:1,f:'Fragment XXXI. Jan reageert met: "Specialist van mijn reet."'},
+ {q:'Wat koopt de jongen met het kwartje van Jan?',o:['De Volksgazet','Een Lustige Kapoentjes-album','Vier zure, piramidevormige gele toffees','Verse bakharing'],a:2,f:'Fragment XIII. Het album koopt hij maanden later met zijn gespaarde wisselgeld.'},
+ {q:'Wat ziet de jongen \'s avonds voorbijrijden, en waaraan doet het hem denken?',o:['Tanks, die hem aan bevrijdende Russen doen denken','Coca-Colawagens, die hem doen denken aan de welvaart die de Amerikanen brachten','Bussen, die hem aan de studiereis doen denken','Mijnwagens, die hem aan zijn vader doen denken'],a:1,f:'Overdag tanks (misschien heeft Jan gelijk), \'s avonds Coca-Cola (misschien heeft grootmoeder gelijk). De Koude Oorlog door kinderogen.'},
+ {q:'Welk cijfer geeft meester Jacobs voor het opstel over de studiereis?',o:['6/10','8/10','9,5/10','10/10'],a:2,f:'Het brave schoolopstel (XXIX) klinkt totaal anders dan de rest van het verhaal: een bewuste registerwissel.'},
+ {q:'Welke zin opent én sluit het verhaal?',o:['"Het is een plezierig dorp en het leven valt er best te leiden."','"Tien miljoen ton zand bedekt de tijd."','"Oh mein Papa, er war ein wunderbarer Clown."','"Het is allemaal alleen maar politieke propaganda."'],a:1,f:'Een cirkelstructuur, aan het einde aangevuld met "Ach" en "opnieuw".'}]},
+woord:{title:'Gap fill · woordenschat',lpd:'LPD 13',type:'gap',intro:'Vul de juiste woorden in. Klik eerst op een invulvak en daarna op een woord uit de woordenbank, of typ zelf. Let op: er staan twee woorden te veel in de bank.',
+ bank:['adviserend geneesheer','uitkering','zwaarmoedigheid','eufemisme','liefdadige','peulschil','ontbering','Leuvense stoof','steunpilaar','mesthoop','tragikomisch','refrein','verzoekschrift','ideologie'],items:[
+ {s:'De verteller richt zijn brief aan de ___ van het ziekenfonds.',a:['adviserend geneesheer']},
+ {s:'Hij leeft van een piepkleine ___ en houdt geen geld over voor een fiets.',a:['uitkering']},
+ {s:'Met een fiets zou zijn ___ smelten als sneeuw voor de zon.',a:['zwaarmoedigheid']},
+ {s:'"Uitgemergeld is een ___": zelfs dat woord vindt hij nog te zwak.',a:['eufemisme']},
+ {s:'Wat hij overhoudt, besteedt hij naar eigen zeggen aan ___ werken.',a:['liefdadige']},
+ {s:'Voor een schatrijk ziekenfonds is een fiets volgens hem maar een ___.',a:['peulschil']},
+ {s:'Hij beschrijft zijn armoede en ___ uitvoerig om medelijden op te wekken.',a:['ontbering']},
+ {s:'In de keuken zitten grootmoeder en Jan elk aan één kant van de ___.',a:['leuvense stoof']},
+ {s:'Jan is een vloekende en scheldende ___ van het plaatselijke rode rijk.',a:['steunpilaar']},
+ {s:'Elke ochtend giet Jan zijn pispot leeg op de ___.',a:['mesthoop']},
+ {s:'Beide verhalen zijn ___: je lacht, maar het doet ook pijn.',a:['tragikomisch']},
+ {s:'Een regel of liedje dat in een tekst terugkeert, noem je een ___.',a:['refrein']}]},
+woord2:{title:'Matching · streektaal en ouder Vlaams',lpd:'LPD 10 · 13',type:'sel',intro:'Berckmans laat de taal van de Kempen in de jaren vijftig horen. Verbind elk woord met de juiste betekenis.',
+ options:['zeurderig, lastig kind; kwelgeest','lage, gecapitonneerde fauteuil','gietijzeren kolenkachel','grasveld waarop men de was liet bleken','in de war zijn, niet goed bij zijn verstand','mopperen en vloeken','stomdronken','metalen eetketeltje voor onderweg'],items:[
+ {q:'een trezebees',a:'zeurderig, lastig kind; kwelgeest'},
+ {q:'een crapaud',a:'lage, gecapitonneerde fauteuil'},
+ {q:'een Leuvense stoof',a:'gietijzeren kolenkachel'},
+ {q:'het bleekveld',a:'grasveld waarop men de was liet bleken'},
+ {q:'"mijn vader blijft hartstikke goed malen"',a:'in de war zijn, niet goed bij zijn verstand'},
+ {q:'sakkeren',a:'mopperen en vloeken'},
+ {q:'strontlazarus',a:'stomdronken'},
+ {q:'een gamel',a:'metalen eetketeltje voor onderweg'}]},
+stijl:{title:'Matching · stijlmiddelen',lpd:'LPD 11',type:'sel',intro:'Welk stijlmiddel herken je in elk voorbeeld? Elk stijlmiddel komt één keer voor.',
+ options:['Cirkelstructuur','Herhaling','Hyperbool','Intertekstualiteit','Ironie','Metafoor','Opsomming','Registerwissel'],items:[
+ {q:'"een fiets een fiets een fiets een fiets een fiets"',a:'Herhaling'},
+ {q:'"twee wielen en een kader en een ketting en een stuur en een zadel en een bel"',a:'Opsomming'},
+ {q:'Van "geachte heer adviserend geneesheer" naar "dat zootje ongeregeld"',a:'Registerwissel'},
+ {q:'Het verhaal opent en sluit met "Tien miljoen ton zand bedekt de tijd."',a:'Cirkelstructuur'},
+ {q:'"Drie dagen later spoelt Leopoldsburg met man en muis het kanaaldok in"',a:'Hyperbool'},
+ {q:'De geboorte als wielerkoers: "halverwege de Tourmalet weggepeddeld"',a:'Metafoor'},
+ {q:'"Oh mein Papa, er war ein wunderbarer Clown"',a:'Intertekstualiteit'},
+ {q:'Over het asiel: "daar was ik gelukkig te arm voor"',a:'Ironie'}]},
+sort:{title:'Sorteren · verhaal 1, verhaal 2 of beide?',lpd:'LPD 1 · 8 · 11',type:'sel',intro:'Bij welk verhaal past de uitspraak?',options:['Verhaal 1: Binnendoor naar Beverlo','Verhaal 2: Met Jan in de metropool','Beide verhalen'],items:[
+ {q:'Eén doorlopende brief zonder hoofdletters en leestekens.',a:'Verhaal 1: Binnendoor naar Beverlo'},
+ {q:'Opgebouwd uit 34 genummerde fragmenten.',a:'Verhaal 2: Met Jan in de metropool'},
+ {q:'Een fiets speelt een betekenisvolle rol.',a:'Beide verhalen'},
+ {q:'Een volwassene blikt terug op zijn kindertijd.',a:'Verhaal 2: Met Jan in de metropool'},
+ {q:'De verteller richt zich rechtstreeks tot een instelling.',a:'Verhaal 1: Binnendoor naar Beverlo'},
+ {q:'Beverlo (of het Kamp van Beverlo) duikt op.',a:'Beide verhalen'},
+ {q:'Kinderrijmpjes en liedjes onderbreken het verhaal.',a:'Verhaal 2: Met Jan in de metropool'},
+ {q:'Humor en pijn gaan hand in hand.',a:'Beide verhalen'},
+ {q:'Kritiek op de rijke ziekenfondsen en hun directeurs.',a:'Verhaal 1: Binnendoor naar Beverlo'},
+ {q:'Communisme en geloof botsen binnen het gezin.',a:'Verhaal 2: Met Jan in de metropool'}]},
+spel:{title:'Spelling met een bedoeling · deel 1',lpd:'LPD 12',type:'gap',cs:true,intro:'Berckmans schrijft sommige woorden anders dan de huidige spellingnorm. Schrijf de huidige, correcte spelling (let op hoofdletters en koppeltekens).',items:[
+ {s:'reflektoren → ___',a:['reflectoren']},
+ {s:'medikatie → ___',a:['medicatie']},
+ {s:'direkteurs → ___',a:['directeurs']},
+ {s:'bizondere → ___',a:['bijzondere']},
+ {s:'asjeblieft → ___',a:['alsjeblieft','alstublieft']},
+ {s:'de oostduitsers uit oost duitsland → de ___ uit Oost-Duitsland',a:['Oost-Duitsers']}]},
+spelmc:{title:'Spelling met een bedoeling · deel 2',lpd:'LPD 11 · 12',type:'mc',intro:'Waarom wijkt Berckmans af van de norm?',items:[
+ {q:'Waarom schrijft Berckmans "reflektoren", "medikatie" en "direkteurs" met een k?',o:['Het zijn tikfouten van de uitgever','Tot de spellinghervorming van 1995 was deze "progressieve" spelling met k toegelaten; ze klinkt nu gedateerd en past bij de wat ambtelijke, ouderwetse brief','Zo spreekt men die woorden uit in het Kempens dialect','Hij wil Engelse woorden nadoen'],a:1,f:'Tot 1995 bestond naast de voorkeurspelling een toegelaten "progressieve" spelling (medikatie, direkteur). Vandaag geldt alleen de c-spelling.'},
+ {q:'Wat is het effect van het ontbreken van hoofdletters en leestekens in de brief?',o:['De tekst wordt zakelijker en afstandelijker','Je leest één ademloze stroom: je hoort de man praten en steeds wanhopiger aandringen','Het maakt de tekst gemakkelijker om samen te vatten','Het heeft geen effect, het is gewoon slordig'],a:1,f:'De vorm laat de stem horen: geen pauzes, geen afstand, alleen aandringen tot "toe nou".'}]},
+exit:{title:'Exit-ticket quiz',lpd:'LPD 1 · 8 · 11',type:'mc',intro:'Tien vragen over de kern van het traject.',items:[
+ {q:'Waarvoor staat de fiets in "Binnendoor naar Beverlo" vooral?',o:['Voor sport en gezondheid','Voor vrijheid, contact met mensen en waardigheid','Voor rijkdom en status','Voor zijn liefde voor techniek'],a:1,f:'De fiets is een symbool: buiten komen, mensen zien, weer iemand zijn.'},
+ {q:'Waarom zijn beide verhalen tragikomisch?',o:['Ze lopen allebei goed af','De humor maakt de armoede en eenzaamheid net scherper zichtbaar','Ze zijn bedoeld als moppen','Er gebeurt een tragisch ongeluk'],a:1,f:'Je lacht om de overdrijving, en schrikt dan van wat eronder zit.'},
+ {q:'Wat doet de cirkelstructuur in "Met Jan in de metropool"?',o:['Ze vat het verhaal samen','Ze toont dat de herinneringen na het vertellen opnieuw onder het zand verdwijnen','Ze kondigt een vervolg aan','Ze heeft geen echte functie'],a:1,f:'"Ach … opnieuw": vertellen haalt het verleden even boven, maar kan het niet bewaren.'},
+ {q:'Wiens stem hoor je in "Met Jan in de metropool"?',o:['Alleen die van het kind','Alleen die van Jan','Een kinderblik, gekleurd door een volwassen, ironische terugblik','Een alwetende verteller buiten het verhaal'],a:2,f:'Kinderlijke fantasie (de dam, de bolide) botst met volwassen inzicht (erfelijkheid, geweld).'},
+ {q:'Waarom kun je de verteller van de fietsbrief (deels) onbetrouwbaar noemen?',o:['Hij liegt over zijn naam','Hij spreekt zichzelf tegen en overdrijft om zijn doel te bereiken','Hij kent de geneesheer persoonlijk','Hij schrijft in de derde persoon'],a:1,f:'Niet ziek, maar wel medicatie; arm, maar wel giften; geen asiel, want "te arm".'},
+ {q:'Wat bedoelt men met Berckmans als "taalmuzikant"?',o:['Hij schreef songteksten voor bekende bands','Hij gebruikt taal als muziek: ritme, herhaling, klank en improvisatie','Hij schreef alleen over muziek','Hij zong zijn teksten altijd'],a:1,f:'De rocker die geen band had, maakte muziek met woorden.'},
+ {q:'Welke maatschappijkritiek zit in beide verhalen?',o:['Instellingen en ideologieën helpen de kleine mens niet echt vooruit','Kinderen moeten strenger opgevoed worden','Fietsen moet verplicht worden','Het platteland is beter dan de stad'],a:0,f:'Ziekenfonds, Leger des Heils, kerk en partij: allemaal grote beloftes.'},
+ {q:'Wat suggereert de titel "De Ballade van Wasted Youth"?',o:['Een vrolijk lied over de jeugd','Een verhalend lied over een verspilde, beschadigde jeugd, met een knipoog naar punk','Een historisch verslag','Een liefdesgedicht'],a:1,f:'Ballade = verhalend lied. "Wasted Youth" klinkt als een punkband, en als een verloren jeugd.'},
+ {q:'Hoe bouw je een crescendo zoals in de fietsbrief?',o:['Door de toon steeds beleefder te maken','Door herhaling en opsomming te laten aanzwellen tot een smeekbede','Door het verhaal in fragmenten te knippen','Door een open einde te kiezen'],a:1,f:'Van "geachte heer" naar "kom nou" en "toe nou".'},
+ {q:'Wat is de "grauwzone" in het werk van Berckmans?',o:['Een wijk in Leopoldsburg','De marge van de samenleving, waar zijn antihelden leven','Een militair domein','Een literaire prijs'],a:1,f:'Een schemerwereld van armoede, nachtleven en kwetsbaarheid.'}]}
+};
+
+function norm(s,cs){s=String(s||'').replace(/\s+/g,' ').trim().replace(/[.!?;:,]+$/,'');return cs?s:s.toLowerCase();}
+function renderEx(){
+  $$('.ex').forEach(function(box){
+    var id=box.dataset.ex,d=EX[id],h='';
+    h+='<div class="exbar">Oefening · automatisch verbeterd · '+esc(d.lpd)+'</div><h3>'+esc(d.title)+'</h3><p>'+esc(d.intro)+'</p>';
+    if(d.bank){h+='<div class="bank">'+d.bank.slice().sort(function(a,b){return a.localeCompare(b,'nl')}).map(function(w){return '<button type="button" class="chip">'+esc(w)+'</button>'}).join('')+'</div>';}
+    h+='<ol class="items">';
+    d.items.forEach(function(it,i){
+      var k='ex_'+id+'_'+i;
+      if(d.type==='gap'){var p=it.s.split('___');h+='<li data-i="'+i+'">'+esc(p[0])+'<input type="text" class="gap" data-k="'+k+'" autocomplete="off" spellcheck="false" aria-label="Invulvak '+(i+1)+'">'+esc(p[1]||'')+'<div class="sol">Juist: '+esc(it.a[0])+'</div></li>';}
+      else if(d.type==='sel'){h+='<li data-i="'+i+'"><div class="row-sel"><span>'+esc(it.q)+'</span><select data-k="'+k+'" aria-label="Antwoord '+(i+1)+'"><option value="">— kies —</option>'+d.options.map(function(o){return '<option>'+esc(o)+'</option>'}).join('')+'</select></div><div class="sol">Juist: '+esc(it.a)+'</div></li>';}
+      else{h+='<li data-i="'+i+'"><div class="mcq">'+esc(it.q)+'</div><div class="mco">'+it.o.map(function(o,j){return '<label><input type="radio" name="'+k+'" value="'+j+'" data-k="'+k+'">'+esc(o)+'</label>'}).join('')+'</div><div class="sol">Juist: '+esc(it.o[it.a])+'</div>'+(it.f?'<div class="fb">'+esc(it.f)+'</div>':'')+'</li>';}
+    });
+    h+='</ol><div class="btnrow"><button type="button" class="btn" data-check="'+id+'">✓ Controleer</button><button type="button" class="btn ghost" data-reveal="'+id+'" hidden>Toon oplossingen</button><span class="exmsg"></span><span class="exscore"></span></div>';
+    box.innerHTML=h;
+  });
+}
+function itemOk(d,it,row){
+  if(d.type==='gap'){var v=norm(row.querySelector('input').value,d.cs);return it.a.some(function(a){return norm(a,d.cs)===v})}
+  if(d.type==='sel'){return row.querySelector('select').value===it.a}
+  var c=row.querySelector('input:checked');return !!c&&+c.value===it.a;
+}
+function itemAns(d,it,row){
+  if(d.type==='gap')return row.querySelector('input').value.trim();
+  if(d.type==='sel')return row.querySelector('select').value;
+  var c=row.querySelector('input:checked');return c?it.o[+c.value]:'';
+}
+function checkEx(id){
+  var d=EX[id],box=$('.ex[data-ex="'+id+'"]'),got=0,empty=0;
+  d.items.forEach(function(it,i){var row=box.querySelector('[data-i="'+i+'"]');if(!itemAns(d,it,row))empty++;});
+  var msg=box.querySelector('.exmsg');
+  if(empty){msg.textContent='Je liet nog '+empty+(empty===1?' vraag':' vragen')+' open. Vul eerst alles in.';return;}
+  d.items.forEach(function(it,i){var row=box.querySelector('[data-i="'+i+'"]'),ok=itemOk(d,it,row);row.classList.toggle('ok',ok);row.classList.toggle('bad',!ok);if(ok)got++;});
+  if(!S.seen[id]){var p=S.sc[id];S.sc[id]={got:got,max:d.items.length,tries:(p?p.tries:0)+1};msg.textContent=got===d.items.length?'Foutloos!':'Verbeter de rode vragen en controleer opnieuw, of bekijk de oplossingen.';}
+  else msg.textContent='Oplossingen bekeken: je score ligt vast op '+S.sc[id].got+'/'+S.sc[id].max+'.';
+  box.querySelector('[data-reveal]').hidden=false;
+  save();showExScore(id);updAll();
+}
+function revealEx(id){
+  var box=$('.ex[data-ex="'+id+'"]');
+  if(!S.sc[id])return;
+  S.seen[id]=true;box.classList.add('revealed');box.querySelector('[data-reveal]').hidden=true;
+  box.querySelector('.exmsg').textContent='Oplossingen zichtbaar. Je score ligt vast.';
+  save();showExScore(id);updAll();
+}
+function showExScore(id){
+  var box=$('.ex[data-ex="'+id+'"]'),sc=S.sc[id];
+  box.querySelector('.exscore').innerHTML=sc?'<b>'+sc.got+'/'+sc.max+'</b>':'';
+}
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.closest('[data-check]'))checkEx(t.closest('[data-check]').dataset.check);
+  if(t.closest('[data-reveal]'))revealEx(t.closest('[data-reveal]').dataset.reveal);
+  if(t.classList.contains('chip')){
+    var box=t.closest('.ex'),inp=box._last||box.querySelector('.gap:placeholder-shown')||$$('.gap',box).filter(function(x){return !x.value})[0];
+    if(inp){inp.value=t.textContent;inp.dispatchEvent(new Event('input',{bubbles:true}));var nx=$$('.gap',box).filter(function(x){return !x.value})[0];if(nx){nx.focus();box._last=nx;}}
+  }
+  var g=t.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);}
+  var a=t.closest('.grp-info a');if(a){e.preventDefault();var f=$(a.getAttribute('href'));if(f){f.scrollIntoView({behavior:'smooth',block:'start'});f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash');}}
+});
+document.addEventListener('focusin',function(e){if(e.target.classList.contains('gap')){e.target.closest('.ex')._last=e.target;}});
+
+/* ---------- field keys & restore ---------- */
+renderEx();
+$$('.q').forEach(function(q){var i=0;$$('textarea,input,select',q).forEach(function(el){if(el.dataset.k)return;if(el.type==='radio'){el.dataset.k=el.name;return;}el.dataset.k=q.dataset.id+'_'+(i++);});});
+$$('[data-k]').forEach(function(el){
+  var v=S.f[el.dataset.k];if(v===undefined)return;
+  if(el.type==='radio')el.checked=(String(v)===el.value);else if(el.type==='checkbox')el.checked=!!v;else el.value=v;
+});
+function onField(e){
+  var el=e.target;if(!el.dataset||!el.dataset.k)return;
+  if(el.type==='radio'){if(el.checked)S.f[el.dataset.k]=el.value;}
+  else if(el.type==='checkbox')S.f[el.dataset.k]=el.checked;
+  else S.f[el.dataset.k]=el.value;
+  if(el.type==='range')S.f[el.dataset.k+'_t']=1;
+  if(el.classList.contains('st'))stellLimit(el);
+  if(el.name==='l2_groep')syncGroup();
+  if(el.name==='l3_keuze')syncChoice();
+  if(el.dataset.wc)updWC(el);
+  if(el.id==='fNaam'||el.id==='fKlas')updName();
+  var row=el.closest('.ex li');if(row){row.classList.remove('ok','bad');}
+  save();updAll();
+}
+document.addEventListener('input',onField);
+document.addEventListener('change',onField);
+
+function stellLimit(el){
+  var all=$$('.st'),n=all.filter(function(x){return x.checked}).length,err=$('#stErr');
+  if(n>2&&el.checked){el.checked=false;S.f[el.dataset.k]=false;err.textContent='Kies maximaal twee stellingen. Vink er eerst één uit.';}
+  else if(n<2)err.textContent='';
+  syncStell();
+}
+function syncStell(){$$('.st').forEach(function(x){x.closest('.stell').classList.toggle('on',x.checked)})}
+function syncGroup(){var c=$('input[name="l2_groep"]:checked');$$('.grp-info').forEach(function(g){g.classList.toggle('on',!!c&&g.dataset.g===c.value)})}
+function syncChoice(){var c=$('input[name="l3_keuze"]:checked');$$('.chopt').forEach(function(g){g.classList.toggle('on',!!c&&g.dataset.c===c.value)})}
+function wcount(t){var m=String(t||'').trim().match(/\S+/g);return m?m.length:0}
+function updWC(el){
+  var r=el.dataset.wc.split('-'),n=wcount(el.value),box=el.nextElementSibling;
+  if(!box||!box.classList.contains('wc'))return;
+  box.textContent='Woorden: '+n+' · doel '+r[0]+'–'+r[1];
+  box.classList.toggle('okc',n>=+r[0]&&n<=+r[1]);
+}
+function updName(){
+  var n=(S.f.naam||'').trim(),k=(S.f.klas||'').trim();
+  $('#hdrName').textContent=n?(n+(k?' · '+k:'')):'— naamloos —';
+}
+
+/* ---------- versions ---------- */
+function renderVersions(){
+  var v=S.v||[];
+  $('#versions').innerHTML=v.length?v.map(function(x,i){return '<details><summary>Versie '+(i+1)+' · '+esc(x.t)+' · '+wcount(x.txt)+' woorden</summary><pre>'+esc(x.txt)+'</pre></details>'}).join(''):'';
+}
+$('#saveVersion').addEventListener('click',function(){
+  var t=$('#schrijfTekst').value.trim();
+  if(!t){$('#versions').innerHTML='<div class="err">Er staat nog geen tekst om te bewaren.</div>';return;}
+  S.v=S.v||[];S.v.push({t:new Date().toLocaleString('nl-BE'),txt:t});save();renderVersions();
+});
+
+/* ---------- progress ---------- */
+function qDone(q){
+  return $$('[data-k]',q).some(function(el){
+    if(el.type==='radio'||el.type==='checkbox')return el.checked;
+    if(el.type==='range')return !!S.f[el.dataset.k+'_t'];
+    return String(el.value).trim()!=='';
+  });
+}
+function trackStats(sec){
+  var qs=$$('.q',sec),xs=$$('.ex',sec),tot=qs.length+xs.length,d=0;
+  qs.forEach(function(q){var ok=qDone(q);q.classList.toggle('done',ok);if(ok)d++;});
+  xs.forEach(function(x){if(S.sc[x.dataset.ex])d++;});
+  return {d:d,t:tot};
+}
+function updAll(){
+  var D=0,T=0;
+  ['t0','t1','t2','t3','t4','t5','t6'].forEach(function(id){
+    var s=trackStats($('#'+id));D+=s.d;T+=s.t;
+    var b=$('nav [data-go="'+id+'"]');if(b){var p=s.t?Math.round(100*s.d/s.t):0;b.querySelector('.mini i').style.width=p+'%';b.querySelector('.ck').textContent=(s.t&&s.d===s.t)?'✓':'';}
+  });
+  var pct=T?Math.round(100*D/T):0;
+  $('#roadFill').style.width='calc((100% - 46px) * '+pct/100+')';
+  $('#bike').style.left='calc((100% - 46px) * '+pct/100+')';
+  $('#pctTxt').textContent=pct+'%';$('#hdrPct').textContent=pct+'%';
+  $('#finPct').textContent=pct+'%';$('#finBar').style.width=pct+'%';
+  var open=T-D;$('#finOpen').textContent=open?('Nog '+open+' onderdelen open. Je kunt toch al exporteren.'):'Alles ingevuld. Klaar om in te dienen!';
+  renderBoards();
+}
+function renderBoards(){
+  var ids=Object.keys(EX),G=0,M=0,rows='';
+  ids.forEach(function(id){var sc=S.sc[id],mx=EX[id].items.length;M+=mx;if(sc)G+=sc.got;
+    var pc=sc?Math.round(100*sc.got/sc.max):0;
+    rows+='<tr><td>'+esc(EX[id].title)+'<div class="bar"><i style="width:'+pc+'%"></i></div></td><td style="white-space:nowrap">'+(sc?sc.got+'/'+sc.max:'— /'+mx)+'</td><td>'+(sc?pc+'%':'')+'</td><td>'+(sc?sc.tries+(S.seen[id]?' · opl.':''):'')+'</td></tr>';});
+  $('#boardTable').innerHTML='<thead><tr><th>Oefening</th><th>Score</th><th>%</th><th>Pogingen</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td>Totaal</td><td colspan="3">'+G+'/'+M+' · '+(M?Math.round(100*G/M):0)+'%</td></tr></tfoot>';
+  var short={lees1:'Leestest 1',lees2:'Leestest 2',woord:'Woordenschat',woord2:'Streektaal',stijl:'Stijlmiddelen',sort:'Sorteren',spel:'Spelling 1',spelmc:'Spelling 2',exit:'Exit-ticket'};
+  $('#miniBoard').innerHTML='<div class="tt">SCOREBORD</div>'+ids.map(function(id){var sc=S.sc[id];return '<div><span>'+short[id]+'</span><span>'+(sc?sc.got+'/'+sc.max:'—')+'</span></div>'}).join('')+'<div style="border-top:1px dashed rgba(242,236,223,.3);margin-top:4px"><span>Totaal</span><span>'+G+'/'+M+'</span></div>';
+}
+
+/* ---------- navigation ---------- */
+function go(id){
+  if(!$('#'+id))id='t0';
+  $$('.track').forEach(function(s){s.classList.toggle('on',s.id===id)});
+  $$('nav [data-go]').forEach(function(b){b.classList.toggle('on',b.dataset.go===id)});
+  S.cur=id;save();window.scrollTo(0,0);
+  if(id==='t7')updAll();
+}
+$('#startBtn').addEventListener('click',function(){
+  var n=$('#fNaam').value.trim(),k=$('#fKlas').value.trim();
+  if(!n||!k){$('#startErr').textContent=!n?'Vul eerst je naam in.':'Vul eerst je klas in.';(!n?$('#fNaam'):$('#fKlas')).focus();return;}
+  $('#startErr').textContent='';go('t1');
+});
+
+/* ---------- report / pdf ---------- */
+function fieldLabel(el){
+  if(el.dataset.label)return el.dataset.label;
+  var p=el.previousElementSibling;if(p&&p.classList.contains('fl'))return p.textContent.trim();
+  return '';
+}
+function ans(v){return v&&String(v).trim()?'<div class="ans">'+esc(v)+'</div>':'<div class="ans empty">(niet ingevuld)</div>'}
+function buildReport(){
+  var n=S.f.naam||'',k=S.f.klas||'',d=new Date().toLocaleDateString('nl-BE',{day:'numeric',month:'long',year:'numeric'});
+  var h='<h1>J.M.H. Berckmans · literair traject</h1><div class="meta"><b>Naam:</b> '+esc(n)+' &nbsp; <b>Klas:</b> '+esc(k)+' &nbsp; <b>Datum:</b> '+esc(d)+' &nbsp; <b>Voortgang:</b> '+esc($('#hdrPct').textContent)+'</div>';
+  h+='<h2>Scorelijst</h2><table><tr><th>Oefening</th><th>Score</th><th>%</th><th>Pogingen</th><th>Oplossingen bekeken</th></tr>';
+  var G=0,M=0;
+  Object.keys(EX).forEach(function(id){var sc=S.sc[id],mx=EX[id].items.length;M+=mx;if(sc)G+=sc.got;h+='<tr><td>'+esc(EX[id].title)+'</td><td>'+(sc?sc.got+'/'+sc.max:'niet gemaakt')+'</td><td>'+(sc?Math.round(100*sc.got/sc.max)+'%':'')+'</td><td>'+(sc?sc.tries:'')+'</td><td>'+(S.seen[id]?'ja':'nee')+'</td></tr>'});
+  h+='<tr><th>Totaal</th><th colspan="4">'+G+'/'+M+' ('+(M?Math.round(100*G/M):0)+'%)</th></tr></table>';
+  ['t1','t2','t3','t4','t5','t6'].forEach(function(tid){
+    var sec=$('#'+tid);h+='<h2>'+esc(sec.dataset.title)+'</h2>';
+    $$('.q,.ex',sec).forEach(function(b){
+      if(b.classList.contains('q')){
+        h+='<h3>'+esc(b.dataset.title)+'</h3>';
+        var seen={};
+        $$('[data-k]',b).forEach(function(el){
+          var key=el.dataset.k;
+          var stl=el.closest('.stell');if(stl&&!stl.classList.contains('on')&&el.tagName==='TEXTAREA')return;
+          var cho=el.closest('.chopt');if(cho&&!cho.classList.contains('on'))return;
+          if(el.type==='radio'){if(seen[key])return;seen[key]=1;var c=$$('input[name="'+el.name+'"]',b).filter(function(x){return x.checked})[0];h+='<div class="lab">'+esc(fieldLabel(el))+'</div>'+ans(c?c.value:'');return;}
+          if(el.type==='checkbox'){h+='<div class="lab">'+(el.checked?'☑ ':'☐ ')+esc(fieldLabel(el))+'</div>';return;}
+          if(el.type==='range'){h+='<div class="lab">'+esc(fieldLabel(el))+'</div>'+ans(S.f[key+'_t']?el.value+' / 10':'');return;}
+          var lab=fieldLabel(el);if(lab)h+='<div class="lab">'+esc(lab)+'</div>';h+=ans(el.value);
+        });
+        if(b.dataset.id==='l3_schrijf'&&(S.v||[]).length){h+='<div class="lab">Bewaarde tussenversies</div>';S.v.forEach(function(x,i){h+='<div class="lab">Versie '+(i+1)+' · '+esc(x.t)+'</div>'+ans(x.txt)});}
+      }else{
+        var id=b.dataset.ex,dd=EX[id],sc=S.sc[id];
+        h+='<h3>'+esc(dd.title)+' · '+(sc?sc.got+'/'+sc.max:'niet gemaakt')+'</h3><table><tr><th>#</th><th>Vraag</th><th>Mijn antwoord</th><th></th></tr>';
+        dd.items.forEach(function(it,i){var row=b.querySelector('[data-i="'+i+'"]'),a=itemAns(dd,it,row),ok=a&&itemOk(dd,it,row);h+='<tr><td>'+(i+1)+'</td><td>'+esc(it.q||it.s.replace('___','…'))+'</td><td>'+esc(a||'—')+'</td><td>'+(a?(ok?'✓':'✗'):'')+'</td></tr>'});
+        h+='</table>';
+      }
+    });
+  });
+  $('#report').innerHTML=h;
+}
+$('#exportBtn').addEventListener('click',function(){
+  if(!(S.f.naam||'').trim()){$('#exportErr').textContent='Vul eerst je naam in bij track 00.';return;}
+  $('#exportErr').textContent='';buildReport();setTimeout(function(){window.print()},60);
+});
+window.addEventListener('beforeprint',buildReport);
+$('#resetBtn').addEventListener('click',function(){
+  if(!window.confirm('Alles wissen? Dit kan niet ongedaan worden.'))return;
+  try{localStorage.removeItem(LS)}catch(e){}location.reload();
+});
+
+/* ---------- init ---------- */
+syncStell();syncGroup();syncChoice();updName();renderVersions();
+$$('[data-wc]').forEach(updWC);
+Object.keys(EX).forEach(function(id){showExScore(id);if(S.seen[id]){var b=$('.ex[data-ex="'+id+'"]');b.classList.add('revealed');}});
+updAll();go(S.cur||'t0');
+})();
+</script>
+</body>
+</html>

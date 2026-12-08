@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De regiekamer – Docudrama: feit of fictie?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+:root{
+  --ink:#1c2033; --ink-2:#2c3252; --paper:#f5efe3; --card:#fffcf6; --line:#e2d7c2;
+  --red:#d62f3c; --red-soft:#fbe4e5; --mustard:#e7b23c; --mustard-soft:#fbf0d2; --mustard-dark:#7a5a0c;
+  --green:#27825f; --green-soft:#ddf1e7; --muted:#686676; --text:#1c2033;
+  --radius:14px; --shadow:0 1px 0 rgba(28,32,51,.06), 0 8px 24px -12px rgba(28,32,51,.18);
+  --serif:'Fraunces', Georgia, serif; --sans:'DM Sans', system-ui, sans-serif; --mono:'DM Mono', ui-monospace, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--sans);font-size:16.5px;line-height:1.6}
+a{color:var(--ink-2)}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0 0 .4em}
+h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.25rem;font-weight:600}
+p{margin:.3em 0 .8em}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:2px;border-radius:6px}
+
+/* header */
+header.top{background:var(--ink);color:var(--paper);position:sticky;top:0;z-index:20;box-shadow:0 4px 18px -10px rgba(0,0,0,.5)}
+.top-inner{max-width:1120px;margin:0 auto;padding:.7rem 1.2rem .9rem}
+.brand{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.brand h1{font-size:1.25rem;font-weight:800;margin:0;color:var(--paper)}
+.brand .sub{color:#b9b6c9;font-size:.85rem}
+.rec{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;border:1px solid #ff8a93;color:#ffb3b9;padding:.15rem .55rem;border-radius:99px}
+.rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.brand .spacer{flex:1}
+.who{font-size:.85rem;color:#d8d4e6}
+.btn-teacher{background:transparent;border:1px solid #545b80;color:var(--paper);padding:.35rem .8rem;border-radius:99px;font-size:.85rem}
+.btn-teacher:hover{background:var(--ink-2)}
+
+/* filmstrip */
+.strip-wrap{margin-top:.7rem;display:flex;align-items:center;gap:1rem}
+.strip{flex:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;background:#0f1220;padding:12px 8px;border-radius:6px;position:relative}
+.strip::before,.strip::after{content:"";position:absolute;left:6px;right:6px;height:4px;background:repeating-linear-gradient(90deg,#3a3f5e 0 8px,transparent 8px 16px)}
+.strip::before{top:3px}.strip::after{bottom:3px}
+.frame{border:0;background:#2a2f4a;color:#9b9fbd;border-radius:3px;padding:.35rem .2rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .3s,color .3s;min-height:34px}
+.frame:hover{background:#363c5e;color:#fff}
+.frame.done{background:var(--mustard);color:#2a1f03}
+.frame.current{box-shadow:0 0 0 2px var(--red) inset;color:#fff}
+.frame.done.current{color:#2a1f03}
+.frame .fs{display:none}
+@media (max-width:700px){.brand .sub,.who{display:none}.top-inner{padding:.5rem .8rem .6rem}.strip{grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;padding:10px 4px}.frame{min-height:26px;font-size:.7rem}.frame .fl{display:none}.frame .fs{display:inline}.meter b{font-size:1.1rem}.meter small{font-size:.65rem}.strip-wrap{gap:.5rem}}
+.meter{min-width:150px;text-align:right}
+.meter b{font-family:var(--serif);font-size:1.35rem;color:var(--mustard)}
+.meter small{display:block;color:#b9b6c9;font-size:.75rem}
+
+main{max-width:1120px;margin:0 auto;padding:1.6rem 1.2rem 4rem}
+.take[hidden]{display:none}
+
+/* clapperboard */
+.clap{border-radius:12px;overflow:hidden;margin-bottom:1.3rem;box-shadow:var(--shadow)}
+.clap-top{height:22px;background:repeating-linear-gradient(-55deg,var(--ink) 0 22px,var(--paper) 22px 44px)}
+.clap-body{background:var(--ink);color:var(--paper);display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;padding:.7rem 1.1rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.clap-body span b{color:var(--mustard);font-weight:500}
+.lead{font-size:1.08rem;color:#3b3e52;max-width:72ch}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;margin:1rem 0;box-shadow:var(--shadow)}
+.card h3 .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;background:var(--mustard-soft);color:var(--mustard-dark);padding:.15rem .5rem;border-radius:99px;vertical-align:middle;margin-left:.4rem}
+.card.ink{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.card.ink a{color:var(--mustard)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+@media (max-width:860px){.grid2,.grid3{grid-template-columns:1fr}.strip{grid-template-columns:repeat(4,minmax(0,1fr))}.meter{min-width:0}}
+.ex-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.ex-label{font-family:var(--mono);font-size:.72rem;color:var(--red);letter-spacing:.1em;text-transform:uppercase}
+
+/* buttons */
+.btn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:.55rem 1.1rem;border-radius:99px;font-weight:500;transition:transform .1s, background .2s}
+.btn:hover{background:var(--mustard-soft)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:var(--ink-2)}
+.btn.rec-btn{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{border-color:var(--line);color:var(--muted)}
+.btn.small{padding:.3rem .8rem;font-size:.85rem}
+.ex-actions{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+.err{color:var(--red);font-size:.9rem}
+.ex-score{font-family:var(--serif);font-weight:800;font-size:1.2rem}
+.navrow{display:flex;justify-content:space-between;gap:1rem;margin-top:2rem}
+
+/* forms */
+label.f{display:block;font-weight:500;font-size:.92rem;margin:.7rem 0 .25rem}
+input[type=text],textarea{width:100%;font:inherit;font-size:.98rem;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:.55rem .7rem;color:var(--text)}
+input[type=text]:focus,textarea:focus{border-color:var(--ink-2);outline:none;box-shadow:0 0 0 3px var(--mustard-soft)}
+textarea{min-height:84px;resize:vertical}
+.hint{color:var(--muted);font-size:.86rem}
+
+/* chips (radio/checkbox) */
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;border:1.5px solid var(--line);background:#fff;padding:.28rem .75rem;border-radius:99px;font-size:.88rem;cursor:pointer;transition:all .15s}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chips input:focus-visible+span{outline:3px solid var(--mustard)}
+.chips.stars input:checked+span{background:var(--mustard);border-color:var(--mustard);color:#2a1f03}
+
+/* flip cards */
+.flip{perspective:900px;border:0;background:none;padding:0;text-align:left;min-height:190px}
+.flip-in{position:relative;width:100%;height:100%;min-height:190px;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip[aria-pressed=true] .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:var(--radius);padding:1.1rem;backface-visibility:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.front{background:var(--card);box-shadow:var(--shadow)}
+.front .n{font-family:var(--mono);font-size:.7rem;color:var(--red);letter-spacing:.1em}
+.front h4{font-family:var(--serif);font-size:1.3rem;margin:.4rem 0 auto;line-height:1.15}
+.front .turn{font-size:.8rem;color:var(--muted)}
+.front svg{width:34px;height:34px;color:var(--ink-2)}
+.back{background:var(--ink);color:var(--paper);transform:rotateY(180deg);font-size:.93rem;line-height:1.5}
+.back b{color:var(--mustard)}
+.flip.seen .front::after{content:"✓ bekeken";position:absolute;top:.8rem;right:.9rem;font-family:var(--mono);font-size:.65rem;color:var(--green)}
+
+/* tables */
+table.tb{width:100%;border-collapse:collapse;font-size:.92rem}
+.tb th,.tb td{border-bottom:1px solid var(--line);padding:.55rem .6rem;text-align:left;vertical-align:top}
+.tb th{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.tb tr.hl td{background:var(--mustard-soft)}
+.scroll-x{overflow-x:auto}
+
+/* links */
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.7rem}
+.lnk{display:block;text-decoration:none;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:.75rem .9rem;color:var(--text);transition:border-color .2s, transform .15s}
+.lnk:hover{border-color:var(--ink);transform:translateY(-2px)}
+.lnk b{display:block;font-size:.95rem}
+.lnk small{color:var(--muted)}
+.lnk .mono{color:var(--red)}
+
+/* timeline */
+.tl{position:relative;margin:1rem 0;padding-left:1.4rem}
+.tl::before{content:"";position:absolute;left:.4rem;top:.3rem;bottom:.3rem;width:3px;background:var(--line);border-radius:2px}
+.tl details{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:.6rem 0;padding:.6rem .9rem}
+.tl details::before{content:"";position:absolute;left:-1.25rem;top:1rem;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.tl details[open]::before{background:var(--mustard)}
+.tl summary{cursor:pointer;font-weight:500;list-style:none;display:flex;gap:.8rem;align-items:baseline}
+.tl summary::-webkit-details-marker{display:none}
+.tl summary .yr{font-family:var(--mono);color:var(--red);font-size:.85rem;min-width:88px}
+.tl summary::after{content:"+";margin-left:auto;font-family:var(--mono);color:var(--muted)}
+.tl details[open] summary::after{content:"–"}
+
+/* bars */
+.bars{display:grid;gap:.6rem;margin-top:.6rem}
+.bar-row{display:grid;grid-template-columns:200px 1fr;gap:.8rem;align-items:center;font-size:.88rem}
+@media (max-width:640px){.bar-row{grid-template-columns:1fr}}
+.bar{position:relative;height:28px;background:#efe7d6;border-radius:6px;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.bar i.p7{background:var(--mustard-soft);border:1.5px dashed var(--mustard)}
+.bar i.live{background:var(--ink)}
+.bar span{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:.72rem}
+.legend{display:flex;gap:1rem;font-size:.82rem;color:var(--muted);margin-top:.5rem}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:.3rem}
+
+/* MC */
+fieldset.q{border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:.7rem 0;background:#fff}
+fieldset.q legend{font-weight:500;padding:0 .3rem;display:flex;gap:.6rem;align-items:baseline}
+.qn{font-family:var(--mono);font-size:.75rem;background:var(--ink);color:var(--paper);border-radius:6px;padding:.05rem .45rem}
+.opts{display:grid;gap:.35rem;margin-top:.3rem}
+.compact .opts{grid-template-columns:repeat(auto-fit,minmax(140px,max-content));gap:.4rem}
+.opt{display:flex;gap:.55rem;align-items:flex-start;border:1.5px solid transparent;border-radius:9px;padding:.35rem .55rem;cursor:pointer;transition:background .15s}
+.opt:hover{background:var(--mustard-soft)}
+.compact .opt{border-color:var(--line)}
+.opt input{margin-top:.3rem;accent-color:var(--ink)}
+.opt.is-correct{background:var(--green-soft);border-color:var(--green)}
+.opt.is-wrong{background:var(--red-soft);border-color:var(--red)}
+fieldset.q.ok{border-color:var(--green)}
+fieldset.q.nok{border-color:var(--red)}
+.fb{font-size:.9rem;margin-top:.4rem}
+.fb:empty{display:none}
+.ok .fb b{color:var(--green)} .nok .fb b{color:var(--red)}
+.genre-q legend{font-weight:400}
+
+/* matching */
+.match{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:1rem}
+@media (max-width:700px){.match{grid-template-columns:1fr}}
+.mcol{display:grid;gap:.45rem;align-content:start}
+.mi{display:flex;gap:.6rem;align-items:center;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:.5rem .7rem;font-size:.92rem;transition:all .15s;color:var(--text)}
+.mi:hover{border-color:var(--ink-2)}
+.mi .badge{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.75rem;background:#efe7d6;color:var(--muted)}
+.mi.sel{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+.mi.paired .badge{background:var(--mustard);color:#2a1f03}
+.mi.term{font-weight:500}
+.mi.ok{border-color:var(--green);background:var(--green-soft)}
+.mi.nok{border-color:var(--red);background:var(--red-soft)}
+.mi .corr{display:block;font-size:.8rem;font-weight:400;color:var(--red)}
+
+/* gap */
+.gaptext{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;line-height:2.3}
+input.gap{font:inherit;font-size:.95rem;border:0;border-bottom:2px solid var(--ink-2);background:var(--mustard-soft);border-radius:6px 6px 0 0;padding:.05rem .4rem;width:10.5em;color:var(--text)}
+input.gap:focus{outline:none;background:#fff3c4}
+input.gap.ok{border-color:var(--green);background:var(--green-soft)}
+input.gap.nok{border-color:var(--red);background:var(--red-soft)}
+.gn{font-family:var(--mono);font-size:.65rem;color:var(--muted);vertical-align:super;margin-right:2px}
+.gap-corr{font-size:.8rem;color:var(--green);font-weight:500;margin-left:.25rem}
+.bank{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0}
+.bank button{border:1.5px dashed var(--ink-2);background:#fff;border-radius:99px;padding:.25rem .75rem;font-size:.88rem;color:var(--text)}
+.bank button:hover{background:var(--mustard-soft)}
+.bank button.used{opacity:.4;text-decoration:line-through}
+
+/* reading */
+.reading{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.3rem 1.5rem;font-family:var(--serif);font-size:1.05rem;line-height:1.75;max-height:none}
+.reading h4{font-family:var(--serif);font-size:1.4rem;margin:0 0 .6rem}
+.reading p{margin:0 0 1em}
+.reading .pn{font-family:var(--mono);font-size:.7rem;color:var(--red);margin-right:.35rem}
+.gl{border-bottom:2px dotted var(--mustard);cursor:help;position:relative}
+.gl:hover::after,.gl:focus::after{content:attr(data-tip);position:absolute;left:0;top:130%;width:260px;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:.82rem;line-height:1.4;padding:.55rem .7rem;border-radius:8px;z-index:5;box-shadow:var(--shadow)}
+
+/* writing */
+.wstats{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.5rem 0}
+.wc{font-family:var(--mono);font-size:.85rem;padding:.25rem .7rem;border-radius:99px;background:#efe7d6}
+.wc.low{background:var(--mustard-soft);color:var(--mustard-dark)}
+.wc.good{background:var(--green-soft);color:var(--green)}
+.wc.high{background:var(--red-soft);color:var(--red)}
+.radar{display:flex;flex-wrap:wrap;gap:.35rem}
+.radar span{font-size:.8rem;border:1.5px solid var(--line);border-radius:99px;padding:.15rem .6rem;color:var(--muted);transition:all .25s}
+.radar span.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.radar span.on::before{content:"● ";color:var(--mustard)}
+textarea.big{min-height:320px;font-size:1rem;line-height:1.7}
+details.acc{border:1px solid var(--line);border-radius:12px;background:#fff;margin:.5rem 0;padding:.55rem .9rem}
+details.acc summary{cursor:pointer;font-weight:500}
+details.acc ul{margin:.5rem 0 .2rem;padding-left:1.1rem;font-size:.92rem}
+.notes{font-size:.88rem;background:var(--mustard-soft);border-radius:12px;padding:.8rem 1rem;max-height:420px;overflow:auto}
+.notes h5{font-family:var(--serif);font-size:1rem;margin:.4rem 0 .2rem}
+.notes dl{margin:0}.notes dt{font-weight:700;margin-top:.35rem}.notes dd{margin:0 0 .2rem}
+.checklist label{display:flex;gap:.55rem;align-items:flex-start;padding:.3rem 0;font-size:.95rem}
+.checklist input{margin-top:.35rem;accent-color:var(--green);width:17px;height:17px}
+
+/* rubric */
+.rubric td,.rubric th{font-size:.82rem}
+.rubric td label{display:block;cursor:pointer;border:1.5px solid var(--line);border-radius:8px;padding:.4rem;height:100%;background:#fff}
+.rubric td input{accent-color:var(--ink)}
+.rubric td label:has(input:checked){background:var(--mustard-soft);border-color:var(--mustard)}
+.rubric th.crit{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:.85rem;color:var(--text);font-weight:700;width:22%}
+
+/* end */
+.stars{font-size:2rem;color:var(--mustard);letter-spacing:.15em}
+.big-score{font-family:var(--serif);font-size:3.2rem;font-weight:800;line-height:1}
+.status-ok{color:var(--green);font-weight:500}
+.status-no{color:var(--muted)}
+
+/* start */
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:1.5rem;align-items:stretch}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+.hero h2{font-size:clamp(2rem,4.5vw,3.2rem)}
+.hero h2 em{font-style:italic;color:var(--red)}
+.goals li{margin:.25rem 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;display:flex;gap:.7rem;margin:.6rem 0}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--mustard);color:#2a1f03;display:grid;place-items:center;font-family:var(--mono);font-size:.8rem}
+
+/* toast */
+#toast{opacity:0;pointer-events:none;position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,140%);background:var(--ink);color:var(--paper);padding:.7rem 1.1rem;border-radius:14px;display:flex;gap:.7rem;align-items:center;z-index:50;transition:transform .35s cubic-bezier(.2,.8,.2,1.2);box-shadow:0 12px 30px -10px rgba(0,0,0,.5);max-width:92vw}
+#toast.show{transform:translate(-50%,0);opacity:1}
+#toast svg{width:34px;height:34px;flex:none}
+#toast.cut svg{animation:clap .6s ease}
+@keyframes clap{0%{transform:rotate(0)}30%{transform:rotate(-14deg)}60%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+
+/* teacher drawer */
+#teacher{position:fixed;inset:0;background:rgba(15,18,32,.55);z-index:60;display:flex;justify-content:flex-end}
+#teacher[hidden]{display:none}
+#teacher .panel{width:min(760px,100%);height:100%;overflow:auto;background:var(--paper);padding:1.4rem 1.5rem 3rem;box-shadow:-20px 0 40px -20px rgba(0,0,0,.4)}
+#teacher .panel h2{font-size:1.6rem}
+.lpd{font-family:var(--mono);font-size:.78rem;background:var(--ink);color:var(--paper);padding:.1rem .45rem;border-radius:6px;white-space:nowrap}
+
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:860px){.dual{grid-template-columns:1fr}}
+.prog-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem}
+.prog-head .dot{width:14px;height:14px;border-radius:4px}
+.kw{border-top:1px dashed var(--line);padding-top:.4rem;margin-top:.6rem}
+.kw:first-of-type{border-top:0}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:700px){.vs{grid-template-columns:1fr}}
+.vs > div{border-radius:12px;padding:.9rem 1rem}
+.pro{background:var(--green-soft)} .contra{background:var(--red-soft)}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:1rem}
+#printArea{display:none}
+@media print{
+  body > *:not(#printArea){display:none!important}
+  #printArea{display:block!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="rec" aria-hidden="true">REC</span>
+      <h1>De regiekamer</h1>
+      <span class="sub">Docudrama: feit of fictie?</span>
+      <span class="spacer"></span>
+      <span class="who" id="who"></span>
+      <button class="btn-teacher" id="openTeacher" type="button">Voor de leerkracht</button>
+    </div>
+    <div class="strip-wrap">
+      <nav class="strip" id="strip" aria-label="Voortgang per take"></nav>
+      <div class="meter" aria-live="polite"><b id="pct">0%</b><small id="scoreline">score 0/0</small></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- START -->
+<section class="take" id="start">
+  <div class="clap"><div class="clap-top"></div><div class="clap-body"><span>Take <b>0</b></span><span>Scène: <b>Welkom op de set</b></span><span>Productie: <b>Nederlands 3de graad</b></span></div></div>
+  <div class="hero">
+    <div>
+      <p class="mono" style="color:var(--red)">Een interactief traject over het docudrama</p>
+      <h2>Echt gebeurd, <em>toch</em> nagespeeld.</h2>
+      <p class="lead">Hoe maak je geschiedenis zichtbaar als er nooit een camera bij was? In dit traject word jij de regisseur. Je ontdekt de kenmerken van het docudrama, bekijkt <i>Het verhaal van Vlaanderen</i> en <i>Interview met de geschiedenis</i>, oefent met vaktaal en schrijft een onderbouwde reflectie.</p>
+      <div class="card">
+        <h3>Wie zit er in de regiestoel?</h3>
+        <div class="grid2">
+          <div><label class="f" for="naam">Naam</label><input type="text" id="naam" data-bind="naam" placeholder="Voornaam en naam" autocomplete="name"></div>
+          <div><label class="f" for="klas">Klas</label><input type="text" id="klas" data-bind="klas" placeholder="6 ECMT"></div>
+        </div>
+        <div class="ex-actions"><button class="btn rec-btn" id="startBtn" type="button">Start de opnames →</button><span class="err" id="start-err"></span></div>
+        <p class="hint">Je werk wordt automatisch bewaard in deze browser. Aan het einde download je alles als pdf.</p>
+      </div>
+    </div>
+    <div class="card ink">
+      <h3 style="color:var(--mustard)">Aan het einde kan ik…</h3>
+      <ul class="goals">
+        <li>de kenmerken van een docudrama herkennen en benoemen;</li>
+        <li>een docudrama onderscheiden van een documentaire, docufictie, mockumentary, docusoap en historische fictie;</li>
+        <li>vaktaal correct gebruiken: re-enactment, retrospectieve blik, externe verteller, anachronisme…;</li>
+        <li>historische geloofwaardigheid en entertainmentwaarde vergelijken met concrete voorbeelden;</li>
+        <li>een gestructureerde reflectie van 180–200 woorden schrijven en mijn mening onderbouwen.</li>
+      </ul>
+      <h3 style="color:var(--mustard);margin-top:1rem">Zo werkt het</h3>
+      <ol class="steps">
+        <li>Doorloop de takes van links naar rechts in de filmstrip bovenaan.</li>
+        <li>Een beeldje kleurt geel als je die take volledig afgewerkt hebt.</li>
+        <li>In de aftiteling vind je je scorelijst en download je je werk als pdf.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- TAKE 1 -->
+<section class="take" id="t1" hidden>
+  <div class="clap"><div class="clap-top"></div><div class="clap-body"><span>Take <b>1</b></span><span>Scène: <b>Ontdek het genre</b></span><span>Regie: <b class="rg"></b></span></div></div>
+  <h2>Wat is een docudrama?</h2>
+  <p class="lead">Een docudrama speelt <b>echte gebeurtenissen</b> na en combineert die met <b>documentaire elementen</b>. Draai de negen kaarten om. Bekijk er minstens zes en ga daarna op zoek op het web.</p>
+  <div class="grid3" id="cards"></div>
+
+  <div class="card">
+    <div class="ex-head"><h3>Familie of buren? Het docudrama afgebakend</h3><span class="ex-label">Vergelijk</span></div>
+    <div class="scroll-x"><table class="tb">
+      <thead><tr><th>Genre</th><th>Echte feiten?</th><th>Acteurs / enscenering?</th><th>Wanneer gefilmd?</th><th>Doel</th></tr></thead>
+      <tbody>
+        <tr><td><b>Documentaire</b></td><td>Ja</td><td>Nee, observeert de werkelijkheid</td><td>Tijdens of na de feiten</td><td>Informeren, tonen wat is</td></tr>
+        <tr class="hl"><td><b>Docudrama</b></td><td>Ja, de kern is waar</td><td>Ja, re-enactment</td><td>Achteraf (retrospectief)</td><td>Feiten tastbaar en beleefbaar maken</td></tr>
+        <tr><td><b>Docufictie</b></td><td>Ja</td><td>Deels; echte mensen spelen zichzelf</td><td>In real time, terwijl het gebeurt</td><td>De werkelijkheid versterken met fictie</td></tr>
+        <tr><td><b>Docusoap / scripted reality</b></td><td>Echte mensen</td><td>Situaties opgezet door de productie</td><td>Tijdens de opnames</td><td>Amuseren, meekijken</td></tr>
+        <tr><td><b>Mockumentary</b></td><td>Nee</td><td>Ja, een nepdocumentaire</td><td>–</td><td>Parodiëren van documentaires</td></tr>
+        <tr><td><b>Historische fictie</b></td><td>Enkel het decor</td><td>Ja, verzonnen personages en plot</td><td>–</td><td>Ontspannen, een verhaal vertellen</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <div class="ex-head"><h3>Webquest: ga zelf op zoek <span class="tag">LPD 2</span></h3><span class="ex-label">Zoek op</span></div>
+    <p>Open de bronnen hieronder in een nieuw tabblad. Beantwoord minstens drie vragen in je eigen woorden. Daarna kun je een modelantwoord bekijken.</p>
+    <div class="links">
+      <a class="lnk" href="https://nl.wikipedia.org/wiki/Docudrama" target="_blank" rel="noopener"><span class="mono">Wikipedia · NL</span><b>Docudrama</b><small>Definitie en kenmerken</small></a>
+      <a class="lnk" href="https://en.wikipedia.org/wiki/Docudrama" target="_blank" rel="noopener"><span class="mono">Wikipedia · EN</span><b>Docudrama</b><small>Verschil met docufictie en ‘based on true events’</small></a>
+      <a class="lnk" href="https://nl.wikipedia.org/wiki/Het_verhaal_van_Vlaanderen" target="_blank" rel="noopener"><span class="mono">Wikipedia · NL</span><b>Het verhaal van Vlaanderen</b><small>Afleveringen en kijkcijfers</small></a>
+      <a class="lnk" href="https://www.vrt.be/vrtmax/a-z/het-verhaal-van-vlaanderen/" target="_blank" rel="noopener"><span class="mono">VRT MAX</span><b>Het verhaal van Vlaanderen</b><small>Kijk de reeks</small></a>
+      <a class="lnk" href="https://www.vrt.be/vrtmax/a-z/achter-het-verhaal-van-vlaanderen/" target="_blank" rel="noopener"><span class="mono">VRT MAX</span><b>Achter het verhaal van Vlaanderen</b><small>Zo werd de reeks gemaakt</small></a>
+      <a class="lnk" href="https://demensen.be/nl/producties/het-verhaal-van-vlaanderen/" target="_blank" rel="noopener"><span class="mono">De Mensen</span><b>Productiehuis</b><small>Achter de schermen van de reeks</small></a>
+      <a class="lnk" href="https://www.vpro.nl/artikelen/interview-met-de-geschiedenis-afleveringsinformatie" target="_blank" rel="noopener"><span class="mono">VPRO</span><b>Interview met de geschiedenis</b><small>Concept en afleveringen</small></a>
+      <a class="lnk" href="https://www.uantwerpen.be/en/research-groups/centre-urban-history/blog/stabelfebruari2023/" target="_blank" rel="noopener"><span class="mono">UAntwerpen</span><b>Geschiedenis en identiteit</b><small>Een kritische blik van historici</small></a>
+    </div>
+    <div id="wq"></div>
+  </div>
+  <div class="navrow"><button class="btn ghost" data-go="start" type="button">← Vorige</button><button class="btn primary" data-go="t2" type="button">Volgende take →</button></div>
+</section>
+
+<!-- TAKE 2 -->
+<section class="take" id="t2" hidden>
+  <div class="clap"><div class="clap-top"></div><div class="clap-body"><span>Take <b>2</b></span><span>Scène: <b>De Vlaamse context</b></span><span>Regie: <b class="rg"></b></span></div></div>
+  <h2>Van volksverheffing tot kijkcijferkanon</h2>
+  <p class="lead">Het Vlaamse docudrama veranderde mee met het tv-landschap. Klik op de mijlpalen op de tijdlijn.</p>
+  <div class="grid2">
+    <div class="tl">
+      <details><summary><span class="yr">1973</span>BRT: <i>Pieter Daens</i></summary><p>De openbare omroep BRT (later VRT) zag televisie als een middel om het publiek op te voeden en een Vlaams bewustzijn te versterken. Historische drama's, zoals een bewerking van Louis Paul Boons <i>Pieter Daens</i>, brachten literatuur en sociale geschiedenis in beeld. De boodschap woog soms zwaarder dan de historische nauwkeurigheid.</p></details>
+      <details><summary><span class="yr">1989</span>VTM komt op het scherm</summary><p>Met de eerste commerciële zender verschuift het docudrama naar sensatie, spanning en echte misdaden. Kijkcijfers worden belangrijk.</p></details>
+      <details><summary><span class="yr">2007</span>VRT: <i>16+</i></summary><p>De redactie interviewde honderden jongeren over hun leefwereld. Acteurs speelden de verhalen na, zodat de jongeren anoniem bleven.</p></details>
+      <details><summary><span class="yr">2013–2015</span>VTM: <i>De Kroongetuigen</i></summary><p>Nagespeelde beruchte moordzaken, afgewisseld met getuigenissen van de speurders en procureurs van toen. Echte dossiers en spannende reconstructies gaan hand in hand.</p></details>
+      <details><summary><span class="yr">2023</span>VRT 1: <i>Het verhaal van Vlaanderen</i></summary><p>Tien afleveringen, gepresenteerd door Tom Waes en gemaakt door De Mensen. Achter de schermen: 2,5 jaar research, ongeveer 200 historici, 700 kostuums en zowat 100 draailocaties.</p></details>
+      <details><summary><span class="yr">2023</span>VRT/VPRO: <i>Interview met de geschiedenis</i></summary><p>Arnout Hauben reist ‘terug in de tijd’ en interviewt historische figuren op sleutelmomenten in België of Nederland. Daartussen gaat hij op reportage. De reeks is een coproductie van de chinezen, de VPRO en de VRT.</p></details>
+    </div>
+    <div class="card" style="margin-top:.6rem">
+      <h3>Kijkcijfers: <i>Het verhaal van Vlaanderen</i></h3>
+      <p class="hint">Een selectie van afleveringen uit 2023</p>
+      <div class="bars" id="bars"></div>
+      <div class="legend"><span><i style="background:var(--ink)"></i>Live</span><span><i style="background:var(--mustard-soft);border:1.5px dashed var(--mustard)"></i>Live + 7 dagen</span></div>
+      <p class="hint" style="margin-top:.6rem">Bron: lesmateriaal (‘De architectuur van de realiteit’), op basis van kijkcijfers van de VRT.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Het debat: televisie als geschiedenisles?</h3>
+    <p>Het succes van <i>Het verhaal van Vlaanderen</i> leidde tot een fel debat. Rond dezelfde tijd werd ook de Canon van Vlaanderen voorgesteld.</p>
+    <div class="vs">
+      <div class="pro"><b>Voorstanders</b><p>Geschiedenis bereikt een enorm publiek. Honderden historici werkten mee. Wat je beleeft, onthoud je beter.</p></div>
+      <div class="contra"><b>Critici</b><p>Complexe geschiedenis wordt te eenvoudig. Alles lijkt logisch naar het Vlaanderen van vandaag te leiden, en televisie kan zo één vast identiteitsbeeld opleggen.</p></div>
+    </div>
+    <label class="f" for="t2mening">Wat denk jij? Formuleer je mening en één argument. <span class="tag mono" style="background:var(--mustard-soft);color:var(--mustard-dark);padding:.1rem .4rem;border-radius:99px">LPD 7+</span></label>
+    <textarea id="t2mening" data-bind="t2mening" placeholder="Ik vind dat… omdat…"></textarea>
+  </div>
+
+  <div class="card">
+    <div class="ex-head"><h3>Snelle check: de Vlaamse context</h3><span class="ex-label">4 vragen</span></div>
+    <div id="q2-box"></div>
+  </div>
+  <div class="navrow"><button class="btn ghost" data-go="t1" type="button">← Vorige</button><button class="btn primary" data-go="t3" type="button">Volgende take →</button></div>
+</section>
+
+<!-- TAKE 3 -->
+<section class="take" id="t3" hidden>
+  <div class="clap"><div class="clap-top"></div><div class="clap-body"><span>Take <b>3</b></span><span>Scène: <b>Kijken in de klas</b></span><span>Regie: <b class="rg"></b></span></div></div>
+  <h2>De kijkwijzer</h2>
+  <p class="lead">Jullie bekijken klassikaal twee fragmenten: <b><i>Het verhaal van Vlaanderen</i></b> (aflevering over de Guldensporenslag, 1302) en <b><i>Interview met de geschiedenis</i></b> (aflevering over Leopold II en de Conferentie van Berlijn, 1884–1885). Noteer tijdens en na het kijken. Deze notities heb je straks nodig in je schrijfopdracht.</p>
+  <div class="card ink">
+    <b style="color:var(--mustard)">Kijktip:</b> let vooral op <b>wie</b> vertelt (staat hij buiten of in het verhaal?), <b>hoe</b> het verleden nagespeeld wordt en <b>waar</b> het programma je doet lachen of op het puntje van je stoel zet.
+  </div>
+  <div class="dual" id="kw"></div>
+
+  <div class="card">
+    <div class="ex-head"><h3>Feit of fabel?</h3><span class="ex-label">6 stellingen</span></div>
+    <p>Docudrama's corrigeren vaak misvattingen. Wat klopt er, en wat is een mythe?</p>
+    <div id="ff-box"></div>
+  </div>
+  <div class="navrow"><button class="btn ghost" data-go="t2" type="button">← Vorige</button><button class="btn primary" data-go="t4" type="button">Volgende take →</button></div>
+</section>
+
+<!-- TAKE 4 -->
+<section class="take" id="t4" hidden>
+  <div class="clap"><div class="clap-top"></div><div class="clap-body"><span>Take <b>4</b></span><span>Scène: <b>Oefenen op de set</b></span><span>Regie: <b class="rg"></b></span></div></div>
+  <h2>Repetitie: zes oefeningen</h2>
+  <p class="lead">Elke oefening wordt meteen verbeterd. Een score van 80% of meer betekent: <b>Cut! Perfecte take.</b></p>
+
+  <div class="card" id="match-card">
+    <div class="ex-head"><h3>4a · Matching: vaktaal <span class="tag">LPD 13</span></h3><span class="ex-label">10 begrippen</span></div>
+    <p class="hint">Klik eerst op een begrip en daarna op de juiste omschrijving. Klik opnieuw om een koppeling te wijzigen.</p>
+    <div id="match-box"></div>
+  </div>
+
+  <div class="card">
+    <div class="ex-head"><h3>4b · Gap fill: het docudrama in een notendop <span class="tag">LPD 13</span></h3><span class="ex-label">11 open plekken</span></div>
+    <p class="hint">Typ het juiste woord of klik op een woord uit de woordenbank. Het komt dan in het vakje dat actief is. Let op: er staan drie woorden te veel in de bank.</p>
+    <div id="gap-box"></div>
+  </div>
+
+  <div class="card">
+    <div class="ex-head"><h3>4c · Sorteren: documentaire laag of dramatische laag?</h3><span class="ex-label">12 elementen</span></div>
+    <p class="hint">Dient dit element om de feiten te bewijzen (documentaire laag), of om je te laten meeleven (dramatische laag)?</p>
+    <div id="sort-box"></div>
+  </div>
+
+  <div class="card">
+    <div class="ex-head"><h3>4d · Genre-detective</h3><span class="ex-label">7 scenario's</span></div>
+    <p class="hint">Welk genre wordt hier beschreven? Gebruik de vergelijkingstabel uit take 1.</p>
+    <div id="genre-box"></div>
+  </div>
+
+  <div class="card">
+    <div class="ex-head"><h3>4e · Leestest <span class="tag">LPD 1 · LPD 2</span></h3><span class="ex-label">8 meerkeuzevragen</span></div>
+    <p class="hint">Lees de tekst aandachtig. Woorden met een gele stippellijn krijgen een uitleg als je erover beweegt of erop tikt.</p>
+    <div class="reading" id="reading"></div>
+    <div id="lees-box"></div>
+  </div>
+
+  <div class="card">
+    <div class="ex-head"><h3>4f · Samenvatten <span class="tag">LPD 3</span></h3><span class="ex-label">± 60 woorden</span></div>
+    <p>Vat de leestekst samen in <b>50 tot 70 woorden</b>. Schrijf een doorlopende tekst in je eigen woorden.</p>
+    <details class="acc"><summary>Zo pak je het aan</summary><ul>
+      <li>Zet de hoofdgedachte in je eerste zin: wat is een docudrama en waarom is het nooit neutraal?</li>
+      <li>Kies per alinea één hoofdpunt. Laat voorbeelden, cijfers en namen van onderzoekers weg.</li>
+      <li>Herformuleer: neem geen zinnen letterlijk over.</li>
+      <li>Verbind je zinnen met signaalwoorden (daarnaast, in Vlaanderen, toch, kortom).</li>
+    </ul></details>
+    <textarea id="samtext" data-bind="sam.text" placeholder="Een docudrama is…" style="min-height:140px"></textarea>
+    <div class="wstats"><span class="wc" id="samwc">0 woorden</span><span class="hint">Doel: 50–70 woorden</span></div>
+    <div class="checklist">
+      <label><input type="checkbox" data-bind="sam.c1"> Mijn eerste zin bevat de hoofdgedachte.</label>
+      <label><input type="checkbox" data-bind="sam.c2"> Ik schreef in mijn eigen woorden.</label>
+      <label><input type="checkbox" data-bind="sam.c3"> Ik liet details, voorbeelden en cijfers weg.</label>
+      <label><input type="checkbox" data-bind="sam.c4"> Mijn samenvatting is één doorlopende tekst met signaalwoorden.</label>
+    </div>
+    <div class="ex-actions"><button class="btn small" id="samModelBtn" type="button">Toon modelsamenvatting</button><span class="err" id="sam-err"></span></div>
+    <div id="samModel" class="notes" hidden></div>
+  </div>
+  <div class="navrow"><button class="btn ghost" data-go="t3" type="button">← Vorige</button><button class="btn primary" data-go="t5" type="button">Volgende take →</button></div>
+</section>
+
+<!-- TAKE 5 -->
+<section class="take" id="t5" hidden>
+  <div class="clap"><div class="clap-top"></div><div class="clap-body"><span>Take <b>5</b></span><span>Scène: <b>Schrijven (Les 18)</b></span><span>Regie: <b class="rg"></b></span></div></div>
+  <h2>Schrijfopdracht: jouw reflectie</h2>
+  <p class="lead"><b>Doel:</b> je toont aan dat je de kern van het docudrama begrijpt (retrospectieve blik, re-enactment, externe of interne verteller) en die toepast op historische geloofwaardigheid tegenover entertainmentwaarde.<br><b>Product:</b> een reflectie van <b>180–200 woorden</b> waarin je <i>Het verhaal van Vlaanderen</i> en <i>Interview met de geschiedenis</i> vergelijkt.</p>
+  <div class="grid2" style="grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)">
+    <div>
+      <h3>Bouwstenen</h3>
+      <p class="hint">Verwerk ze in één doorlopende tekst.</p>
+      <details class="acc" open><summary>Bouwsteen 1 · Constructie van het programma</summary><ul>
+        <li><b>Verteller of interviewer:</b> staat hij buiten het verhaal (externe, verklarende stem) of neemt hij deel aan de scène (interviewer als speler)? Wat is zijn functie: uitleggen, kaderen, nuanceren, humor toevoegen…?</li>
+        <li><b>Retrospectieve blik en re-enactment:</b> hoe wordt er achteraf gereconstrueerd? Hoe zien de re-enactments eruit (locatie, kostuums, script)? Oogt het filmisch of eerder theatraal?</li>
+        <li><b>Historische werkelijkheid tegenover fictie:</b> in welke mate staan feiten centraal (documentaire laag) en welke dramatische elementen komen erbij (emotie, muziek, spanning)?</li>
+      </ul></details>
+      <details class="acc"><summary>Bouwsteen 2 · Vergelijking: geloofwaardigheid ↔ entertainment</summary><ul>
+        <li><b>Historische geloofwaardigheid:</b> welke bronnen, kostuums, locaties, terminologie of context (bv. de Conferentie van Berlijn) versterken de feitenbasis?</li>
+        <li><b>Entertainmentwaarde:</b> waar werkt humor of spanning sterker, en waarom? Verwijs naar concrete details: muziek, camera, timing, montage, een grap of knipoog, het tempo van de interviewer.</li>
+        <li><b>Misvattingen en correcties:</b> gebruik de misvatting over de Guldensporenslag als voorbeeld van hoe een programma corrigeert of nuanceert. Wat doet dat met je vertrouwen?</li>
+      </ul></details>
+      <details class="acc"><summary>Bouwsteen 3 · Eindoordeel (onderbouwd)</summary><ul>
+        <li>Kies één ‘beste’ aanpak en motiveer met minstens twee argumenten: één over geloofwaardigheid en één over entertainment.</li>
+        <li><b>Anachronismen:</b> benoem er minstens één en leg uit of het storend of net verhelderend was.</li>
+        <li><b>Waargebeurd of niet?</b> Hoe verhouden re-enactment en gescripte dialogen zich tot het ‘waargebeurde’ karakter van een tv-programma?</li>
+      </ul></details>
+      <details class="acc"><summary>Taalfocus en signaalwoorden</summary><ul>
+        <li><b>Vaktaal:</b> docudrama, re-enactment, retrospectieve blik, externe verteller, historische geloofwaardigheid, entertainmentwaarde, anachronisme.</li>
+        <li><b>Structuur:</b> ten eerste, vervolgens, daarnaast, daarom, bijvoorbeeld, dus, tot slot.</li>
+        <li><b>Feit en mening scheiden:</b> “Het programma toont [feit]…” tegenover “Ik vind dat…”</li>
+      </ul></details>
+      <h3 style="margin-top:1rem">Mijn notities uit take 3</h3>
+      <div class="notes" id="mynotes"></div>
+    </div>
+    <div>
+      <div class="ex-head"><h3>Jouw reflectie</h3><button class="btn small" id="frameBtn" type="button">Plaats het schrijfkader</button></div>
+      <p class="hint">Het schrijfkader zet zinsaanzetten klaar: inleiding (2–3 zinnen), kern 1 (constructie), kern 2 (vergelijking) en slot (eindoordeel). Vervang alles tussen [haakjes].</p>
+      <textarea class="big" id="refltext" data-bind="refl.text" placeholder="In deze les vergeleken we…"></textarea>
+      <div class="wstats"><span class="wc" id="reflwc">0 woorden</span><span class="hint" id="reflhint">Doel: 180–200 woorden</span></div>
+      <p class="mono" style="margin:.6rem 0 .3rem;color:var(--muted)">Vaktaalradar</p>
+      <div class="radar" id="radar"></div>
+      <p class="mono" style="margin:.8rem 0 .3rem;color:var(--muted)">Signaalwoorden <span id="sigcount"></span></p>
+      <div class="radar" id="sigs"></div>
+      <p class="hint" id="opinion" style="margin-top:.6rem"></p>
+      <h3 style="margin-top:1.2rem">Checklist vóór het indienen</h3>
+      <div class="checklist">
+        <label><input type="checkbox" data-bind="refl.c1"> Ik gebruik de termen docudrama, re-enactment, retrospectieve blik en anachronisme correct.</label>
+        <label><input type="checkbox" data-bind="refl.c2"> Ik verwijs expliciet naar mijn antwoorden uit mijn notities.</label>
+        <label><input type="checkbox" data-bind="refl.c3"> Ik vergelijk geloofwaardigheid en entertainmentwaarde met concrete voorbeelden.</label>
+        <label><input type="checkbox" data-bind="refl.c4"> Ik geef een duidelijk eindoordeel met twee argumenten (feitenbasis en beleving).</label>
+        <label><input type="checkbox" data-bind="refl.c5"> Mijn tekst telt 180–200 woorden, is helder gestructureerd en in Standaardnederlands geschreven.</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ex-head"><h3>Zelfevaluatie: vul de rubric in</h3><span class="ex-label">Vóór je indient</span></div>
+    <div class="scroll-x"><table class="tb rubric" id="rubric"></table></div>
+  </div>
+
+  <div class="card">
+    <div class="ex-head"><h3>5b · Regiegesprek in duo <span class="tag">LPD 6</span></h3><span class="ex-label">Interactie</span></div>
+    <p>Wissel je eindoordeel uit met een klasgenoot. Luister naar elkaars argumenten, stel minstens één kritische vraag en reageer beleefd en to the point. Noteer kort hoe het gesprek verliep.</p>
+    <details class="acc"><summary>Gespreksregels en handige zinnen</summary><ul>
+      <li>Laat je partner uitspreken en vat samen wat je hoorde: “Als ik je goed begrijp, vind je dat…”</li>
+      <li>Vraag door: “Welk voorbeeld uit het fragment bewijst dat?” of “Waarom vind je dat geloofwaardiger?”</li>
+      <li>Reageer beleefd op een ander standpunt: “Ik begrijp je punt, maar ik zie het anders, omdat…”</li>
+      <li>Rond af: “We zijn het eens over…, maar we verschillen van mening over…”</li>
+    </ul></details>
+    <div class="grid2">
+      <div><label class="f" for="duo1">Naam van mijn duopartner</label><input type="text" id="duo1" data-bind="duo.partner"></div>
+      <div><label class="f" for="duo2">Welk programma koos mijn partner?</label><input type="text" id="duo2" data-bind="duo.keuze"></div>
+    </div>
+    <label class="f" for="duo3">Het sterkste argument van mijn partner</label><textarea id="duo3" data-bind="duo.argument"></textarea>
+    <div class="grid2">
+      <div><label class="f" for="duo4">Mijn kritische vraag</label><textarea id="duo4" data-bind="duo.vraag"></textarea></div>
+      <div><label class="f" for="duo5">Het antwoord van mijn partner</label><textarea id="duo5" data-bind="duo.antwoord"></textarea></div>
+    </div>
+    <label class="f">Heeft het gesprek mijn mening veranderd?</label>
+    <div class="chips">
+      <label><input type="radio" name="duoveranderd" value="ja" data-bind="duo.veranderd"><span>Ja</span></label>
+      <label><input type="radio" name="duoveranderd" value="deels" data-bind="duo.veranderd"><span>Deels</span></label>
+      <label><input type="radio" name="duoveranderd" value="nee" data-bind="duo.veranderd"><span>Nee</span></label>
+    </div>
+    <label class="f" for="duo6">Waarom (niet)?</label><textarea id="duo6" data-bind="duo.waarom"></textarea>
+  </div>
+  <div class="navrow"><button class="btn ghost" data-go="t4" type="button">← Vorige</button><button class="btn primary" data-go="t6" type="button">Volgende take →</button></div>
+</section>
+
+<!-- TAKE 6 -->
+<section class="take" id="t6" hidden>
+  <div class="clap"><div class="clap-top"></div><div class="clap-body"><span>Take <b>6</b></span><span>Scène: <b>Exit ticket</b></span><span>Regie: <b class="rg"></b></span></div></div>
+  <h2>Exit ticket: begrijp je de kern?</h2>
+  <p class="lead">Zes vragen en één zin. Daarna gaat het doek dicht.</p>
+  <div class="card"><div id="exit-box"></div></div>
+  <div class="card">
+    <h3>Mijn take-away</h3>
+    <label class="f" for="mee">Wat neem ik mee uit deze lessen? (één zin)</label>
+    <input type="text" id="mee" data-bind="exitmee" placeholder="Ik heb geleerd dat…">
+    <label class="f">Hoe zeker voel ik me over het docudrama?</label>
+    <div class="chips stars">
+      <label><input type="radio" name="zeker" value="1" data-bind="exitzeker"><span>★ nog onzeker</span></label>
+      <label><input type="radio" name="zeker" value="2" data-bind="exitzeker"><span>★★ gaat wel</span></label>
+      <label><input type="radio" name="zeker" value="3" data-bind="exitzeker"><span>★★★ zeker</span></label>
+      <label><input type="radio" name="zeker" value="4" data-bind="exitzeker"><span>★★★★ ik kan het uitleggen</span></label>
+    </div>
+  </div>
+  <div class="navrow"><button class="btn ghost" data-go="t5" type="button">← Vorige</button><button class="btn rec-btn" data-go="end" type="button">Naar de aftiteling →</button></div>
+</section>
+
+<!-- END -->
+<section class="take" id="end" hidden>
+  <div class="clap"><div class="clap-top"></div><div class="clap-body"><span>Aftiteling</span><span>Scène: <b>Het doek valt</b></span><span>Regie: <b class="rg"></b></span></div></div>
+  <div class="grid2" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)">
+    <div class="card ink" style="text-align:center">
+      <p class="mono" style="color:var(--mustard)">Eindscore oefeningen</p>
+      <div class="big-score" id="endScore">0/0</div>
+      <div class="stars" id="endStars" aria-label="sterrenscore">☆☆☆☆☆</div>
+      <p id="endVerdict" style="font-family:var(--serif);font-size:1.2rem"></p>
+      <p id="endProgress" class="hint" style="color:#cfcbe0"></p>
+      <div class="ex-actions" style="justify-content:center">
+        <button class="btn rec-btn" id="pdfBtn" type="button">Download mijn werk als pdf</button>
+      </div>
+      <p class="err" id="pdf-err" style="color:#ffb3b9"></p>
+    </div>
+    <div class="card">
+      <h3>Scorelijst</h3>
+      <div class="scroll-x"><table class="tb" id="scoreTable"></table></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Nog werk op de set?</h3>
+    <div id="todo"></div>
+  </div>
+  <div class="navrow"><button class="btn ghost" data-go="t6" type="button">← Vorige</button><button class="btn ghost" id="resetBtn" type="button">Alles wissen en opnieuw beginnen</button></div>
+</section>
+
+</main>
+<footer>De regiekamer · Nederlands 3de graad · Docudrama</footer>
+
+<!-- teacher drawer -->
+<div id="teacher" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="tTitle">
+    <div class="ex-head"><h2 id="tTitle">Voor de leerkracht: leerplankoppeling</h2><button class="btn small" id="closeTeacher" type="button">Sluiten</button></div>
+    <p class="hint">Leerplan Nederlands III-Ned-da (Katholiek Onderwijs Vlaanderen, D/2024/13.758/276, versie juni 2024). De koppeling is gebaseerd op het opgeslagen LPD-overzicht.</p>
+    <div class="scroll-x"><table class="tb">
+      <thead><tr><th>LPD</th><th>Waar in de app</th><th>Wat de leerling kan</th></tr></thead>
+      <tbody>
+        <tr><td><span class="lpd">LPD 1</span></td><td>Take 3 (kijkwijzer), 4e (leestest, vraag 8)</td><td>Onderwerp, hoofdgedachte en hoofdpunten bepalen bij doelgericht kijken naar tv-fragmenten en lezen van een informatieve tekst.</td></tr>
+        <tr><td><span class="lpd">LPD 2</span></td><td>Take 1 (webquest), take 2 (kijkcijfers), take 3, bouwsteen 2</td><td>Relevante informatie selecteren uit websites en fragmenten en kritisch omgaan met betrouwbaarheid en historische geloofwaardigheid.</td></tr>
+        <tr><td><span class="lpd">LPD 3</span></td><td>4f (samenvatten)</td><td>De leestekst doelgericht samenvatten in een doorlopende tekst, in eigen woorden.</td></tr>
+        <tr><td><span class="lpd">LPD 4</span></td><td>Take 5 (reflectie Les 18)</td><td>Doelgericht schrijven volgens de minimumvereisten: Standaardnederlands, vaste tekststructuur (inleiding–kern–slot), herkenbare tekstverbanden.</td></tr>
+        <tr><td><span class="lpd">LPD 6</span></td><td>5b (regiegesprek in duo)</td><td>Doelgericht deelnemen aan een mondelinge interactie: luisteren, doorvragen, beleefd reageren op een ander standpunt.</td></tr>
+        <tr><td><span class="lpd">LPD 7+</span></td><td>Take 2 (debat), bouwsteen 3 (eindoordeel)</td><td>Een eigen mening mondeling en schriftelijk beargumenteren, met een argument over geloofwaardigheid en een over entertainment.</td></tr>
+        <tr><td><span class="lpd">LPD 11</span></td><td>Take 5, 4d (genre-detective), kijkwijzer (humor)</td><td>Inzicht in taalgebruik toepassen: tekststructuur, signaalwoorden, feit en mening, humor als middel, gepast register.</td></tr>
+        <tr><td><span class="lpd">LPD 12</span></td><td>Rubric ‘Taalverzorging’</td><td>Spelling, zinsbouw en interpunctie correct toepassen.</td></tr>
+        <tr><td><span class="lpd">LPD 13</span></td><td>4a (matching), 4b (gap fill), vaktaalradar, leestest (laagfrequente woorden)</td><td>Vaktaal en laagfrequente woorden begrijpen en functioneel inzetten.</td></tr>
+        <tr><td><span class="lpd">LPD 14</span></td><td>Transversaal: kijkwijzer, schrijfkader, checklist, samenvattingsstappen, gespreksregels</td><td>Doelgericht kijk-, lees-, schrijf- en interactiestrategieën inzetten.</td></tr>
+      </tbody>
+    </table></div>
+    <h3 style="margin-top:1.2rem">Dekkingscheck</h3>
+    <p>De volgende LPD's komen in dit traject <b>niet</b> aan bod. Beslis bewust of dat oké is.</p>
+    <ul>
+      <li><span class="lpd">LPD 5</span> Creatief schrijven. Mogelijke uitbreiding: schrijf zelf een scène voor een re-enactment.</li>
+      <li><span class="lpd">LPD 8</span> en <span class="lpd">LPD 9</span> Literatuur. Mogelijke brug: <i>Pieter Daens</i> van Louis Paul Boon of <i>De Leeuw van Vlaanderen</i> van Hendrik Conscience.</li>
+      <li><span class="lpd">LPD 10</span> Taalvariëteiten en identiteit. Mogelijke brug: welke taalvariëteit spreken de personages in de re-enactments, en wat is het effect?</li>
+    </ul>
+    <h3>Evaluatie-informatie</h3>
+    <p class="hint">Automatisch verbeterd: snelle check (4), feit of fabel (6), matching (10), gap fill (11), sorteren (12), genre-detective (7), leestest (8) en exit ticket (6), samen 64 punten. De reflectie, de samenvatting en het duogesprek worden niet automatisch gescoord. De leerling vult zelf de rubric in, die als indicatie (max. 20) in de pdf verschijnt.</p>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printArea"></div>
+
+<script>
+/* ---------- state ---------- */
+const KEY='docudrama-regiekamer-v1';
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r);}catch(e){}return {};}
+let S=load();
+function norm(){S.take=S.take||'start';S.scores=S.scores||{};S.flipped=S.flipped||{};S.wq=S.wq||{};S.kw=S.kw||{hvvv:{},imdg:{}};S.kw.hvvv=S.kw.hvvv||{};S.kw.imdg=S.kw.imdg||{};S.sam=S.sam||{};S.refl=S.refl||{};S.refl.rubric=S.refl.rubric||{};S.duo=S.duo||{};}
+norm();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const words=t=>(t||'').trim().split(/\s+/).filter(Boolean).length;
+function getPath(p){return p.split('.').reduce((o,k)=>o==null?undefined:o[k],S);}
+function setPath(p,v){const ks=p.split('.');let o=S;for(let i=0;i<ks.length-1;i++){if(typeof o[ks[i]]!=='object'||o[ks[i]]===null)o[ks[i]]={};o=o[ks[i]];}o[ks[ks.length-1]]=v;save();}
+
+/* ---------- data ---------- */
+const TAKES=[['start','Start'],['t1','1 Ontdek'],['t2','2 Context'],['t3','3 Kijken'],['t4','4 Oefenen'],['t5','5 Schrijven'],['t6','6 Exit'],['end','Aftiteling']];
+const ICON={
+ fact:'<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>',
+ actor:'<circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/><path d="M4 4l2 2M20 4l-2 2"/>',
+ back:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ head:'<rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8 17c.8-2 2.2-3 4-3s3.2 1 4 3M8 21h8"/>',
+ doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><path d="M4 4l16 16"/>',
+ pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'
+};
+const CARDS=[
+ ['fact','Gebaseerd op feiten','De kern is <b>waargebeurd</b> en gecontroleerd met bronnen. De makers beloven trouw te blijven aan de feiten. Voorbeeld: de Guldensporenslag van 11 juli 1302.'],
+ ['actor','Re-enactment','Acteurs <b>spelen</b> de gebeurtenis <b>na</b>, met kostuums, decors en een script. Zo zie je wat er nooit gefilmd werd.'],
+ ['back','Retrospectieve blik','Het programma <b>kijkt terug</b>: het wordt pas ná de feiten gemaakt en reconstrueert het verleden. Dat is het verschil met docufictie, die in real time filmt.'],
+ ['mic','De verteller','Een <b>externe verteller</b> staat buiten het verhaal en legt uit. Een <b>interne verteller</b> neemt zelf deel aan de scène, zoals een interviewer die met een historische figuur praat.'],
+ ['head','Talking heads','Historici, archeologen of getuigen geven <b>commentaar</b>. Ze onderbreken het drama, bewaken de feiten en herinneren je eraan dat je naar een reconstructie kijkt.'],
+ ['doc','Bronnen als bewijs','<b>Archieffoto’s, documenten, voorwerpen en historische locaties</b> verankeren de gespeelde scènes aan de werkelijkheid. Ze verhogen de geloofwaardigheid.'],
+ ['heart','Emotie en spanning','Muziek, close-ups, montage en tempo laten je <b>meeleven</b>. Onderzoeker Steven Lipkin spreekt van <b>‘Real Emotional Logic’</b>: wat echt aanvoelt, geloof je sneller.'],
+ ['eye','De blinde vlek','Het genre toont wat <b>geen camera</b> ooit vastlegde: een gesprek achter gesloten deuren, een middeleeuwse veldslag, een verhoor.'],
+ ['pen','Dramatische vrijheid','Waar de bronnen zwijgen, vullen makers <b>details</b> in: dialogen, gezichtsuitdrukkingen, kleine scènes. De kern blijft trouw aan de feiten.']
+];
+const WQ=[
+ ['Hoe omschrijft Wikipedia een docudrama? Formuleer het in één zin in je eigen woorden.','Een docudrama is een mengvorm van documentaire en drama, waarin echte gebeurtenissen door acteurs worden nagespeeld (gedramatiseerd).'],
+ ['Wat is het verschil tussen een docudrama en docufictie?','Docufictie wordt in real time gefilmd, terwijl de gebeurtenissen plaatsvinden, vaak met echte mensen die zichzelf spelen. Een docudrama wordt achteraf gemaakt en kijkt terug (retrospectief).'],
+ ['Waar neemt een docudrama ‘dramatische vrijheid’, en waar niet?','De kern van het verhaal volgt de gekende historische feiten. Vrijheid nemen de makers bij bijkomstige details en waar er gaten in de bronnen zitten, bijvoorbeeld in dialogen.'],
+ ['Wie maakt <i>Interview met de geschiedenis</i> en wat is het concept?','Arnout Hauben (coproductie van de chinezen, de VPRO en de VRT). Hij ‘reist terug in de tijd’ en interviewt historische figuren op sleutelmomenten toen ze in België of Nederland waren. Tussendoor gaat hij op reportage.'],
+ ['Hoeveel afleveringen telt <i>Het verhaal van Vlaanderen</i>, wie presenteert de reeks en welke periode komt aan bod?','Tien afleveringen, gepresenteerd door Tom Waes, van de prehistorie tot het einde van de twintigste eeuw.']
+];
+const VIEWS=[['Aflevering 1 · De prehistorie',1115466,1518943],['Aflevering 4 · De Guldensporenslag',1294284,1729695],['Aflevering 6 · Hoe raak ik in de hemel?',1327838,1680116],['Aflevering 9 · De Groote Oorlog',1268994,1605392],['Aflevering 10 · Van 1939 tot 1999',1284648,1575724]];
+
+const EX={
+ q2:{title:'Snelle check: Vlaamse context',take:'t2',qs:[
+  {q:'Welke omroep zag televisie vooral als een middel om het volk op te voeden en te ‘verheffen’?',o:['VTM','BRT (later VRT)','VPRO','Een streamingdienst'],a:1,u:'De BRT wilde met televisie het Vlaamse publiek opvoeden en het Vlaamse bewustzijn versterken.'},
+  {q:'Welk programma speelde moordzaken na en liet de speurders van toen aan het woord?',o:['16+','Interview met de geschiedenis','De Kroongetuigen','Het verhaal van Vlaanderen'],a:2,u:'De Kroongetuigen (VTM, 2013–2015) koppelde reconstructies aan getuigenissen van speurders en procureurs.'},
+  {q:'Bekijk de kijkcijfergrafiek. Welke aflevering haalde de meeste <b>live</b> kijkers?',o:['De prehistorie','De Guldensporenslag','Hoe raak ik in de hemel?','De Groote Oorlog'],a:2,u:'Aflevering 6 had 1.327.838 live kijkers. Let op: met uitgesteld kijken (+7 dagen) scoorde de Guldensporenslag het best.'},
+  {q:'Waarom kreeg <i>Het verhaal van Vlaanderen</i> kritiek van sommige historici?',o:['Er keken te weinig mensen.','De reeks zou de geschiedenis te eenvoudig vertellen en gericht op één Vlaams identiteitsbeeld.','Er werkten geen historici mee.','De reeks werd in het Engels uitgezonden.'],a:1,u:'Critici vreesden vereenvoudiging en zagen een link met de Canon van Vlaanderen.'}
+ ]},
+ ff:{title:'Feit of fabel',take:'t3',compact:true,options:['Feit','Fabel'],qs:[
+  {q:'De Guldensporenslag vond plaats op 11 juli 1302 bij Kortrijk.',a:0,u:'Klopt. Daarom is 11 juli de feestdag van de Vlaamse Gemeenschap.'},
+  {q:'De Guldensporenslag was een taalstrijd tussen Nederlandstaligen en Franstaligen.',a:1,u:'Mythe. Het ging om een politiek en economisch conflict. Er vochten ook Vlamingen aan Franse kant (de Leliaerts).'},
+  {q:'Voetvolk uit de Vlaamse steden versloeg een leger van Franse ridders.',a:0,u:'Klopt. Gewapende burgers en ambachtslieden versloegen de zware ruiterij. De ‘gulden sporen’ van de gesneuvelde ridders werden als trofee opgehangen.'},
+  {q:'Ons romantische beeld van de slag komt voor een groot deel uit Hendrik Consciences roman <i>De Leeuw van Vlaanderen</i> (1838).',a:0,u:'Klopt. Die roman maakte van de slag een symbool van de Vlaamse strijd, eeuwen na de feiten.'},
+  {q:'Op de Conferentie van Berlijn (1884–1885) maakten Europese landen afspraken over de kolonisatie van Afrika.',a:0,u:'Klopt. Leopold II kreeg er erkenning voor de Onafhankelijke Congostaat.'},
+  {q:'Na de Conferentie van Berlijn werd Congo meteen een Belgische kolonie.',a:1,u:'Mythe. Congo was eerst persoonlijk bezit van Leopold II. Pas in 1908 werd het een Belgische kolonie.'}
+ ]},
+ sort:{title:'Sorteren: documentaire ↔ dramatische laag',take:'t4',compact:true,options:['Documentaire laag','Dramatische laag'],qs:[
+  {q:'Een historicus legt uit wat er in 1302 gebeurde.',a:0},
+  {q:'Dramatische filmmuziek zwelt aan tijdens de aanval.',a:1},
+  {q:'Een originele archieffoto van koning Leopold II.',a:0},
+  {q:'Acteurs in kostuum spelen een veldslag na.',a:1},
+  {q:'Een gescripte dialoog tussen twee historische figuren.',a:1},
+  {q:'Een kaart met jaartallen en grenzen.',a:0},
+  {q:'Slow motion op het moment dat een ridder valt.',a:1},
+  {q:'Een citaat uit een echt historisch document.',a:0},
+  {q:'Een grap of knipoog van de presentator.',a:1},
+  {q:'Opnames op de echte historische locatie.',a:0},
+  {q:'Een close-up van het angstige gezicht van een soldaat.',a:1},
+  {q:'Een archeoloog toont een opgegraven voorwerp.',a:0}
+ ]},
+ genre:{title:'Genre-detective',take:'t4',compact:true,options:['Docudrama','Documentaire','Docufictie','Mockumentary','Docusoap','Historische fictie'],qs:[
+  {q:'Acteurs spelen een echte moordzaak na. Tussendoor vertellen de speurders van toen hoe het onderzoek verliep.',a:0,u:'Echte feiten, achteraf nagespeeld en aangevuld met getuigen: een docudrama.'},
+  {q:'Een filmploeg volgt een jaar lang een bakker. Je ziet enkel echte beelden en interviews, er zijn geen acteurs.',a:1,u:'Er wordt niets nagespeeld: een documentaire.'},
+  {q:'Een ‘documentaire’ over een verzonnen rockband, met nep-interviews en een wiebelende camera om documentaires belachelijk te maken.',a:3,u:'Een nepdocumentaire als parodie: een mockumentary.'},
+  {q:'Een groep vrienden wordt door de productie op een opgezette vakantie gestuurd. Het lijkt spontaan, maar veel is geregisseerd.',a:4,u:'Echte mensen in situaties die door de zender bedacht zijn: een docusoap (scripted reality).'},
+  {q:'Een film over een verzonnen ridder die tijdens de Middeleeuwen verliefd wordt. Geen enkel personage heeft echt bestaan.',a:5,u:'Het verleden is enkel een decor: historische fictie.'},
+  {q:'Een film wordt gedraaid terwijl de gebeurtenissen plaatsvinden. Echte mensen spelen een licht gefictionaliseerde versie van zichzelf.',a:2,u:'In real time, met fictieve elementen: docufictie.'},
+  {q:'Een presentator wandelt door een nagespeelde veldslag en bespreekt de feiten met historici.',a:0,u:'Re-enactment plus experts en een verteller: een docudrama, zoals Het verhaal van Vlaanderen.'}
+ ]},
+ lees:{title:'Leestest',take:'t4',qs:[
+  {q:'Waarom noemt de tekst het docudrama een ‘hybride’ genre?',o:['Het wordt zowel op tv als in de bioscoop vertoond.','Het combineert documentaire feiten met dramatische technieken.','Het wordt door twee zenders samen gemaakt.','Het mengt Vlaamse en Nederlandse acteurs.'],a:1,u:'Alinea 1: feitelijkheid van de documentaire + technieken van het drama.'},
+  {q:'Wat houdt het ‘fictiecontract’ in?',o:['De maker mag alles verzinnen, zolang het spannend blijft.','De acteurs beloven geen fouten te maken.','De maker belooft trouw te blijven aan de feiten; de kijker aanvaardt de gespeelde scènes als voorstelling van de werkelijkheid.','De kijker betaalt om fictie te zien.'],a:2,u:'Alinea 1 beschrijft een stilzwijgende afspraak tussen maker en kijker.'},
+  {q:'Hoe verschilt de Britse ‘dramadoc’ van het Amerikaanse docudrama?',o:['De dramadoc is soberder en journalistiek; het Amerikaanse docudrama zoekt meer spektakel.','De dramadoc gebruikt nooit acteurs.','De dramadoc gaat alleen over oorlogen.','Er is geen verschil.'],a:0,u:'Alinea 2: Paget onderscheidt een spektakel-traditie en een journalistieke traditie.'},
+  {q:'Welke functie hebben talking heads volgens alinea 3?',o:['Ze zorgen voor humor.','Ze spelen de hoofdrol in de re-enactments.','Ze onderbreken het verhaal met uitleg en herinneren de kijker eraan dat hij naar een reconstructie kijkt.','Ze vervangen de muziek.'],a:2,u:'De breuk in het verhaal houdt de kijker alert.'},
+  {q:'Wat bedoelt Lipkin met ‘Real Emotional Logic’?',o:['Emoties zijn altijd onlogisch.','Omdat de kijker echt meeleeft, voelt het verhaal waar aan en wordt hij minder kritisch.','Acteurs moeten echte tranen huilen.','Alleen ware verhalen kunnen ontroeren.'],a:1,u:'Echte emotie verlaagt de kritische drempel van de kijker.'},
+  {q:'Waarom werkten de makers van <i>16+</i> met acteurs?',o:['Acteurs waren goedkoper.','Om de verhalen grappiger te maken.','Om de anonimiteit van de geïnterviewde jongeren te beschermen.','Omdat de jongeren niet goed konden spreken.'],a:2,u:'Alinea 4: de echte verhalen bleven, de identiteit van de jongeren bleef geheim.'},
+  {q:'Wat betekent ‘teleologisch’ in alinea 6?',o:['Gefilmd met een telelens.','Gebaseerd op televisiearchief.','De geschiedenis voorstellen alsof alles logisch naar één eindpunt toe werkt.','Heel langdradig.'],a:2,u:'Critici vonden dat alles naar het Vlaanderen van vandaag leek te leiden.'},
+  {q:'Wat is de hoofdgedachte van de laatste alinea?',o:['Het verhaal van Vlaanderen was een mislukking.','Een docudrama is nooit neutraal: het bepaalt mee hoe we ons het verleden herinneren.','Historici mogen niet meewerken aan televisie.','De Canon van Vlaanderen is een tv-reeks.'],a:1,u:'De laatste zinnen vatten de kern samen.'}
+ ]},
+ exit:{title:'Exit ticket',take:'t6',qs:[
+  {q:'Wat maakt een programma tot een docudrama?',o:['Het toont enkel echte beelden zonder acteurs.','Echte gebeurtenissen worden achteraf nagespeeld en gecombineerd met documentaire elementen.','Het verzint een verhaal in een historisch decor.','Het parodieert een documentaire.'],a:1,u:'Feiten + re-enactment + retrospectieve blik.'},
+  {q:'Welke rol heeft Tom Waes vooral in <i>Het verhaal van Vlaanderen</i>?',o:['Externe verteller die uitleg geeft en kadert.','Acteur die een historische figuur speelt.','Interviewer die met historische figuren praat.','Talking head uit het archief.'],a:0,u:'Hij staat buiten het verhaal en verklaart.'},
+  {q:'Welke rol heeft Arnout Hauben in <i>Interview met de geschiedenis</i>?',o:['Hij speelt Leopold II.','Hij is een stem buiten beeld.','Hij neemt als interviewer zelf deel aan de nagespeelde scènes.','Hij is een historicus die commentaar geeft.'],a:2,u:'Hij is een speler in de actie: een interne rol.'},
+  {q:'Een journalist met een moderne microfoon interviewt koning Leopold II in 1885. Dat is…',o:['een re-enactment-fout zonder betekenis.','een anachronisme.','een talking head.','archiefmateriaal.'],a:1,u:'Iets wat niet in de getoonde tijd past, hier bewust als stijlmiddel.'},
+  {q:'Wat versterkt de historische geloofwaardigheid het meest?',o:['Spannende muziek en slow motion.','Een bekende presentator.','Bronnen, experts, correcte kostuums en echte locaties.','Veel grappen.'],a:2,u:'Dat is de documentaire laag.'},
+  {q:'Een docudrama corrigeert een misvatting over de Guldensporenslag. Welk effect heeft dat meestal op de kijker?',o:['Hij vertrouwt het programma meer, omdat de makers de feiten belangrijk vinden.','Hij gelooft niets meer van het programma.','Het heeft geen enkel effect.','Hij vindt het programma minder spannend en zet het af.'],a:0,u:'Nuanceren toont zorg voor de feiten en verhoogt het vertrouwen.'}
+ ]}
+};
+const ORDER=[['q2','Snelle check: Vlaamse context','2'],['ff','Feit of fabel','3'],['match','Matching: vaktaal','4a'],['gap','Gap fill','4b'],['sort','Sorteren: lagen','4c'],['genre','Genre-detective','4d'],['lees','Leestest','4e'],['exit','Exit ticket','6']];
+
+const MATCH=[
+ ['docudrama','Genre dat echte gebeurtenissen achteraf naspeelt en combineert met documentaire elementen.'],
+ ['re-enactment','Het naspelen van een echte gebeurtenis door acteurs, met kostuums, decor en script.'],
+ ['retrospectieve blik','Terugkijken op iets wat al voorbij is en het achteraf reconstrueren.'],
+ ['externe verteller','Verteller die buiten het verhaal staat en uitleg geeft aan de kijker.'],
+ ['interne verteller','Verteller of interviewer die zelf deelneemt aan de gespeelde scène.'],
+ ['talking head','Expert of getuige die in beeld commentaar geeft op de gebeurtenissen.'],
+ ['anachronisme','Element dat niet past in de tijd die getoond wordt.'],
+ ['archiefmateriaal','Authentieke documenten, foto’s of beelden uit het verleden.'],
+ ['historische geloofwaardigheid','De mate waarin een programma overtuigt als juiste weergave van de feiten.'],
+ ['entertainmentwaarde','De mate waarin een programma boeit en ontspant, bv. door humor of spanning.']
+];
+const MPERM=[6,2,9,0,4,7,1,8,3,5];
+
+const GAP=`Een docudrama is een [[hybride|gemengd|gemengd genre]] genre: het combineert de feitelijkheid van de [[documentaire]] met de technieken van [[fictie|drama|het drama|de fictie]]. Omdat er vroeger geen camera bij was, spelen acteurs de gebeurtenissen na. Dat noemen we een [[re-enactment|reenactment|reconstructie]]. De makers kijken dus met een [[retrospectieve|terugblikkende]] blik naar het verleden. Om de kijker te overtuigen, verankeren ze de gespeelde scènes aan echte [[bronnen|sporen|documenten]]: archieffoto’s, documenten of historische locaties. Daarnaast laten ze experts aan het woord, de zogenaamde [[talking heads|talking head|experts]]. Een verteller die buiten het verhaal staat en uitleg geeft, noemen we een [[externe]] verteller. Als een moderne interviewer met een microfoon met Leopold II praat, is dat een [[anachronisme]]. Een goed docudrama zoekt een evenwicht tussen historische [[geloofwaardigheid]] en [[entertainmentwaarde|entertainment]].`;
+const GAPDISTRACT=['mockumentary','interne','docusoap'];
+
+const READING=`<h4>Echt gebeurd, toch nagespeeld: het docudrama in Vlaanderen</h4>
+<p><span class="pn">1</span>Wie naar een docudrama kijkt, ziet echte geschiedenis die toch nagespeeld is. Het genre is een <span class="gl" tabindex="0" data-tip="hybride: samengesteld uit twee verschillende soorten, een mengvorm">hybride</span>: het combineert de feitelijkheid van de documentaire met de technieken van het drama, zoals acteurs, decors, muziek en spanningsopbouw. Tussen maker en kijker bestaat daarbij een stilzwijgende afspraak, een soort fictiecontract. De maker belooft trouw te blijven aan de feiten; de kijker aanvaardt dat de gespeelde scènes een voorstelling zijn van wat er werkelijk gebeurde.</p>
+<p><span class="pn">2</span>De Britse mediawetenschapper Derek Paget onderscheidt twee tradities. Het Amerikaanse docudrama wil vooral boeien en zoekt het spektakel en het <span class="gl" tabindex="0" data-tip="melodrama: verhaal met overdreven emoties, duidelijke helden en schurken en veel spanning">melodrama</span> op. De Britse ‘dramadoc’ groeide uit de journalistiek en is soberder: feiten en onderzoek staan voorop. Veel hedendaagse reeksen mengen beide tradities.</p>
+<p><span class="pn">3</span>Een docudrama herken je aan enkele vaste kenmerken. Ten eerste verankeren de makers hun gespeelde scènes aan echte sporen: documenten, archieffoto’s, getuigenissen of de historische locatie zelf. Daarnaast onderbreken experts, zogenaamde talking heads, geregeld het verhaal met uitleg. Die breuk herinnert de kijker eraan dat hij naar een reconstructie kijkt en niet naar pure fictie. Bovendien speelt emotie een grote rol. De Amerikaanse onderzoeker Steven Lipkin spreekt van ‘Real Emotional Logic’: omdat de kijker echt meeleeft, voelt het verhaal ook waar aan, en dat maakt hem minder kritisch. Tot slot duikt het genre op waar geen camera aanwezig was, bijvoorbeeld bij een verhoor achter gesloten deuren of een middeleeuwse veldslag. Zo vult het docudrama de blinde vlekken van de geschiedenis in.</p>
+<p><span class="pn">4</span>In Vlaanderen kreeg het genre een eigen gezicht. De vroegere BRT zag televisie als een middel tot <span class="gl" tabindex="0" data-tip="volksverheffing: het publiek opvoeden en beschaven, het algemene kennisniveau verhogen">volksverheffing</span> en bracht in de jaren zeventig historische drama’s, zoals een bewerking van Louis Paul Boons <i>Pieter Daens</i>. Toen VTM in 1989 startte, veranderde het landschap: de commerciële zender koos voor sensatie, spanning en echte misdaden. <i>De Kroongetuigen</i> (2013–2015) speelde beruchte moordzaken na en liet de speurders van toen aan het woord. De VRT bewandelde andere wegen. Voor <i>16+</i> (2007) interviewde de redactie honderden jongeren; acteurs speelden hun verhalen na, zodat de <span class="gl" tabindex="0" data-tip="anonimiteit: het feit dat niemand weet wie je bent">anonimiteit</span> van de jongeren gewaarborgd bleef.</p>
+<p><span class="pn">5</span>Het voorlopige hoogtepunt is <i>Het verhaal van Vlaanderen</i> (2023), een reeks van tien afleveringen van VRT 1 en productiehuis De Mensen, gepresenteerd door Tom Waes. Achter de schermen gingen tweeënhalf jaar research, de hulp van ongeveer 200 historici, 700 kostuums en zowat 100 draailocaties schuil. Afleveringen trokken live vaak meer dan een miljoen kijkers.</p>
+<p><span class="pn">6</span>Toch kreeg de reeks ook kritiek. Sommige historici vonden haar te <span class="gl" tabindex="0" data-tip="teleologisch: alsof alles op een vooraf vastgelegd doel of eindpunt afstevent">teleologisch</span>: ze vertelde de geschiedenis alsof alles logisch op het Vlaanderen van vandaag moest uitdraaien. Anderen zagen een verband met de Canon van Vlaanderen, die rond dezelfde tijd werd voorgesteld, en vreesden dat televisie een bepaald identiteitsbeeld wilde opleggen. Dat debat toont één ding duidelijk aan: een docudrama is nooit een neutrale spiegel van het verleden. Het bepaalt mee hoe we ons die geschiedenis herinneren.</p>
+<p class="hint" style="font-family:var(--sans)">Herwerkt naar het lesmateriaal ‘De architectuur van de realiteit: het Vlaamse docudrama’.</p>`;
+const SAMMODEL='Een docudrama mengt echte feiten met nagespeelde scènes. De makers gebruiken bronnen, experts en emotie om de kijker te overtuigen, en ze tonen momenten waarvan geen beelden bestaan. In Vlaanderen evolueerde het genre van opvoedende reeksen bij de BRT, via spannende misdaadreeksen bij VTM, tot grote historische producties. Toch is een docudrama nooit neutraal: het kleurt mee hoe we het verleden herinneren.';
+
+const KWFIELDS=[
+ ['reenact','Re-enactment: locatie, kostuums, script','Waar en hoe wordt er nagespeeld?'],
+ ['doclaag','Documentaire laag: bronnen, experts, feiten, terminologie','Welke elementen bewijzen de feiten?'],
+ ['dramalaag','Dramatische laag: emotie, muziek, spanning, camera, montage','Wat laat je meeleven?'],
+ ['moment','Eén concreet moment met humor of spanning','Wat gebeurt er, en waarom werkt het?'],
+ ['context',null,''],
+ ['anachronisme','Anachronisme(n): wat past niet in de tijd? Storend of verhelderend?','Bv. een modern voorwerp, taalgebruik, de presentator zelf…']
+];
+const PROGS=[
+ ['hvvv','Het verhaal van Vlaanderen','Guldensporenslag · Tom Waes','var(--ink)','Misvatting over de Guldensporenslag: wat dacht men vaak, en wat corrigeert of nuanceert het programma?'],
+ ['imdg','Interview met de geschiedenis','Leopold II · Arnout Hauben','var(--red)','Historische context: wat leer je over de Conferentie van Berlijn en Leopold II? Welke bronnen of terminologie hoor je?']
+];
+const FUNCS=['uitleggen','kaderen','nuanceren','humor toevoegen','vragen stellen','spanning opbouwen'];
+
+const TERMS=[['docudrama',/docudrama/i],['re-enactment',/re-?enactment/i],['retrospectieve blik',/retrospectie/i],['externe verteller',/extern\w*\s+verteller/i],['historische geloofwaardigheid',/geloofwaardig/i],['entertainmentwaarde',/entertainment/i],['anachronisme',/anachronism/i]];
+const SIGS=['ten eerste','vervolgens','daarnaast','bovendien','daarom','bijvoorbeeld','dus','tot slot','omdat','maar','echter','want','kortom','ten slotte','enerzijds','anderzijds'];
+const FRAME=`In deze les vergeleken we Het verhaal van Vlaanderen en Interview met de geschiedenis als docudrama. Beide werken met een retrospectieve blik en re-enactment, maar de rol van de verteller verschilt.
+
+Bij Het verhaal van Vlaanderen staat de verteller buiten het verhaal en gebruikt hij soms humor. De re-enactments ondersteunen de feiten met [kostuums/locaties]. In Interview met de geschiedenis treedt de interviewer actief op en wordt spanning opgebouwd via [muziek/vragen/montage]. …
+
+Qua historische geloofwaardigheid overtuigt [X] door [bron/kostuum/locatie]. Qua entertainment werkt [Y] sterker dankzij [humor/spanning]. De reeks corrigeert ook een misvatting over de Guldensporenslag, wat mijn vertrouwen in [Z] vergrootte. …
+
+Mijn voorkeur gaat uit naar [naam], omdat [argument geloofwaardigheid] en [argument entertainment]. De anachronismen in Interview met de geschiedenis vind ik [storend/verhelderend], omdat [B]. Ondanks de gereconstrueerde scènes blijft [programma] voor mij [waargebeurd/gebaseerd op feiten].`;
+const RUBRIC=[
+ ['Begrippen en theorie','correct en functioneel gebruik van docudrama, retrospectieve blik, re-enactment, anachronisme',['Alle vier begrippen correct, precies en toepassingsgericht gebruikt (geïntegreerd in de analyse).','3 begrippen correct en relevant gebruikt.','2 begrippen correct, eerder oppervlakkig of losstaand.','Max. 1 begrip correct of onjuist gebruikt.']],
+ ['Vergelijking','historische geloofwaardigheid ↔ entertainmentwaarde (balans, effecten, voorbeelden)',['Heldere, tweezijdige vergelijking met specifieke voorbeelden uit beide fragmenten; expliciet effect op kijker/vertrouwen.','Duidelijke vergelijking met voorbeelden; één zijde klemt iets meer.','Vergelijking aanwezig maar algemeen; voorbeelden beperkt.','Geen echte vergelijking of louter mening zonder onderbouwing.']],
+ ['Eindoordeel','keuze voor ‘beste’ aanpak + 2 argumenten (1 × geloofwaardigheid, 1 × entertainment)',['Duidelijke keuze; 2 scherpe, tekstgebonden argumenten; kort weerwerk op het alternatief.','Keuze + 2 relevante argumenten.','Keuze + 1 argument of 2 zwakke argumenten.','Geen duidelijke keuze of geen argumenten.']],
+ ['Tekstopbouw en signaalwoorden','coherentie, alinea-opbouw, verbindings- en redeneersignalen',['Logische opbouw (inleiding–kern–slot); passende signaalwoorden zorgen voor helder redeneren.','Overwegend logisch; enkele signaalwoorden.','Basisstructuur aanwezig; beperkte samenhang.','Onsamenhangend; ontbrekende structuur.']],
+ ['Taalverzorging','Standaardnederlands, zinsbouw, lay-out 15–20 regels',['Zeer verzorgd; correcte spelling en grammatica; binnen 15–20 regels.','Kleine slordigheden; leesbaar; lengte net oké.','Meerdere fouten maar betekenis duidelijk; lengte licht buiten de grens.','Veel fouten; stoort het begrip; lengte niet gerespecteerd.']]
+];
+const LEVELS=['Uitstekend','Goed','Redelijk','Slecht'];
+
+/* ---------- progress ---------- */
+function kwCount(){let n=0;PROGS.forEach(([k])=>{const o=S.kw[k]||{};['pos','stijl','geloof','entert','reenact','doclaag','dramalaag','moment','context','anachronisme'].forEach(f=>{if(o[f]&&String(o[f]).trim())n++;});if(FUNCS.some((_,i)=>o['f'+i]))n++;});return n;}
+const UNITS=[
+ ['start','Naam ingevuld',()=>!!(S.naam&&S.naam.trim())],
+ ['t1','Minstens 6 kenmerkkaarten bekeken',()=>Object.keys(S.flipped).length>=6],
+ ['t1','Webquest: minstens 3 vragen beantwoord',()=>Object.values(S.wq).filter(v=>v&&v.trim().length>5).length>=3],
+ ['t2','Snelle check gecontroleerd',()=>!!S.scores.q2],
+ ['t3','Kijkwijzer: minstens 16 van de 22 velden ingevuld',()=>kwCount()>=16],
+ ['t3','Feit of fabel gecontroleerd',()=>!!S.scores.ff],
+ ['t4','4a Matching gecontroleerd',()=>!!S.scores.match],
+ ['t4','4b Gap fill gecontroleerd',()=>!!S.scores.gap],
+ ['t4','4c Sorteren gecontroleerd',()=>!!S.scores.sort],
+ ['t4','4d Genre-detective gecontroleerd',()=>!!S.scores.genre],
+ ['t4','4e Leestest gecontroleerd',()=>!!S.scores.lees],
+ ['t4','4f Samenvatting geschreven (50–70 woorden)',()=>{const w=words(S.sam.text);return w>=50&&w<=70;}],
+ ['t5','Reflectie van 180–200 woorden',()=>{const w=words(S.refl.text);return w>=180&&w<=200;}],
+ ['t5','Rubric volledig ingevuld',()=>RUBRIC.every((_,i)=>S.refl.rubric[i]!==undefined)],
+ ['t5','Duogesprek genoteerd',()=>['partner','keuze','argument','vraag','antwoord'].filter(k=>S.duo[k]&&S.duo[k].trim()).length>=4],
+ ['t6','Exit ticket en take-away ingevuld',()=>!!S.scores.exit&&!!(S.exitmee&&S.exitmee.trim())]
+];
+function takeDone(id){if(id==='end')return UNITS.every(u=>u[2]());const us=UNITS.filter(u=>u[0]===id);return us.length>0&&us.every(u=>u[2]());}
+function totals(){let s=0,m=0;ORDER.forEach(([k])=>{if(S.scores[k]){s+=S.scores[k].score;m+=S.scores[k].max;}});const all=ORDER.reduce((a,[k])=>a+(k==='match'?10:k==='gap'?11:EX[k].qs.length),0);return {s,m,all};}
+function updateProgress(){
+ const done=UNITS.filter(u=>u[2]()).length, pct=Math.round(done/UNITS.length*100);
+ $('#pct').textContent=pct+'%';
+ const t=totals(); $('#scoreline').textContent=`score ${t.s}/${t.all} · ${done}/${UNITS.length} onderdelen`;
+ $$('#strip .frame').forEach(f=>{f.classList.toggle('done',takeDone(f.dataset.id));f.classList.toggle('current',f.dataset.id===S.take);});
+ $('#who').textContent=S.naam?`Regie: ${S.naam}${S.klas?' · '+S.klas:''}`:'';
+ $$('.rg').forEach(e=>e.textContent=S.naam||'…');
+}
+function renderStrip(){$('#strip').innerHTML=TAKES.map(([id,l])=>`<button type="button" class="frame" data-id="${id}" title="${l}"><span class="fl">${l}</span><span class="fs">${id==='start'?'0':id==='end'?'Fin':id.slice(1)}</span></button>`).join('');}
+
+/* ---------- navigation ---------- */
+function go(id){S.take=id;save();$$('.take').forEach(s=>s.hidden=s.id!==id);if(id==='t5'){renderNotes();}if(id==='end')renderEnd();updateProgress();window.scrollTo({top:0,behavior:'smooth'});}
+
+/* ---------- toast ---------- */
+const CLAP='<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="20" width="36" height="22" rx="3" fill="#fffcf6"/><path d="M6 20h36" stroke="#1c2033" stroke-width="2"/><g transform="rotate(-14 6 20)"><rect x="6" y="11" width="36" height="9" rx="2" fill="#e7b23c"/><path d="M12 11l6 9M22 11l6 9M32 11l6 9" stroke="#1c2033" stroke-width="3"/></g><path d="M12 28h18M12 34h12" stroke="#1c2033" stroke-width="2" stroke-linecap="round"/></svg>';
+let tt;function toast(msg,cut){const t=$('#toast');t.innerHTML=CLAP+`<span>${msg}</span>`;t.className='show'+(cut?' cut':'');clearTimeout(tt);tt=setTimeout(()=>t.className='',3200);}
+function setScore(id,score,max,celebrate){S.scores[id]={score,max};save();const el=$('#'+id+'-score');if(el)el.textContent=`${score}/${max}`;updateProgress();if(celebrate){if(score/max>=.8)toast(`<b>Cut! Perfecte take.</b> ${score}/${max}`,true);else toast(`Take opgenomen: ${score}/${max}. Bekijk de feedback en probeer opnieuw.`);}}
+function err(id,msg){const e=$('#'+id+'-err');if(e)e.textContent=msg;}
+
+/* ---------- take 1 ---------- */
+function renderCards(){$('#cards').innerHTML=CARDS.map(([ic,t,b],i)=>`<button type="button" class="flip ${S.flipped[i]?'seen':''}" data-card="${i}" aria-pressed="false" aria-label="Kenmerk ${i+1}: ${t}. Klik om om te draaien."><div class="flip-in"><div class="face front"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON[ic]}</svg><span class="n">KENMERK ${String(i+1).padStart(2,'0')}</span><h4>${t}</h4><span class="turn">Klik om om te draaien ↻</span></div><div class="face back"><div>${b}</div></div></div></button>`).join('');}
+function renderWQ(){$('#wq').innerHTML=WQ.map(([q,m],i)=>`<div class="kw"><label class="f" for="wq${i}"><span class="qn">${i+1}</span> ${q}</label><textarea id="wq${i}" data-bind="wq.${i}" placeholder="Mijn antwoord…"></textarea><div class="ex-actions" style="margin-top:.4rem"><button type="button" class="btn small ghost" data-model="${i}">Toon modelantwoord</button><span class="err" id="wq${i}-err"></span></div><div class="notes" id="wqm${i}" hidden><b>Modelantwoord:</b> ${m}</div></div>`).join('');}
+
+/* ---------- take 2 ---------- */
+function renderBars(){const max=1800000;$('#bars').innerHTML=VIEWS.map(([l,live,p7])=>`<div class="bar-row"><span>${l}</span><div class="bar" title="Live ${live.toLocaleString('nl-BE')} · +7 dagen ${p7.toLocaleString('nl-BE')}"><i class="p7" style="width:${p7/max*100}%"></i><i class="live" style="width:${live/max*100}%"></i><span>${(live/1e6).toFixed(2).replace('.',',')} mln · ${(p7/1e6).toFixed(2).replace('.',',')} mln</span></div></div>`).join('');}
+
+/* ---------- take 3 ---------- */
+function renderKW(){
+ $('#kw').innerHTML=PROGS.map(([k,title,sub,col,ctx])=>`<div class="card" style="margin:0"><div class="prog-head"><span class="dot" style="background:${col}"></span><div><h3 style="margin:0"><i>${title}</i></h3><span class="hint">${sub}</span></div></div>
+ <div class="kw"><label class="f">Verteller of interviewer: positie</label><div class="chips">
+  <label><input type="radio" name="${k}pos" value="extern" data-bind="kw.${k}.pos"><span>Extern: buiten het verhaal</span></label>
+  <label><input type="radio" name="${k}pos" value="intern" data-bind="kw.${k}.pos"><span>Intern: neemt deel aan de scène</span></label></div>
+  <label class="f">Functie (meerdere mogelijk)</label><div class="chips">${FUNCS.map((f,i)=>`<label><input type="checkbox" data-bind="kw.${k}.f${i}"><span>${f}</span></label>`).join('')}</div></div>
+ <div class="kw"><label class="f">Stijl van de re-enactments</label><div class="chips">
+  <label><input type="radio" name="${k}stijl" value="filmisch" data-bind="kw.${k}.stijl"><span>Filmisch</span></label>
+  <label><input type="radio" name="${k}stijl" value="theatraal" data-bind="kw.${k}.stijl"><span>Theatraal</span></label>
+  <label><input type="radio" name="${k}stijl" value="mix" data-bind="kw.${k}.stijl"><span>Een mix</span></label></div></div>
+ ${KWFIELDS.map(([f,l,ph])=>`<div class="kw"><label class="f" for="kw-${k}-${f}">${f==='context'?ctx:l}</label><textarea id="kw-${k}-${f}" data-bind="kw.${k}.${f}" placeholder="${ph}"></textarea></div>`).join('')}
+ <div class="kw"><label class="f">Historische geloofwaardigheid</label><div class="chips stars">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="${k}g" value="${n}" data-bind="kw.${k}.geloof"><span>${'★'.repeat(n)}</span></label>`).join('')}</div>
+  <label class="f">Entertainmentwaarde</label><div class="chips stars">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="${k}e" value="${n}" data-bind="kw.${k}.entert"><span>${'★'.repeat(n)}</span></label>`).join('')}</div></div>
+ </div>`).join('');
+}
+function kwSummary(k,html=true){const o=S.kw[k]||{};const fn=FUNCS.filter((_,i)=>o['f'+i]).join(', ');const rows=[['Verteller',(o.pos?o.pos:'')+(fn?` (${fn})`:'')],['Stijl',o.stijl],['Re-enactment',o.reenact],['Documentaire laag',o.doclaag],['Dramatische laag',o.dramalaag],['Moment humor/spanning',o.moment],[k==='hvvv'?'Misvatting Guldensporenslag':'Context Conferentie van Berlijn',o.context],['Anachronisme',o.anachronisme],['Geloofwaardigheid',o.geloof?'★'.repeat(o.geloof)+` (${o.geloof}/5)`:''],['Entertainment',o.entert?'★'.repeat(o.entert)+` (${o.entert}/5)`:'']].filter(r=>r[1]&&String(r[1]).trim());return rows;}
+function renderNotes(){$('#mynotes').innerHTML=PROGS.map(([k,t])=>{const r=kwSummary(k);return `<h5><i>${t}</i></h5>`+(r.length?`<dl>${r.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`:'<p class="hint">Nog geen notities. Vul de kijkwijzer in take 3 in.</p>');}).join('');}
+
+/* ---------- MC generic ---------- */
+function renderMC(id){
+ const ex=EX[id], box=$('#'+id+'-box'); S[id]=S[id]||{vals:{},checked:false};
+ box.innerHTML=ex.qs.map((q,i)=>`<fieldset class="q ${ex.compact?'compact':''} ${id==='genre'?'genre-q':''}" data-q="${i}"><legend><span class="qn">${i+1}</span><span>${q.q}</span></legend><div class="opts">${(q.o||ex.options).map((o,j)=>`<label class="opt"><input type="radio" name="${id}-${i}" value="${j}"><span>${o}</span></label>`).join('')}</div><div class="fb" aria-live="polite"></div></fieldset>`).join('')+`<div class="ex-actions"><button type="button" class="btn primary" data-check="${id}">Controleer</button><button type="button" class="btn ghost" data-retry="${id}">Opnieuw</button><span class="ex-score" id="${id}-score"></span><span class="err" id="${id}-err"></span></div>`;
+ Object.entries(S[id].vals).forEach(([i,v])=>{const r=box.querySelector(`input[name="${id}-${i}"][value="${v}"]`);if(r)r.checked=true;});
+ if(!box.dataset.bound){box.dataset.bound=1;box.addEventListener('change',e=>{const n=e.target.name||'';if(n.startsWith(id+'-')){S[id].vals[n.split('-').pop()]=+e.target.value;err(id,'');save();}});}
+ if(S[id].checked)markMC(id,false);
+}
+function markMC(id,celebrate){const ex=EX[id],box=$('#'+id+'-box'),st=S[id];let sc=0;
+ ex.qs.forEach((q,i)=>{const fs=box.querySelector(`[data-q="${i}"]`),v=st.vals[i],ok=v===q.a;if(ok)sc++;fs.classList.toggle('ok',ok);fs.classList.toggle('nok',!ok);
+  fs.querySelectorAll('.opt').forEach((l,j)=>{l.classList.toggle('is-correct',j===q.a);l.classList.toggle('is-wrong',j===v&&!ok);});
+  fs.querySelector('.fb').innerHTML=(ok?'<b>Juist.</b> ':'<b>Niet juist.</b> ')+(q.u||(ok?'':'Juist antwoord: '+(q.o||ex.options)[q.a]+'.'));
+  fs.querySelectorAll('input').forEach(x=>x.disabled=true);});
+ st.checked=true;setScore(id,sc,ex.qs.length,celebrate);}
+function checkMC(id){const ex=EX[id],st=S[id];const miss=ex.qs.findIndex((_,i)=>st.vals[i]===undefined);if(miss>-1){err(id,`Beantwoord eerst vraag ${miss+1}.`);return;}markMC(id,true);}
+function retryMC(id){S[id]={vals:{},checked:false};delete S.scores[id];save();renderMC(id);updateProgress();}
+
+/* ---------- matching ---------- */
+function renderMatch(){S.match=S.match||{pairs:{},checked:false};const st=S.match;const box=$('#match-box');
+ const defNum={};Object.entries(st.pairs).forEach(([t,d])=>defNum[d]=+t+1);
+ box.innerHTML=`<div class="match"><div class="mcol">${MATCH.map(([t],i)=>{const p=st.pairs[i]!==undefined;let cls='mi term'+(p?' paired':'')+(st.sel===i?' sel':'');let corr='';if(st.checked){const ok=st.pairs[i]===i;cls+=ok?' ok':' nok';}return `<button type="button" class="${cls}" data-mt="${i}"><span class="badge">${i+1}</span><span>${t}</span></button>`;}).join('')}</div>
+ <div class="mcol">${MPERM.map(k=>{const n=defNum[k];let cls='mi'+(n?' paired':'');let corr='';if(st.checked&&n){const ok=(n-1)===k;cls+=ok?' ok':' nok';if(!ok)corr=`<span class="corr">Hoort bij: ${MATCH[k][0]}</span>`;}return `<button type="button" class="${cls}" data-md="${k}"><span class="badge">${n||'·'}</span><span>${MATCH[k][1]}${corr}</span></button>`;}).join('')}</div></div>
+ <div class="ex-actions"><button type="button" class="btn primary" data-check="match">Controleer</button><button type="button" class="btn ghost" data-retry="match">Opnieuw</button><span class="ex-score" id="match-score">${S.scores.match?S.scores.match.score+'/10':''}</span><span class="err" id="match-err"></span></div>`;}
+function matchClick(e){const st=S.match;if(st.checked)return;const t=e.target.closest('[data-mt]'),d=e.target.closest('[data-md]');
+ if(t){const i=+t.dataset.mt;st.sel=st.sel===i?null:i;}
+ else if(d){if(st.sel==null||st.sel===undefined){err('match','Kies eerst een begrip links.');return;}const k=+d.dataset.md;Object.keys(st.pairs).forEach(x=>{if(st.pairs[x]===k)delete st.pairs[x];});st.pairs[st.sel]=k;st.sel=null;}
+ else return;err('match','');save();renderMatch();}
+function checkMatch(){const st=S.match;if(Object.keys(st.pairs).length<MATCH.length){err('match',`Koppel eerst alle ${MATCH.length} begrippen.`);return;}st.checked=true;st.sel=null;let sc=0;MATCH.forEach((_,i)=>{if(st.pairs[i]===i)sc++;});save();renderMatch();setScore('match',sc,MATCH.length,true);}
+
+/* ---------- gap ---------- */
+const GAPS=[];GAP.replace(/\[\[(.+?)\]\]/g,(m,a)=>{GAPS.push(a.split('|'));return m;});
+const nz=s=>(s||'').toLowerCase().replace(/[’']/g,'').replace(/[\s\-.]/g,'').trim();
+let lastGap=0;
+function renderGap(){S.gap=S.gap||{vals:{},checked:false};const st=S.gap;let i=-1;
+ const html=GAP.replace(/\[\[(.+?)\]\]/g,()=>{i++;const v=st.vals[i]||'';let cls='gap',extra='';if(st.checked){const ok=GAPS[i].some(a=>nz(a)===nz(v));cls+=ok?' ok':' nok';if(!ok)extra=`<span class="gap-corr">→ ${GAPS[i][0]}</span>`;}return `<span class="gn">${i+1}</span><input class="${cls}" data-g="${i}" value="${esc(v)}" aria-label="Open plek ${i+1}" ${st.checked?'disabled':''} autocomplete="off">${extra}`;});
+ const bank=[...GAPS.map(a=>a[0]),...GAPDISTRACT].sort((a,b)=>a.localeCompare(b));
+ const used=Object.values(st.vals).map(nz);
+ $('#gap-box').innerHTML=`<div class="bank" aria-label="Woordenbank">${bank.map(w=>`<button type="button" data-word="${esc(w)}" class="${used.includes(nz(w))?'used':''}">${w}</button>`).join('')}</div><div class="gaptext">${html}</div><div class="ex-actions"><button type="button" class="btn primary" data-check="gap">Controleer</button><button type="button" class="btn ghost" data-retry="gap">Opnieuw</button><span class="ex-score" id="gap-score">${S.scores.gap?S.scores.gap.score+'/'+GAPS.length:''}</span><span class="err" id="gap-err"></span></div>`;}
+function refreshBank(){const used=Object.values(S.gap.vals).map(nz);$$('#gap-box .bank button').forEach(b=>b.classList.toggle('used',used.includes(nz(b.dataset.word))));}
+function checkGap(){const st=S.gap;const miss=GAPS.findIndex((_,i)=>!(st.vals[i]||'').trim());if(miss>-1){err('gap',`Vul eerst open plek ${miss+1} in.`);return;}st.checked=true;let sc=0;GAPS.forEach((a,i)=>{if(a.some(x=>nz(x)===nz(st.vals[i])))sc++;});save();renderGap();setScore('gap',sc,GAPS.length,true);}
+
+/* ---------- writing ---------- */
+function reflStats(){const t=S.refl.text||'',w=words(t);const wc=$('#reflwc');wc.textContent=w+' woorden';wc.className='wc '+(w<180?'low':w<=200?'good':'high');
+ $('#reflhint').textContent=w<180?`Nog ${180-w} woorden tot het minimum.`:w<=200?'Perfecte lengte.':`${w-200} woorden te veel: schrap wat niet essentieel is.`;
+ $('#radar').innerHTML=TERMS.map(([n,r])=>`<span class="${r.test(t)?'on':''}">${n}</span>`).join('');
+ const lt=t.toLowerCase();const found=SIGS.filter(s=>new RegExp('(^|[^a-zà-ÿ])'+s.replace(' ','\\s+')+'([^a-zà-ÿ]|$)').test(lt));
+ $('#sigs').innerHTML=SIGS.map(s=>`<span class="${found.includes(s)?'on':''}">${s}</span>`).join('');$('#sigcount').textContent=`(${found.length} verschillende)`;
+ const op=(lt.match(/\b(ik vind|volgens mij|mijn voorkeur|ik denk|naar mijn mening)\b/g)||[]).length;
+ $('#opinion').textContent=t.trim()?(op?`Feit en mening: je gebruikt ${op} meningssignaal/-signalen (bv. “ik vind”). Zorg dat je mening pas in het slot of bij je eindoordeel komt.`:'Feit en mening: je gebruikt nog geen meningssignalen. Vergeet je eindoordeel niet (“Mijn voorkeur gaat uit naar…”).'):'';}
+function samStats(){const w=words(S.sam.text);const e=$('#samwc');e.textContent=w+' woorden';e.className='wc '+(w<50?'low':w<=70?'good':'high');}
+function renderRubric(){$('#rubric').innerHTML=`<thead><tr><th>Criterium</th>${LEVELS.map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${RUBRIC.map(([c,s,d],i)=>`<tr><th class="crit">${c}<br><span class="hint" style="font-weight:400">${s}</span></th>${d.map((x,j)=>`<td><label><input type="radio" name="rub${i}" value="${j}" ${S.refl.rubric[i]===j?'checked':''}> ${x}</label></td>`).join('')}</tr>`).join('')}</tbody>`;}
+
+/* ---------- binding ---------- */
+function populate(){$$('[data-bind]').forEach(el=>{const v=getPath(el.dataset.bind);if(el.type==='checkbox')el.checked=!!v;else if(el.type==='radio')el.checked=(String(v)===el.value);else el.value=v??'';});}
+document.addEventListener('input',e=>{const el=e.target;
+ if(el.matches('[data-bind]')&&el.type!=='radio'&&el.type!=='checkbox'){setPath(el.dataset.bind,el.value);
+  if(el.id==='refltext')reflStats();if(el.id==='samtext')samStats();if(el.dataset.bind.startsWith('wq.'))err(el.id,'');if(el.id==='naam')err('start','');updateProgress();}
+ if(el.matches('input.gap')){S.gap.vals[el.dataset.g]=el.value;save();refreshBank();err('gap','');}
+});
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.matches('[data-bind]')&&(el.type==='radio'||el.type==='checkbox')){if(el.type==='radio'&&!el.checked)return;setPath(el.dataset.bind,el.type==='checkbox'?el.checked:(isNaN(+el.value)?el.value:+el.value));updateProgress();}
+ if(el.name&&el.name.startsWith('rub')){S.refl.rubric[+el.name.slice(3)]=+el.value;save();updateProgress();}
+});
+document.addEventListener('focusin',e=>{if(e.target.matches('input.gap'))lastGap=+e.target.dataset.g;});
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return;}
+ const f=e.target.closest('.frame');if(f){go(f.dataset.id);return;}
+ const c=e.target.closest('[data-card]');if(c){const on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);if(on&&!S.flipped[c.dataset.card]){S.flipped[c.dataset.card]=1;save();updateProgress();const n=Object.keys(S.flipped).length;if(n===6)toast('Zes kenmerken bekeken: dat is genoeg voor deze take.',true);}c.classList.add('seen');return;}
+ const m=e.target.closest('[data-model]');if(m){const i=m.dataset.model;if(!(S.wq[i]&&S.wq[i].trim().length>5)){err('wq'+i,'Schrijf eerst zelf een antwoord.');return;}$('#wqm'+i).hidden=false;return;}
+ const ck=e.target.closest('[data-check]');if(ck){const id=ck.dataset.check;if(id==='match')checkMatch();else if(id==='gap')checkGap();else checkMC(id);return;}
+ const rt=e.target.closest('[data-retry]');if(rt){const id=rt.dataset.retry;if(id==='match'){S.match={pairs:{},checked:false};delete S.scores.match;save();renderMatch();}else if(id==='gap'){S.gap={vals:{},checked:false};delete S.scores.gap;save();renderGap();}else retryMC(id);updateProgress();return;}
+ if(e.target.closest('#match-box'))matchClick(e);
+ const w=e.target.closest('[data-word]');if(w&&!S.gap.checked){const inputs=$$('#gap-box input.gap');let tgt=inputs[lastGap];if(tgt&&tgt.value.trim()){tgt=inputs.find(x=>!x.value.trim())||tgt;}tgt.value=w.dataset.word;S.gap.vals[tgt.dataset.g]=tgt.value;save();refreshBank();err('gap','');const nx=inputs.find(x=>!x.value.trim());if(nx){nx.focus();}}
+});
+$('#startBtn').addEventListener('click',()=>{if(!(S.naam&&S.naam.trim())){err('start','Vul eerst je naam in.');$('#naam').focus();return;}go('t1');});
+$('#frameBtn').addEventListener('click',()=>{const ta=$('#refltext');ta.value=ta.value.trim()?ta.value.trim()+'\n\n'+FRAME:FRAME;setPath('refl.text',ta.value);reflStats();updateProgress();ta.focus();});
+$('#samModelBtn').addEventListener('click',()=>{if(words(S.sam.text)<40){err('sam','Schrijf eerst je eigen samenvatting (minstens 40 woorden).');return;}err('sam','');const b=$('#samModel');b.hidden=false;b.innerHTML=`<b>Modelsamenvatting (${words(SAMMODEL)} woorden):</b> ${SAMMODEL}`;});
+$('#openTeacher').addEventListener('click',()=>{$('#teacher').hidden=false;$('#closeTeacher').focus();});
+$('#closeTeacher').addEventListener('click',()=>{$('#teacher').hidden=true;});
+$('#teacher').addEventListener('click',e=>{if(e.target.id==='teacher')$('#teacher').hidden=true;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#teacher').hidden=true;});
+let resetArm=false;$('#resetBtn').addEventListener('click',e=>{if(!resetArm){resetArm=true;e.target.textContent='Zeker? Klik nogmaals om alles te wissen';setTimeout(()=>{resetArm=false;e.target.textContent='Alles wissen en opnieuw beginnen';},4000);return;}try{localStorage.removeItem(KEY);}catch(x){}S={};norm();init();go('start');});
+
+/* ---------- end ---------- */
+function renderEnd(){const t=totals();$('#endScore').textContent=`${t.s}/${t.all}`;const p=t.all?t.s/t.all:0;const st=Math.round(p*5);$('#endStars').textContent='★'.repeat(st)+'☆'.repeat(5-st);
+ $('#endVerdict').textContent=p>=.9?'Regisseurswaardig! Een gouden take.':p>=.75?'Sterke productie, klaar voor première.':p>=.5?'Goede ruwe montage: nog wat bijschaven.':'Nog enkele takes nodig. Herbekijk de feedback.';
+ const done=UNITS.filter(u=>u[2]()).length;$('#endProgress').textContent=`${done} van ${UNITS.length} onderdelen afgewerkt`;
+ const rub=RUBRIC.every((_,i)=>S.refl.rubric[i]!==undefined)?RUBRIC.reduce((a,_,i)=>a+(4-S.refl.rubric[i]),0):null;
+ $('#scoreTable').innerHTML=`<thead><tr><th>Take</th><th>Oefening</th><th>Score</th><th>%</th></tr></thead><tbody>${ORDER.map(([k,n,tk])=>{const s=S.scores[k];const pre=k==='exit'?`<tr><td>5</td><td>Reflectie (zelfevaluatie rubric)</td><td>${rub!==null?`<b>${rub}</b>/20`:'<span class="status-no">–/20</span>'}</td><td>${rub!==null?Math.round(rub/20*100)+'%':''}</td></tr>`:'';const mx=k==='match'?10:k==='gap'?GAPS.length:EX[k].qs.length;return pre+`<tr><td>${tk}</td><td>${n}</td><td>${s?`<b>${s.score}</b>/${s.max}`:`<span class="status-no">–/${mx}</span>`}</td><td>${s?Math.round(s.score/s.max*100)+'%':''}</td></tr>`;}).join('')}<tr class="hl"><td></td><td><b>Totaal oefeningen</b></td><td><b>${t.s}</b>/${t.all}</td><td>${Math.round(p*100)}%</td></tr></tbody>`;
+ const todo=UNITS.filter(u=>!u[2]());$('#todo').innerHTML=todo.length?'<ul>'+todo.map(u=>`<li><a href="#" data-go="${u[0]}">${TAKES.find(x=>x[0]===u[0])[1]}</a>: ${u[1]}</li>`).join('')+'</ul>':'<p class="status-ok">Alles afgewerkt. Proficiat, het doek valt! Download je werk als pdf.</p>';}
+
+/* ---------- PDF ---------- */
+function reportHTML(){
+ const t=totals();const H=(s)=>`<h2 style="font-family:Fraunces,Georgia,serif;font-size:17pt;margin:18px 0 6px;border-bottom:2px solid #1c2033;padding-bottom:3px">${s}</h2>`;
+ const P=(l,v)=>`<div class="avoid" style="margin:4px 0 8px"><div style="font-weight:700;font-size:9.5pt">${l}</div><div style="font-size:10pt;white-space:pre-wrap">${v&&String(v).trim()?esc(v):'<i style="color:#999">niet ingevuld</i>'}</div></div>`;
+ const mcBlock=(id)=>{const ex=EX[id],st=S[id]||{vals:{}};return ex.qs.map((q,i)=>{const v=st.vals[i];const opts=q.o||ex.options;const ok=v===q.a;return `<div class="avoid" style="font-size:9.5pt;margin:3px 0;padding:4px 6px;border-left:3px solid ${v===undefined?'#ccc':ok?'#27825f':'#d62f3c'}">${i+1}. ${q.q}<br><b>Antwoord:</b> ${v===undefined?'–':esc(opts[v].replace(/<[^>]+>/g,''))} ${st.checked?(ok?'✓':'✗ (juist: '+opts[q.a].replace(/<[^>]+>/g,'')+')'):''}</div>`;}).join('');};
+ const sc=id=>S.scores[id]?`${S.scores[id].score}/${S.scores[id].max}`:'niet gecontroleerd';
+ const rubTxt=RUBRIC.map(([c],i)=>`<tr><td style="padding:3px 6px;border:1px solid #ddd">${c}</td><td style="padding:3px 6px;border:1px solid #ddd">${S.refl.rubric[i]!==undefined?LEVELS[S.refl.rubric[i]]:'–'}</td></tr>`).join('');
+ const scoreRows=ORDER.map(([k,n,tk])=>`<tr><td style="padding:3px 6px;border:1px solid #ddd">${tk}</td><td style="padding:3px 6px;border:1px solid #ddd">${n}</td><td style="padding:3px 6px;border:1px solid #ddd">${sc(k)}</td></tr>`).join('');
+ const gapRows=GAPS.map((a,i)=>{const v=(S.gap&&S.gap.vals[i])||'';const ok=a.some(x=>nz(x)===nz(v));return `${i+1}. ${esc(v)||'–'} ${S.gap&&S.gap.checked?(ok?'✓':'✗ ('+a[0]+')'):''}`;}).join(' · ');
+ const matchRows=MATCH.map(([tm],i)=>{const p=S.match&&S.match.pairs[i];return `<div style="font-size:9.5pt">${tm} → ${p!==undefined?esc(MATCH[p][1]):'–'} ${S.match&&S.match.checked?(p===i?'✓':'✗'):''}</div>`;}).join('');
+ const kw=k=>kwSummary(k).map(([a,b])=>P(a,b)).join('')||'<i style="color:#999">geen notities</i>';
+ const rw=words(S.refl.text);const termsUsed=TERMS.filter(([,r])=>r.test(S.refl.text||'')).map(x=>x[0]).join(', ')||'–';
+ return `<div style="font-family:'DM Sans',Arial,sans-serif;color:#1c2033;width:720px;padding:8px 14px;line-height:1.45">
+ <div style="background:#1c2033;color:#f5efe3;padding:14px 18px;border-radius:10px"><div style="font-family:'DM Mono',monospace;font-size:8pt;letter-spacing:2px;color:#e7b23c">DE REGIEKAMER · DOCUDRAMA</div><div style="font-family:Fraunces,Georgia,serif;font-size:22pt;font-weight:800">Mijn werkbundel</div><div style="font-size:10pt">${esc(S.naam||'')}${S.klas?' · '+esc(S.klas):''} · ${new Date().toLocaleDateString('nl-BE')}</div></div>
+ ${H('Scorelijst')}<table style="border-collapse:collapse;font-size:9.5pt;width:100%"><tr style="background:#fbf0d2"><th style="text-align:left;padding:3px 6px;border:1px solid #ddd">Take</th><th style="text-align:left;padding:3px 6px;border:1px solid #ddd">Oefening</th><th style="text-align:left;padding:3px 6px;border:1px solid #ddd">Score</th></tr>${scoreRows}<tr><td style="padding:3px 6px;border:1px solid #ddd"></td><td style="padding:3px 6px;border:1px solid #ddd"><b>Totaal</b></td><td style="padding:3px 6px;border:1px solid #ddd"><b>${t.s}/${t.all}</b></td></tr></table>
+ <p style="font-size:9pt">Voortgang: ${UNITS.filter(u=>u[2]()).length}/${UNITS.length} onderdelen · kenmerkkaarten bekeken: ${Object.keys(S.flipped).length}/9</p>
+ ${H('Take 1 · Webquest')}${WQ.map(([q],i)=>P((i+1)+'. '+q.replace(/<[^>]+>/g,''),S.wq[i])).join('')}
+ ${H('Take 2 · Vlaamse context')}${P('Mijn mening over het debat',S.t2mening)}<div style="font-weight:700;font-size:10pt">Snelle check (${sc('q2')})</div>${mcBlock('q2')}
+ ${H('Take 3 · Kijkwijzer: Het verhaal van Vlaanderen')}${kw('hvvv')}
+ ${H('Take 3 · Kijkwijzer: Interview met de geschiedenis')}${kw('imdg')}
+ <div style="font-weight:700;font-size:10pt;margin-top:8px">Feit of fabel (${sc('ff')})</div>${mcBlock('ff')}
+ ${H('Take 4 · Oefeningen')}<div style="font-weight:700;font-size:10pt">4a Matching (${sc('match')})</div>${matchRows}
+ <div style="font-weight:700;font-size:10pt;margin-top:8px">4b Gap fill (${sc('gap')})</div><div class="avoid" style="font-size:9.5pt">${gapRows}</div>
+ <div style="font-weight:700;font-size:10pt;margin-top:8px">4c Sorteren (${sc('sort')})</div>${mcBlock('sort')}
+ <div style="font-weight:700;font-size:10pt;margin-top:8px">4d Genre-detective (${sc('genre')})</div>${mcBlock('genre')}
+ <div style="font-weight:700;font-size:10pt;margin-top:8px">4e Leestest (${sc('lees')})</div>${mcBlock('lees')}
+ ${P(`4f Samenvatting (${words(S.sam.text)} woorden)`,S.sam.text)}
+ ${H('Take 5 · Reflectie (Les 18)')}<p style="font-size:9pt">${rw} woorden · vaktaal gebruikt: ${termsUsed}</p><div class="avoid" style="font-family:Fraunces,Georgia,serif;font-size:11pt;white-space:pre-wrap;border:1px solid #e2d7c2;border-radius:8px;padding:10px 12px;background:#fffcf6">${esc(S.refl.text||'')||'<i style="color:#999">niet ingevuld</i>'}</div>
+ <div class="avoid"><div style="font-weight:700;font-size:10pt;margin-top:8px">Checklist</div><div style="font-size:9.5pt">${['Termen correct gebruikt','Verwijzing naar notities','Vergelijking met concrete voorbeelden','Eindoordeel met 2 argumenten','180–200 woorden, Standaardnederlands'].map((l,i)=>(S.refl['c'+(i+1)]?'☑ ':'☐ ')+l).join('<br>')}</div></div>
+ <div class="avoid"><div style="font-weight:700;font-size:10pt;margin-top:8px">Zelfevaluatie rubric</div><table style="border-collapse:collapse;font-size:9.5pt">${rubTxt}</table></div>
+ ${H('Take 5b · Regiegesprek in duo')}${P('Duopartner',S.duo.partner)}${P('Keuze partner',S.duo.keuze)}${P('Sterkste argument partner',S.duo.argument)}${P('Mijn kritische vraag',S.duo.vraag)}${P('Antwoord partner',S.duo.antwoord)}${P('Mening veranderd?',(S.duo.veranderd||'')+(S.duo.waarom?' – '+S.duo.waarom:''))}
+ ${H('Take 6 · Exit ticket ('+sc('exit')+')')}${mcBlock('exit')}${P('Mijn take-away',S.exitmee)}${P('Hoe zeker voel ik me?',S.exitzeker?'★'.repeat(S.exitzeker)+' ('+S.exitzeker+'/4)':'')}
+ </div>`;}
+$('#pdfBtn').addEventListener('click',async e=>{const btn=e.target;err('pdf','');const fname=`docudrama-${(S.naam||'leerling').trim().replace(/\s+/g,'-').toLowerCase()}.pdf`;
+ if(window.html2pdf){btn.textContent='Pdf wordt gemaakt…';btn.disabled=true;const el=document.createElement('div');el.innerHTML=reportHTML();
+  try{await html2pdf().set({margin:[10,8,12,8],filename:fname,image:{type:'jpeg',quality:.95},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.avoid','tr']}}).from(el.firstElementChild).save();toast('<b>Cut!</b> Je pdf is gedownload.',true);}
+  catch(x){err('pdf','Downloaden lukte niet. Het afdrukvenster wordt geopend: kies daar “Opslaan als pdf”.');printFallback();}
+  btn.textContent='Download mijn werk als pdf';btn.disabled=false;}
+ else{err('pdf','De pdf-module kon niet laden (geen internet?). Kies in het afdrukvenster “Opslaan als pdf”.');printFallback();}});
+function printFallback(){$('#printArea').innerHTML=reportHTML();setTimeout(()=>window.print(),150);}
+
+/* ---------- init ---------- */
+function init(){renderStrip();renderCards();renderWQ();renderBars();renderKW();$('#reading').innerHTML=READING;['q2','ff','sort','genre','lees','exit'].forEach(renderMC);renderMatch();renderGap();renderRubric();populate();reflStats();samStats();renderNotes();
+ $$('.take').forEach(s=>s.hidden=s.id!==S.take);if(S.take==='end')renderEnd();updateProgress();}
+init();
+</script>
+</body>
+</html>

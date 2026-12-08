@@ -1,0 +1,241 @@
+[
+  {
+    "jaar": 6,
+    "semester": 2,
+    "id": "academische-woordenschat",
+    "titel": "Academische woordenschat",
+    "vak": "Woordenschat",
+    "tekst": "Oefen hier verder om je kennis van de academische woordenschat op te krikken.",
+    "art": "brein",
+    "kleur": "#fbc5d2",
+    "url": "academischeWDSCHoranje/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 2,
+    "id": "theater",
+    "titel": "Theater - I love (and hate) you, Belgium",
+    "vak": "Literatuur & cultuur",
+    "tekst": "Verbind je theaterervaring met de recensie en het interview.",
+    "art": "theater",
+    "kleur": "#dbceff",
+    "url": "theater/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 2,
+    "id": "lexicon",
+    "titel": "Het mentale lexicon",
+    "vak": "Taalbeschouwing",
+    "tekst": "Verken de verbanden tussen woorden in je geheugen.",
+    "art": "brein",
+    "kleur": "#ffdf8a",
+    "url": null,
+    "vraag": "Welke reeks vormt een woordveld rond een atletiekwedstrijd?",
+    "keuzes": [
+      "Sprint, print, lint, wind.",
+      "Startblok, sprint, finish, tijdwaarneming.",
+      "Lopen, liep, gelopen, loopt."
+    ],
+    "juist": 2,
+    "uitleg": "Deze woorden horen inhoudelijk bij hetzelfde onderwerp. De andere reeksen zijn opgebouwd rond klank of werkwoordsvormen."
+  },
+  {
+    "jaar": 6,
+    "semester": 1,
+    "id": "argumenteren",
+    "titel": "Argumenteren",
+    "vak": "Spreken",
+    "tekst": "Herhaal de basics rond argumenteren",
+    "art": "praat",
+    "kleur": "#c7dcff",
+    "url": "argumenteren/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 2,
+    "id": "literatuur-jmh-berckmans",
+    "titel": "Literatuur - JMH Berckmans",
+    "vak": "Literatuur & cultuur",
+    "tekst": "Maak kennis met een unieke Vlaamse schrijver",
+    "art": "stapel",
+    "kleur": "#dbceff",
+    "url": "Berckmans/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 2,
+    "id": "docudrama",
+    "titel": "Docudrama",
+    "vak": "Literatuur & cultuur",
+    "tekst": "Maak kennis met het docudrama",
+    "art": "camera",
+    "kleur": "#ffdf8a",
+    "url": "docudrama/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 1,
+    "id": "fantasy",
+    "titel": "Fantasy",
+    "vak": "Literatuur & cultuur",
+    "tekst": "Maak kennis met fantasy en aanverwante genres",
+    "art": "boek",
+    "kleur": "#ffdf8a",
+    "url": "fantasy/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 1,
+    "id": "humor",
+    "titel": "Humor",
+    "vak": "Woordenschat",
+    "tekst": "Herhaal de basics rond humor",
+    "art": "taal",
+    "kleur": "#ffdf8a",
+    "url": "humor/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 1,
+    "id": "non-verbale-communicatie",
+    "titel": "Non-verbale communicatie",
+    "vak": "Taalbeschouwing",
+    "tekst": "Hoe communiceren we zonder woorden?",
+    "art": "praat",
+    "kleur": "#fbc5d2",
+    "url": "nonverbaal/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 2,
+    "id": "psycholinguistiek",
+    "titel": "Psycholinguïstiek",
+    "vak": "Taalbeschouwing",
+    "tekst": "Leer hoe onze hersenen taal verwerken",
+    "art": "brein",
+    "kleur": "#fbc5d2",
+    "url": "psycholinguistiek_6DA/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 2,
+    "id": "reclame-pitch",
+    "titel": "Reclame - Pitch",
+    "vak": "Spreken",
+    "tekst": "Pitch jouw product!",
+    "art": "microfoon",
+    "kleur": "#ffdf8a",
+    "url": "reclame_pitch6DA/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 2,
+    "id": "redactiekamer",
+    "titel": "Redactiekamer",
+    "vak": "Schrijven",
+    "tekst": "Werk aan jouw schrijfvaardigheid",
+    "art": "vulpen",
+    "kleur": "#bde6cf",
+    "url": "redactiekamer6DA/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 2,
+    "id": "reynaert",
+    "titel": "Reynaert",
+    "vak": "Literatuur & cultuur",
+    "tekst": "Maak kennis met de bekendste vos ter wereld...",
+    "art": "boek",
+    "kleur": "#ffcba8",
+    "url": "Reynaert/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 2,
+    "id": "samenvatten-schematiseren-redigeren-en-synthetiseren-bonus-cornellschema",
+    "titel": "Samenvatten, schematiseren, redigeren en synthetiseren. Bonus: Cornellschema",
+    "vak": "Schrijven",
+    "tekst": "Je traint deze vaardigheden: samenvatten, schematiseren, redigeren en synthetiseren. Bonus: Cornellschema",
+    "art": "checklist",
+    "kleur": "#dbceff",
+    "url": "samenv_schem_redig_synth_cornell_6DA/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 1,
+    "id": "spelling-algemeen",
+    "titel": "Spelling: algemeen",
+    "vak": "Spelling",
+    "tekst": "Herhaal de regels van de spelling",
+    "art": "vulpen",
+    "kleur": "#bde6cf",
+    "url": "spelling_algemeen/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 1,
+    "id": "spelling-werkwoorden",
+    "titel": "Spelling - werkwoorden",
+    "vak": "Spelling",
+    "tekst": "Herhaal de regels van de spelling: werkwoorden",
+    "art": "vulpen",
+    "kleur": "#fbc5d2",
+    "url": "spellingwerkwoorden/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 2,
+    "id": "taal-en-context",
+    "titel": "Taal en context",
+    "vak": "Taalbeschouwing",
+    "tekst": "Alles over taal in...context",
+    "art": "praat",
+    "kleur": "#ffdf8a",
+    "url": "taal_context/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 2,
+    "id": "taalvariatie",
+    "titel": "Taalvariatie",
+    "vak": "Taalbeschouwing",
+    "tekst": "Je leert meer over taalvariatie in alle vormen...",
+    "art": "loep",
+    "kleur": "#c7dcff",
+    "url": "taalvariatie6DA/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 1,
+    "id": "taalverwantschap",
+    "titel": "Taalverwantschap",
+    "vak": "Taalbeschouwing",
+    "tekst": "Alles over taalverwantschap",
+    "art": "pen",
+    "kleur": "#bde6cf",
+    "url": "taalverwantschap/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 2,
+    "id": "vergaderen",
+    "titel": "Vergaderen",
+    "vak": "Spreken",
+    "tekst": "Vergaderen: een vaardigheid apart...",
+    "art": "debat",
+    "kleur": "#fbc5d2",
+    "url": "vergaderen/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 1,
+    "id": "woord-en-zinsbetekenis",
+    "titel": "Woord- en zinsbetekenis",
+    "vak": "Taalbeschouwing",
+    "tekst": "Lees tussen de regels",
+    "art": "taal",
+    "kleur": "#ffdf8a",
+    "url": "woordenzinsbetekenis/index.html"
+  }
+]

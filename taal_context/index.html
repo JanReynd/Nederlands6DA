@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tussen de regels – taal in context</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d2a44; --ink-2:#3b4a68; --muted:#6b7790;
+  --paper:#fbf7f0; --card:#ffffff; --line:#e6dfd2;
+  --coral:#ff6b5b; --coral-l:#ffe3df;
+  --mint:#2fbf8f; --mint-l:#d8f5ea;
+  --sun:#ffc93c; --sun-l:#fff2cc;
+  --sky:#4d8dff; --sky-l:#e0ebff;
+  --plum:#8a5cf6; --plum-l:#ece4ff;
+  --radius:22px;
+  --shadow:4px 4px 0 var(--ink);
+  --font-display:'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans-serif;
+  --font-body:'Atkinson Hyperlegible', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:var(--font-body); color:var(--ink); font-size:17px; line-height:1.55;
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(29,42,68,.07) 1.2px, transparent 1.2px);
+  background-size:22px 22px;
+}
+h1,h2,h3,h4{font-family:var(--font-display); line-height:1.15; margin:0 0 .4em}
+h2{font-size:clamp(1.6rem,3.5vw,2.3rem); letter-spacing:-.01em}
+h3{font-size:1.25rem}
+p{margin:.4em 0 .8em}
+a{color:var(--sky)}
+button{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--sky); outline-offset:2px}
+
+/* ---------- Header ---------- */
+.topbar{position:sticky; top:0; z-index:40; background:rgba(251,247,240,.92); backdrop-filter:blur(8px); border-bottom:2px solid var(--ink)}
+.topbar-inner{max-width:1100px; margin:0 auto; padding:.6rem 1rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap}
+.brand{display:flex; align-items:center; gap:.6rem; text-decoration:none; color:var(--ink); cursor:pointer; background:none; border:0; padding:0}
+.brand svg{width:46px; height:42px; flex:none}
+.brand-title{font-family:var(--font-display); font-weight:800; font-size:1.25rem; line-height:1}
+.brand-sub{font-size:.8rem; color:var(--muted)}
+.progress-wrap{flex:1; min-width:200px}
+.progress-label{display:flex; justify-content:space-between; font-size:.8rem; font-weight:700; margin-bottom:.25rem}
+.progress{height:14px; background:#fff; border:2px solid var(--ink); border-radius:99px; overflow:hidden}
+.progress > span{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--coral),var(--sun)); transition:width .5s ease}
+.top-actions{display:flex; gap:.4rem}
+.btn{display:inline-flex; align-items:center; gap:.4rem; border:2px solid var(--ink); background:var(--ink); color:#fff; border-radius:99px; padding:.55rem 1.1rem; font-weight:700; cursor:pointer; transition:transform .12s, background .2s, box-shadow .12s; text-decoration:none; font-size:.95rem}
+.btn:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--coral)}
+.btn:active{transform:translate(1px,1px); box-shadow:none}
+.btn.ghost{background:#fff; color:var(--ink)}
+.btn.coral{background:var(--coral); border-color:var(--ink); color:#fff}
+.btn.mint{background:var(--mint)}
+.btn.small{padding:.35rem .8rem; font-size:.85rem}
+.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
+
+@media (max-width:640px){
+  .topbar-inner{gap:.5rem .6rem; padding:.5rem .8rem}
+  .brand{flex:1}
+  .brand svg{width:36px; height:33px}
+  .brand-title{font-size:1.05rem}
+  .brand-sub{display:none}
+  .progress-wrap{order:3; flex-basis:100%}
+  .progress{height:10px}
+  .top-actions .btn{padding:.3rem .65rem; font-size:.8rem}
+  .stationnav{padding-top:.3rem}
+}
+/* ---------- Station nav ---------- */
+.stationnav{max-width:1100px; margin:0 auto; padding:.6rem 1rem .2rem; display:flex; gap:.4rem; overflow-x:auto; scrollbar-width:thin}
+.pill{flex:none; display:flex; align-items:center; gap:.35rem; border:2px solid var(--ink); background:#fff; border-radius:99px; padding:.3rem .75rem; font-size:.85rem; font-weight:700; cursor:pointer; white-space:nowrap}
+.pill .num{display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--paper); border:1.5px solid var(--ink); font-size:.75rem}
+.pill.active{background:var(--ink); color:#fff}
+.pill.active .num{background:var(--sun); color:var(--ink)}
+.pill.done .num{background:var(--mint); color:#fff; border-color:var(--mint)}
+
+/* ---------- Layout ---------- */
+main{max-width:1000px; margin:0 auto; padding:1.2rem 1rem 4rem}
+.card{background:var(--card); border:2px solid var(--ink); border-radius:var(--radius); padding:1.3rem 1.4rem; margin:1.2rem 0; box-shadow:var(--shadow)}
+.card.soft{box-shadow:none; border-color:var(--line)}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:1rem}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* ---------- Hero / chat ---------- */
+.hero{display:grid; grid-template-columns:1.4fr 1fr; gap:1.2rem; align-items:center; margin-top:.6rem}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+.msg{display:flex; gap:.7rem; align-items:flex-start}
+.avatar{flex:none; width:56px; height:52px}
+.bubble{position:relative; background:#fff; border:2px solid var(--ink); border-radius:6px 22px 22px 22px; padding:1rem 1.2rem; box-shadow:var(--shadow); animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.bubble .kicker{display:inline-block; font-family:var(--font-display); font-weight:800; font-size:.8rem; text-transform:uppercase; letter-spacing:.08em; background:var(--sun); border:1.5px solid var(--ink); border-radius:99px; padding:.1rem .6rem; margin-bottom:.5rem}
+.bubble h2{margin-bottom:.3rem}
+.goal{display:flex; gap:.5rem; align-items:flex-start; background:var(--mint-l); border:1.5px dashed var(--mint); border-radius:14px; padding:.5rem .8rem; font-size:.93rem; margin-top:.6rem}
+.hero-art{display:flex; justify-content:center}
+.hero-art svg{width:100%; max-width:330px; height:auto}
+@keyframes pop{from{opacity:0; transform:translateY(10px) scale(.97)} to{opacity:1; transform:none}}
+.typing{display:inline-flex; gap:4px; margin-left:.3rem; vertical-align:middle}
+.typing i{width:6px; height:6px; border-radius:50%; background:var(--muted); animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+
+/* ---------- Theory ---------- */
+.theory{position:relative; background:#fff; border:2px solid var(--ink); border-radius:var(--radius); padding:1.6rem 1.4rem 1.2rem; margin:1.6rem 0 1.2rem}
+.theory .tab{position:absolute; top:-15px; left:18px; background:var(--sky); color:#fff; font-family:var(--font-display); font-weight:800; font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; padding:.2rem .8rem; border:2px solid var(--ink); border-radius:99px}
+.theory.t-coral .tab{background:var(--coral)} .theory.t-mint .tab{background:var(--mint)} .theory.t-plum .tab{background:var(--plum)} .theory.t-sun .tab{background:var(--sun); color:var(--ink)}
+.theory ul{padding-left:1.2rem; margin:.3rem 0}
+.theory li{margin:.25rem 0}
+.keyword{background:linear-gradient(transparent 55%, var(--sun-l) 55%); font-weight:700}
+.example{background:var(--paper); border-left:5px solid var(--coral); border-radius:0 12px 12px 0; padding:.6rem .9rem; margin:.7rem 0; font-size:.95rem}
+.quote-bubble{display:inline-block; font-family:var(--font-display); font-weight:700; font-size:1.3rem; background:var(--sun-l); border:2px solid var(--ink); border-radius:22px 22px 22px 6px; padding:.6rem 1.1rem; margin:.4rem 0 .8rem}
+.chips{display:flex; flex-wrap:wrap; gap:.5rem; margin:.6rem 0}
+.tag{display:inline-flex; align-items:center; gap:.35rem; border:1.5px solid var(--ink); border-radius:99px; padding:.2rem .7rem; font-size:.88rem; background:#fff}
+
+/* maxime cards */
+.maximes{display:grid; grid-template-columns:repeat(4,1fr); gap:.8rem; margin:.8rem 0}
+@media (max-width:760px){.maximes{grid-template-columns:1fr 1fr}}
+.maxime{border:2px solid var(--ink); border-radius:18px; padding:.8rem; text-align:center; background:var(--paper)}
+.maxime svg{width:54px; height:54px}
+.maxime h4{font-size:1.02rem; margin:.3rem 0 .2rem}
+.maxime p{font-size:.86rem; margin:0}
+
+/* function cards */
+.functions{display:grid; grid-template-columns:repeat(5,1fr); gap:.7rem; margin:.8rem 0}
+@media (max-width:860px){.functions{grid-template-columns:1fr 1fr}}
+.fcard{border:2px solid var(--ink); border-radius:18px; padding:.75rem; font-size:.88rem}
+.fcard svg{width:38px; height:38px}
+.fcard h4{font-size:1rem; margin:.25rem 0}
+.fcard em{display:block; margin-top:.4rem; font-style:normal; background:rgba(255,255,255,.7); border-radius:10px; padding:.3rem .5rem}
+.f-info{background:var(--sky-l)} .f-pers{background:var(--plum-l)} .f-act{background:var(--coral-l)} .f-expr{background:var(--sun-l)} .f-verpl{background:var(--mint-l)}
+
+/* ---------- Flip cards ---------- */
+.flipgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:.6rem}
+.flipgrid.four{grid-template-columns:repeat(4,1fr)}
+.flipgrid.five{grid-template-columns:repeat(5,1fr)}
+@media (max-width:860px){.flipgrid, .flipgrid.four, .flipgrid.five{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.flipgrid, .flipgrid.four, .flipgrid.five{grid-template-columns:1fr}}
+.flip{perspective:900px; background:none; border:0; padding:0; cursor:pointer; min-height:170px; text-align:left}
+.flip-inner{position:relative; width:100%; height:100%; min-height:170px; transition:transform .55s cubic-bezier(.3,1.3,.5,1); transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border:2px solid var(--ink); border-radius:18px; padding:.9rem; display:flex; flex-direction:column; justify-content:space-between; box-shadow:3px 3px 0 var(--ink)}
+.flip-front{background:#fff}
+.flip-back{background:var(--mint-l); transform:rotateY(180deg)}
+.flip-face small{font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted)}
+.flip-face b{font-family:var(--font-display); font-size:1.05rem}
+.flip-hint{font-size:.78rem; color:var(--muted)}
+
+/* ---------- Stories ---------- */
+.stories{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:.8rem 0}
+@media (max-width:760px){.stories{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.stories{grid-template-columns:1fr}}
+.phone{position:relative; aspect-ratio:9/15; border:3px solid var(--ink); border-radius:28px; overflow:hidden; color:#fff; padding:.8rem .7rem; display:flex; flex-direction:column; box-shadow:4px 4px 0 var(--ink)}
+.phone .bars{display:flex; gap:3px; margin-bottom:.4rem}
+.phone .bars i{flex:1; height:3px; border-radius:2px; background:rgba(255,255,255,.5)}
+.phone .bars i.on{background:#fff}
+.phone .who{display:flex; align-items:center; gap:.4rem; font-size:.78rem; font-weight:700}
+.phone .who span{width:22px; height:22px; border-radius:50%; background:#fff; border:2px solid rgba(255,255,255,.6)}
+.phone .art{flex:1; display:flex; align-items:center; justify-content:center}
+.phone .art svg{width:100%; max-height:150px}
+.phone .sticker{background:#fff; color:var(--ink); font-family:var(--font-display); font-weight:800; text-align:center; border-radius:14px; padding:.45rem .5rem; font-size:.95rem; margin:.3rem 0}
+.phone .poll{display:flex; gap:.4rem}
+.phone .poll span{flex:1; background:rgba(255,255,255,.92); color:var(--ink); text-align:center; font-weight:700; border-radius:10px; padding:.3rem; font-size:.85rem}
+.ph1{background:linear-gradient(160deg,#ff8a5b,#ff4f7a)} .ph2{background:linear-gradient(160deg,#8a5cf6,#4d8dff)} .ph3{background:linear-gradient(160deg,#1d2a44,#2f4b7c)}
+
+/* ---------- Scenario ---------- */
+.scenario{display:grid; grid-template-columns:1fr 1.3fr; gap:1rem; align-items:center}
+@media (max-width:760px){.scenario{grid-template-columns:1fr}}
+.answers{display:grid; gap:.6rem; margin-top:.8rem}
+.answer{display:flex; gap:.6rem; align-items:flex-start}
+.answer .letter{flex:none; display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--ink); color:#fff; font-family:var(--font-display); font-weight:800}
+.answer .text{background:var(--paper); border:1.5px solid var(--ink); border-radius:6px 18px 18px 18px; padding:.55rem .85rem; font-size:.95rem}
+
+/* ---------- Exercises ---------- */
+.ex-head{display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin-bottom:.6rem}
+.ex-label{font-family:var(--font-display); font-weight:800; background:var(--ink); color:#fff; border-radius:99px; padding:.15rem .75rem; font-size:.85rem}
+.ex-type{font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+.ex-score{margin-left:auto; font-weight:800; font-size:.9rem; border:2px solid var(--ink); border-radius:99px; padding:.1rem .7rem; background:var(--sun-l)}
+.ex-score.ok{background:var(--mint); color:#fff; border-color:var(--mint)}
+.ex-prompt{color:var(--ink-2)}
+.ex-actions{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; align-items:center}
+.ex-msg{min-height:0; font-weight:700; color:var(--coral); font-size:.92rem}
+.ex-msg:empty{display:none}
+.hint{font-size:.85rem; color:var(--muted); display:flex; gap:.4rem; align-items:center}
+
+/* MC */
+.q{border-top:1.5px dashed var(--line); padding:.8rem 0}
+.q:first-of-type{border-top:0}
+.q-text{font-weight:700; margin:.1rem 0 .5rem}
+.opts{display:grid; gap:.45rem}
+.opt{display:flex; gap:.6rem; align-items:flex-start; text-align:left; background:#fff; border:2px solid var(--line); border-radius:14px; padding:.55rem .8rem; cursor:pointer; transition:border-color .15s, background .15s}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt-letter{flex:none; display:grid; place-items:center; width:26px; height:26px; border-radius:50%; border:1.5px solid var(--ink); font-weight:800; font-size:.8rem}
+.opt.picked{border-color:var(--ink); background:var(--sky-l)}
+.opt.picked .opt-letter{background:var(--ink); color:#fff}
+.opt.right{border-color:var(--mint); background:var(--mint-l)}
+.opt.right .opt-letter{background:var(--mint); color:#fff; border-color:var(--mint)}
+.opt.wrong{border-color:var(--coral); background:var(--coral-l)}
+.opt.wrong .opt-letter{background:var(--coral); color:#fff; border-color:var(--coral)}
+.opt[disabled]{cursor:default}
+.why{font-size:.9rem; background:var(--paper); border-radius:12px; padding:.5rem .8rem; margin:.5rem 0 0}
+
+/* Sort */
+.pool{border:2px dashed var(--ink-2); border-radius:18px; padding:.7rem; margin:.6rem 0 1rem; background:var(--paper); min-height:64px}
+.pool-title, .bin-head{font-family:var(--font-display); font-weight:800; font-size:.9rem}
+.pool .chips{margin:.4rem 0 0}
+.bins{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:.7rem}
+.bin{border:2px solid var(--ink); border-radius:18px; padding:.6rem; min-height:110px; background:#fff; cursor:pointer; transition:background .15s, transform .15s}
+.bin.over, .pool.over{background:var(--sun-l); transform:scale(1.01)}
+.bin-head{border-bottom:1.5px solid var(--line); padding-bottom:.35rem; margin-bottom:.45rem; display:flex; align-items:center; gap:.4rem}
+.bin-body{display:flex; flex-direction:column; gap:.4rem}
+.bin.b-sky{background:var(--sky-l)} .bin.b-plum{background:var(--plum-l)} .bin.b-coral{background:var(--coral-l)} .bin.b-sun{background:var(--sun-l)} .bin.b-mint{background:var(--mint-l)}
+.chip{display:block; text-align:left; background:#fff; border:2px solid var(--ink); border-radius:14px; padding:.4rem .65rem; font-size:.9rem; cursor:grab; box-shadow:2px 2px 0 var(--ink); transition:transform .12s, box-shadow .12s}
+.chip:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink)}
+.chip.sel{background:var(--sun); transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--ink)}
+.chip.ok{border-color:var(--mint); background:var(--mint-l); box-shadow:none; cursor:default}
+.chip.bad{border-color:var(--coral); background:var(--coral-l); box-shadow:none; cursor:default}
+.chip small{display:block; font-weight:700; color:var(--coral); margin-top:.15rem}
+
+/* Select table */
+.seltable{width:100%; border-collapse:separate; border-spacing:0 .5rem}
+.seltable td{vertical-align:middle; padding:.5rem .6rem; background:var(--paper)}
+.seltable td:first-child{border-radius:14px 0 0 14px}
+.seltable td:last-child{border-radius:0 14px 14px 0; width:40%}
+.seltable .arrow{color:var(--coral); font-weight:800; padding:0 .3rem}
+.seltable tr.ok td{background:var(--mint-l)} .seltable tr.bad td{background:var(--coral-l)}
+.seltable .fix{display:block; font-size:.82rem; font-weight:700; color:var(--coral); margin-top:.2rem}
+select{font:inherit; width:100%; padding:.45rem .6rem; border:2px solid var(--ink); border-radius:12px; background:#fff; color:var(--ink)}
+@media (max-width:640px){.seltable td{display:block; border-radius:0 !important; width:auto !important}.seltable tr td:first-child{border-radius:14px 14px 0 0 !important}.seltable tr td:last-child{border-radius:0 0 14px 14px !important}}
+
+/* Gap */
+.bank{display:flex; flex-wrap:wrap; gap:.4rem; padding:.6rem; border:2px dashed var(--ink-2); border-radius:16px; background:var(--paper); margin:.5rem 0 .9rem}
+.bank button{border:2px solid var(--ink); background:#fff; border-radius:99px; padding:.2rem .75rem; cursor:pointer; font-weight:700; font-size:.88rem}
+.bank button:hover{background:var(--sun-l)}
+.gaptext{line-height:2.3}
+.gap{font:inherit; border:0; border-bottom:2.5px solid var(--ink); background:var(--sky-l); border-radius:8px 8px 0 0; padding:.05rem .45rem; min-width:120px; text-align:center; color:var(--ink); font-weight:700}
+.gap:focus{outline:none; background:var(--sun-l)}
+.gap.ok{background:var(--mint-l); border-color:var(--mint)}
+.gap.bad{background:var(--coral-l); border-color:var(--coral)}
+.gapfix{font-size:.8rem; font-weight:800; color:var(--mint); margin-left:.2rem}
+
+/* Rank */
+.rank-scale{display:flex; justify-content:space-between; font-weight:800; font-size:.85rem; margin:.4rem 0}
+.rank-scale span:first-child{color:var(--coral)} .rank-scale span:last-child{color:var(--mint)}
+.ranklist{list-style:none; padding:0; margin:0; display:grid; gap:.5rem; position:relative}
+.ranklist li{display:flex; align-items:center; gap:.6rem; background:#fff; border:2px solid var(--ink); border-radius:14px; padding:.45rem .6rem}
+.ranklist li .pos{flex:none; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; color:#fff; font-weight:800; font-family:var(--font-display)}
+.ranklist li .t{flex:1}
+.ranklist li .mv{display:flex; gap:.25rem}
+.ranklist li .mv button{border:2px solid var(--ink); background:var(--paper); border-radius:10px; width:34px; height:34px; cursor:pointer; font-weight:800}
+.ranklist li .mv button:disabled{opacity:.3; cursor:default}
+.ranklist li.ok{border-color:var(--mint); background:var(--mint-l)} .ranklist li.bad{border-color:var(--coral); background:var(--coral-l)}
+.ranklist li small{font-weight:700; color:var(--coral)}
+
+/* Open */
+.field{margin:.8rem 0 1rem}
+.field label{display:block; font-weight:700; margin-bottom:.3rem}
+textarea, .txt{width:100%; font:inherit; border:2px solid var(--ink); border-radius:14px; padding:.6rem .8rem; background:#fff; color:var(--ink); resize:vertical; min-height:84px}
+.txt{min-height:0}
+textarea[readonly]{background:var(--paper)}
+.model{background:var(--mint-l); border:1.5px solid var(--mint); border-radius:14px; padding:.6rem .8rem; margin-top:.5rem; font-size:.95rem}
+.model b{display:block; font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; color:#178a64}
+.selfscore{display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin-top:.5rem; font-size:.88rem; font-weight:700}
+.selfscore button{border:2px solid var(--ink); background:#fff; border-radius:99px; padding:.2rem .75rem; cursor:pointer; font-weight:700; font-size:.85rem}
+.selfscore button.on{background:var(--ink); color:#fff}
+
+/* Reading */
+.article{background:#fffdf8; border:2px solid var(--ink); border-radius:var(--radius); padding:1.6rem clamp(1rem,4vw,2.6rem); box-shadow:var(--shadow); margin:1.2rem 0}
+.article .rubric{font-family:var(--font-display); font-weight:800; text-transform:uppercase; letter-spacing:.1em; font-size:.78rem; color:var(--coral)}
+.article h3{font-size:clamp(1.4rem,3vw,1.9rem); margin:.2rem 0 .6rem}
+.article .lead{font-weight:700; font-size:1.05rem}
+.article p{text-align:left}
+.article .meta{font-size:.82rem; color:var(--muted); border-top:1.5px solid var(--line); padding-top:.5rem; margin-top:1rem}
+.article p::first-letter{}
+.linenr{font-size:.75rem; color:var(--muted); font-weight:700; margin-right:.3rem}
+
+/* Links */
+.links{display:grid; grid-template-columns:1fr 1fr; gap:.9rem}
+@media (max-width:760px){.links{grid-template-columns:1fr}}
+.linkcard{display:flex; gap:.8rem; align-items:flex-start; text-decoration:none; color:var(--ink); background:#fff; border:2px solid var(--ink); border-radius:18px; padding:.8rem 1rem; box-shadow:3px 3px 0 var(--ink); transition:transform .12s}
+.linkcard:hover{transform:translate(-2px,-2px)}
+.linkcard .ln{flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:12px; color:#fff; font-family:var(--font-display); font-weight:800}
+.linkcard b{display:block}
+.linkcard small{color:var(--muted); word-break:break-all}
+
+/* Start page */
+.start-hero{text-align:left}
+.route{display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:.8rem; margin-top:.6rem}
+.routecard{text-align:left; background:#fff; border:2px solid var(--ink); border-radius:18px; padding:.8rem; cursor:pointer; box-shadow:3px 3px 0 var(--ink); transition:transform .12s}
+.routecard:hover{transform:translate(-2px,-2px)}
+.routecard .n{font-family:var(--font-display); font-weight:800; font-size:.8rem; color:var(--muted)}
+.routecard b{display:block; font-family:var(--font-display); font-size:1.02rem; margin:.1rem 0}
+.routecard .min{font-size:.8rem; color:var(--muted)}
+.routecard.done{background:var(--mint-l)}
+.form-row{display:grid; grid-template-columns:1fr 1fr; gap:.8rem}
+@media (max-width:560px){.form-row{grid-template-columns:1fr}}
+.doellijst{list-style:none; padding:0; margin:.4rem 0; display:grid; gap:.4rem}
+.doellijst li{display:flex; gap:.5rem; align-items:flex-start}
+.doellijst li::before{content:'✓'; flex:none; display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--mint); color:#fff; font-weight:800; font-size:.8rem; margin-top:.1rem}
+
+/* Footer nav */
+.pager{display:flex; justify-content:space-between; gap:1rem; margin-top:2rem; flex-wrap:wrap}
+footer{max-width:1000px; margin:0 auto; padding:1rem 1rem 2.5rem; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; font-size:.85rem; color:var(--muted)}
+.linkbtn{background:none; border:0; color:var(--ink-2); text-decoration:underline; cursor:pointer; font-size:.85rem; padding:0}
+
+/* Drawer */
+.overlay{position:fixed; inset:0; background:rgba(29,42,68,.45); z-index:80; display:none}
+.overlay.show{display:block}
+.drawer{position:fixed; top:0; right:0; height:100%; width:min(420px,100%); background:var(--paper); border-left:3px solid var(--ink); z-index:90; transform:translateX(105%); transition:transform .3s ease; overflow-y:auto; padding:1.2rem}
+.drawer.show{transform:none}
+.drawer-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:.6rem}
+.closebtn{border:2px solid var(--ink); background:#fff; border-radius:50%; width:38px; height:38px; font-size:1.1rem; font-weight:800; cursor:pointer}
+.scorerow{background:#fff; border:2px solid var(--ink); border-radius:14px; padding:.55rem .75rem; margin:.45rem 0; cursor:pointer}
+.scorerow .top{display:flex; justify-content:space-between; font-weight:700; font-size:.92rem}
+.meter{height:9px; border-radius:99px; background:var(--line); margin-top:.35rem; overflow:hidden}
+.meter span{display:block; height:100%; background:var(--mint)}
+.total-box{background:var(--ink); color:#fff; border-radius:18px; padding:1rem; text-align:center; margin-bottom:.8rem}
+.total-box .big{font-family:var(--font-display); font-weight:800; font-size:2.4rem; line-height:1}
+
+/* Modal */
+.modal{position:fixed; inset:0; z-index:100; display:none; align-items:flex-start; justify-content:center; padding:4vh 1rem; overflow-y:auto; background:rgba(29,42,68,.55)}
+.modal.show{display:flex}
+.modal-box{background:#fff; border:3px solid var(--ink); border-radius:var(--radius); max-width:900px; width:100%; padding:1.4rem; box-shadow:6px 6px 0 var(--ink)}
+.lpdtable{width:100%; border-collapse:collapse; font-size:.92rem}
+.lpdtable th, .lpdtable td{border:1.5px solid var(--line); padding:.45rem .6rem; text-align:left; vertical-align:top}
+.lpdtable th{background:var(--paper); font-family:var(--font-display)}
+.lpdtable td:first-child{font-weight:800; white-space:nowrap}
+
+/* Exit result & report */
+.result{border:2px solid var(--ink); border-radius:var(--radius); padding:1.2rem; background:linear-gradient(135deg,var(--sun-l),var(--mint-l)); box-shadow:var(--shadow); margin:1.2rem 0}
+.result .big{font-family:var(--font-display); font-weight:800; font-size:2.6rem}
+.conceptlist{display:grid; gap:.4rem; margin-top:.6rem}
+.concept{display:flex; justify-content:space-between; gap:.6rem; align-items:center; background:#fff; border:1.5px solid var(--ink); border-radius:12px; padding:.45rem .7rem; font-size:.92rem}
+.concept .st{font-weight:800}
+.concept .st.ok{color:var(--mint)} .concept .st.bad{color:var(--coral)}
+.report-head{display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; align-items:flex-end}
+.rep-station{margin:1.4rem 0 .4rem; padding-bottom:.3rem; border-bottom:3px solid var(--ink)}
+.rep-ex{border:1.5px solid var(--line); border-radius:14px; padding:.7rem .9rem; margin:.6rem 0; background:#fff; break-inside:avoid}
+.rep-ex h4{display:flex; justify-content:space-between; gap:.5rem; font-size:1rem}
+.rep-item{font-size:.9rem; padding:.25rem 0; border-top:1px dashed var(--line)}
+.rep-item:first-of-type{border-top:0}
+.rep-item .ans{white-space:pre-wrap}
+.okc{color:#178a64; font-weight:800} .badc{color:#d43d2d; font-weight:800}
+.summary-table{width:100%; border-collapse:collapse; font-size:.92rem; margin:.6rem 0}
+.summary-table td,.summary-table th{border:1.5px solid var(--line); padding:.35rem .6rem; text-align:left}
+.summary-table th{background:var(--paper)}
+.summary-table td.r{text-align:right; font-weight:700}
+.print-only{display:none}
+
+.toast{position:fixed; bottom:1.2rem; left:50%; transform:translateX(-50%) translateY(150%); background:var(--ink); color:#fff; border-radius:99px; padding:.6rem 1.2rem; font-weight:700; z-index:120; transition:transform .3s, opacity .3s; opacity:0; visibility:hidden; pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0); opacity:1; visibility:visible}
+
+@media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important}}
+
+/* ---------- Print ---------- */
+@media print{
+  @page{size:A4; margin:14mm}
+  body{background:#fff; font-size:11pt}
+  .topbar, .stationnav, footer, .no-print, .drawer, .overlay, .modal, .toast{display:none !important}
+  main{padding:0; max-width:none}
+  .card, .rep-ex{box-shadow:none}
+  .print-only{display:block}
+  .rep-station{break-after:avoid; page-break-after:avoid}
+  .rep-ex, .summary-table tr{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="brand" data-act="go" data-to="0" aria-label="Naar het begin">
+      <span id="logo"></span>
+      <span><span class="brand-title">Tussen de regels</span><br><span class="brand-sub">taal in context</span></span>
+    </button>
+    <div class="progress-wrap" aria-live="polite">
+      <div class="progress-label"><span>Jouw voortgang</span><span id="progText">0 / 0 opdrachten</span></div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progBar"><span></span></div>
+    </div>
+    <div class="top-actions">
+      <button class="btn ghost small" data-act="drawer">🏆 Scorebord</button>
+      <button class="btn small" data-act="export">⬇ PDF</button>
+    </div>
+  </div>
+  <nav class="stationnav" id="stationnav" aria-label="Stations"></nav>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="no-print">
+  <span>Tussen de regels · interactief leertraject Nederlands · derde graad</span>
+  <span>
+    <button class="linkbtn" data-act="teacher">Voor de leerkracht (leerplandoelen)</button> ·
+    <button class="linkbtn" data-act="reset">Alles wissen en opnieuw beginnen</button>
+  </span>
+</footer>
+
+<div class="overlay" id="overlay" data-act="closeall"></div>
+<aside class="drawer" id="drawer" aria-label="Scorebord"></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Info voor de leerkracht"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   ILLUSTRATIES (zelf getekend, SVG)
+   ========================================================= */
+const ART = {
+bubbel:`<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M20 8h80a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H54l-24 20 5-20H20A14 14 0 0 1 6 68V22A14 14 0 0 1 20 8z" fill="#ff6b5b" stroke="#1d2a44" stroke-width="5"/><circle cx="44" cy="42" r="10" fill="#fff" stroke="#1d2a44" stroke-width="3"/><circle cx="76" cy="42" r="10" fill="#fff" stroke="#1d2a44" stroke-width="3"/><circle cx="47" cy="44" r="4.5" fill="#1d2a44"/><circle cx="79" cy="44" r="4.5" fill="#1d2a44"/><path d="M46 60q14 12 28 0" stroke="#1d2a44" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="34" cy="58" r="4" fill="#ffc93c"/><circle cx="86" cy="58" r="4" fill="#ffc93c"/></svg>`,
+
+start:`<svg viewBox="0 0 300 220" aria-hidden="true">
+<rect x="6" y="10" width="170" height="74" rx="22" fill="#fff" stroke="#1d2a44" stroke-width="4"/><path d="M40 84l-8 22 28-22" fill="#fff" stroke="#1d2a44" stroke-width="4" stroke-linejoin="round"/>
+<text x="91" y="55" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="22" fill="#1d2a44">‘Mooi weer, hè.’</text>
+<rect x="120" y="112" width="172" height="96" rx="22" fill="#ffc93c" stroke="#1d2a44" stroke-width="4"/><path d="M256 208l10 10-30-10" fill="#ffc93c" stroke="#1d2a44" stroke-width="4" stroke-linejoin="round"/>
+<text x="206" y="148" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="15" fill="#1d2a44">bedoeling?</text>
+<text x="206" y="172" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="18" fill="#1d2a44">‘Ik wil een babbel.’</text>
+<g transform="translate(196 20)"><circle cx="40" cy="40" r="34" fill="#2fbf8f" stroke="#1d2a44" stroke-width="4"/><circle cx="40" cy="40" r="20" fill="#fff" stroke="#1d2a44" stroke-width="4"/><circle cx="40" cy="40" r="7" fill="#ff6b5b"/><path d="M40 40l46-30" stroke="#1d2a44" stroke-width="4" stroke-linecap="round"/></g>
+<circle cx="40" cy="160" r="8" fill="#4d8dff"/><circle cx="66" cy="182" r="5" fill="#8a5cf6"/><circle cx="24" cy="196" r="4" fill="#ff6b5b"/>
+</svg>`,
+
+s1:`<svg viewBox="0 0 240 170" aria-hidden="true">
+<rect x="8" y="10" width="224" height="104" rx="16" fill="#e0ebff"/>
+<rect x="150" y="22" width="60" height="48" rx="6" fill="#fff" stroke="#1d2a44" stroke-width="3"/><path d="M180 22v48M150 46h60" stroke="#1d2a44" stroke-width="3"/>
+<rect x="8" y="112" width="224" height="14" rx="4" fill="#1d2a44"/>
+<rect x="18" y="126" width="204" height="38" rx="6" fill="#efe7da" stroke="#1d2a44" stroke-width="3"/>
+<path d="M80 126v38M150 126v38" stroke="#1d2a44" stroke-width="3"/>
+<rect x="140" y="104" width="76" height="10" rx="5" fill="#bfc9d9" stroke="#1d2a44" stroke-width="3"/>
+<path d="M196 104V78a10 10 0 0 0-20 0v6" stroke="#6b7790" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g stroke="#1d2a44" stroke-width="3" fill="#fff">
+<ellipse cx="66" cy="106" rx="42" ry="8"/><ellipse cx="66" cy="97" rx="40" ry="8"/><ellipse cx="64" cy="88" rx="41" ry="8"/><ellipse cx="68" cy="79" rx="39" ry="8"/><ellipse cx="65" cy="70" rx="40" ry="8"/><ellipse cx="70" cy="58" rx="38" ry="8" transform="rotate(-8 70 58)"/>
+</g>
+<rect x="114" y="80" width="20" height="26" rx="4" fill="#ff6b5b" stroke="#1d2a44" stroke-width="3"/><path d="M134 86q8 0 8 7t-8 7" stroke="#1d2a44" stroke-width="3" fill="none"/>
+<g stroke="#2fbf8f" stroke-width="3" fill="none" stroke-linecap="round"><path d="M44 44q-6-8 0-16t0-16"/><path d="M66 40q-6-8 0-16t0-16"/><path d="M88 44q-6-8 0-16t0-16"/></g>
+<circle cx="120" cy="40" r="15" fill="#ffc93c" stroke="#1d2a44" stroke-width="3"/><text x="120" y="47" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="20" fill="#1d2a44">!?</text>
+</svg>`,
+
+s2:`<svg viewBox="0 0 260 200" aria-hidden="true">
+<defs><clipPath id="vennclip"><circle cx="100" cy="106" r="66"/></clipPath></defs>
+<circle cx="100" cy="106" r="66" fill="#4d8dff" fill-opacity=".22"/>
+<circle cx="160" cy="106" r="66" fill="#ff6b5b" fill-opacity=".22"/>
+<circle cx="160" cy="106" r="66" fill="#2fbf8f" clip-path="url(#vennclip)"/>
+<circle cx="100" cy="106" r="66" fill="none" stroke="#1d2a44" stroke-width="4"/>
+<circle cx="160" cy="106" r="66" fill="none" stroke="#1d2a44" stroke-width="4"/>
+<circle cx="64" cy="100" r="13" fill="#4d8dff" stroke="#1d2a44" stroke-width="3"/><path d="M50 128a14 14 0 0 1 28 0" fill="#4d8dff" stroke="#1d2a44" stroke-width="3"/>
+<circle cx="196" cy="100" r="13" fill="#ff6b5b" stroke="#1d2a44" stroke-width="3"/><path d="M182 128a14 14 0 0 1 28 0" fill="#ff6b5b" stroke="#1d2a44" stroke-width="3"/>
+<text x="56" y="22" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="16" fill="#1d2a44">zender</text>
+<text x="204" y="22" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="16" fill="#1d2a44">ontvanger</text>
+<text x="130" y="101" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="12" fill="#fff">gedeelde</text>
+<text x="130" y="116" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="12" fill="#fff">kennis</text>
+<text x="130" y="194" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-style="italic" font-size="13" fill="#3b4a68">common ground</text>
+</svg>`,
+
+s3:`<svg viewBox="0 0 240 180" aria-hidden="true">
+<rect x="6" y="6" width="228" height="168" rx="20" fill="#1d2a44"/>
+<circle cx="200" cy="34" r="14" fill="#ffc93c"/><circle cx="206" cy="30" r="12" fill="#1d2a44"/>
+<g fill="#fff"><circle cx="34" cy="28" r="2"/><circle cx="70" cy="44" r="1.6"/><circle cx="150" cy="22" r="1.8"/><circle cx="110" cy="38" r="1.4"/><circle cx="24" cy="70" r="1.4"/></g>
+<path d="M50 84l70-30 70 30z" fill="#ff6b5b" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+<rect x="56" y="84" width="128" height="66" fill="#efe7da" stroke="#fff" stroke-width="3"/>
+<circle cx="120" cy="74" r="15" fill="#fff" stroke="#1d2a44" stroke-width="3"/>
+<path d="M120 74L114.9 67.9M120 74L109.6 80" stroke="#1d2a44" stroke-width="2.6" stroke-linecap="round"/>
+<text x="120" y="102" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="13" letter-spacing="2" fill="#1d2a44">STATION</text>
+<path d="M108 150v-26a12 12 0 0 1 24 0v26" fill="#4d8dff" stroke="#1d2a44" stroke-width="3"/>
+<rect x="68" y="112" width="24" height="18" rx="3" fill="#ffc93c" stroke="#1d2a44" stroke-width="2.5"/><rect x="148" y="112" width="24" height="18" rx="3" fill="#ffc93c" stroke="#1d2a44" stroke-width="2.5"/>
+<path d="M14 162h212" stroke="#6b7790" stroke-width="4"/><g stroke="#6b7790" stroke-width="3"><path d="M30 156v12M60 156v12M90 156v12M150 156v12M180 156v12M210 156v12"/></g>
+<rect x="160" y="40" width="58" height="22" rx="8" fill="#fff"/><text x="189" y="56" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="13" fill="#ff6b5b">22.40 u</text>
+</svg>`,
+
+s4:`<svg viewBox="0 0 220 150" aria-hidden="true">
+<path d="M30 120A80 80 0 0 1 70 50.7" stroke="#ff6b5b" stroke-width="24" fill="none"/>
+<path d="M70 50.7A80 80 0 0 1 150 50.7" stroke="#ffc93c" stroke-width="24" fill="none"/>
+<path d="M150 50.7A80 80 0 0 1 190 120" stroke="#2fbf8f" stroke-width="24" fill="none"/>
+<path d="M18 120A92 92 0 0 1 202 120" stroke="#1d2a44" stroke-width="3" fill="none"/>
+<path d="M42 120A68 68 0 0 1 178 120" stroke="#1d2a44" stroke-width="3" fill="none"/>
+<path d="M110 120L168 86" stroke="#1d2a44" stroke-width="6" stroke-linecap="round"/>
+<circle cx="110" cy="120" r="12" fill="#1d2a44"/><circle cx="110" cy="120" r="4" fill="#ffc93c"/>
+<text x="30" y="144" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="14" fill="#ff6b5b">bot</text>
+<text x="190" y="144" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="14" fill="#178a64">beleefd</text>
+<text x="110" y="20" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="13" fill="#1d2a44">BELEEFDHEIDSMETER</text>
+</svg>`,
+
+s5:`<svg viewBox="0 0 240 190" aria-hidden="true">
+<rect x="4" y="4" width="232" height="182" rx="20" fill="#e0ebff"/>
+<path d="M4 76h232v90a20 20 0 0 1-20 20H24a20 20 0 0 1-20-20z" fill="#4d8dff"/>
+<path d="M4 76q15-8 29 0t29 0 29 0 29 0 29 0 29 0 29 0 29 0" stroke="#fff" stroke-width="3" fill="none"/>
+<path d="M90 76l18-38 14 14 12-24 22 48z" fill="#fff" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/>
+<path d="M82 78h82l34 46-22 50H86l-38-42z" fill="#f2f8ff" fill-opacity=".92" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/>
+<text x="120" y="22" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="14" fill="#1d2a44">wat je zégt</text>
+<text x="122" y="124" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#1d2a44">wat je</text>
+<text x="122" y="142" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#ff6b5b">bedoelt</text>
+<g fill="#fff" fill-opacity=".6"><circle cx="34" cy="120" r="4"/><circle cx="40" cy="104" r="2.5"/><circle cx="210" cy="140" r="4"/><circle cx="204" cy="124" r="2.5"/></g>
+</svg>`,
+
+s6:`<svg viewBox="0 0 250 170" aria-hidden="true">
+<g stroke="#1d2a44" stroke-width="3.5" stroke-linejoin="round">
+<path d="M14 18h70a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H40l-14 12 3-12H14A10 10 0 0 1 4 58V28a10 10 0 0 1 10-10z" fill="#4d8dff"/>
+<path d="M104 8h70a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10h-12l3 12-14-12h-47a10 10 0 0 1-10-10V18a10 10 0 0 1 10-10z" fill="#8a5cf6"/>
+<path d="M164 84h70a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10h-44l-14 12 3-12h-15a10 10 0 0 1-10-10V94a10 10 0 0 1 10-10z" fill="#ff6b5b"/>
+<path d="M30 92h70a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H56l-14 12 3-12H30a10 10 0 0 1-10-10v-30a10 10 0 0 1 10-10z" fill="#ffc93c"/>
+<path d="M104 62h52a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10h-8l2 10-12-10h-34a10 10 0 0 1-10-10V72a10 10 0 0 1 10-10z" fill="#2fbf8f"/>
+</g>
+<g font-family="Bricolage Grotesque, sans-serif" font-weight="800" fill="#fff" text-anchor="middle">
+<text x="49" y="49" font-size="14">INFO</text><text x="139" y="39" font-size="13">OVERTUIG</text><text x="199" y="115" font-size="13">DOE IETS!</text><text x="65" y="123" font-size="14" fill="#1d2a44">♥ BEDANKT</text><text x="130" y="88" font-size="12">BELOOFD</text>
+</g>
+</svg>`,
+
+s7:`<svg viewBox="0 0 240 170" aria-hidden="true">
+<rect x="30" y="18" width="180" height="140" rx="10" fill="#fff" stroke="#1d2a44" stroke-width="4" transform="rotate(-4 120 88)"/>
+<g transform="rotate(-4 120 88)">
+<rect x="46" y="32" width="148" height="18" rx="4" fill="#1d2a44"/>
+<text x="120" y="46" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="12" fill="#fff" letter-spacing="2">COLUMN</text>
+<rect x="46" y="60" width="70" height="52" rx="6" fill="#ffc93c" stroke="#1d2a44" stroke-width="2.5"/>
+<text x="81" y="93" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="22" fill="#1d2a44">?!</text>
+<g stroke="#bfc9d9" stroke-width="5" stroke-linecap="round"><path d="M128 64h64M128 78h56M128 92h64M128 106h48M46 124h146M46 138h120"/></g>
+</g>
+<circle cx="200" cy="150" r="16" fill="#ff6b5b" stroke="#1d2a44" stroke-width="3"/><path d="M193 150l5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+</svg>`,
+
+s8:`<svg viewBox="0 0 240 170" aria-hidden="true">
+<circle cx="100" cy="82" r="62" fill="#e0ebff" stroke="#1d2a44" stroke-width="4"/>
+<path d="M44 66h112M40 98h120M100 20q-34 62 0 124M100 20q34 62 0 124" stroke="#4d8dff" stroke-width="3" fill="none"/>
+<path d="M66 48q12-8 22 2t20-2q10 8 4 20t-20 8-18 10-12-14z" fill="#2fbf8f" stroke="#1d2a44" stroke-width="2.5"/>
+<circle cx="156" cy="104" r="30" fill="#fff" fill-opacity=".55" stroke="#1d2a44" stroke-width="7"/>
+<path d="M178 126l34 34" stroke="#1d2a44" stroke-width="12" stroke-linecap="round"/>
+<path d="M178 126l34 34" stroke="#ff6b5b" stroke-width="5" stroke-linecap="round"/>
+<text x="156" y="112" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="22" fill="#1d2a44">www</text>
+</svg>`,
+
+s9:`<svg viewBox="0 0 240 170" aria-hidden="true">
+<rect x="70" y="30" width="120" height="86" rx="14" fill="#8a5cf6" stroke="#1d2a44" stroke-width="4" transform="rotate(10 130 73)"/>
+<rect x="58" y="38" width="120" height="86" rx="14" fill="#ffc93c" stroke="#1d2a44" stroke-width="4" transform="rotate(-6 118 81)"/>
+<rect x="48" y="52" width="120" height="86" rx="14" fill="#fff" stroke="#1d2a44" stroke-width="4"/>
+<text x="108" y="108" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="40" fill="#1d2a44">Aa</text>
+<circle cx="190" cy="140" r="18" fill="#2fbf8f" stroke="#1d2a44" stroke-width="3"/><text x="190" y="147" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="18" fill="#fff">+</text>
+</svg>`,
+
+exit:`<svg viewBox="0 0 240 170" aria-hidden="true">
+<path d="M24 40h192v28a16 16 0 0 0 0 32v28H24v-28a16 16 0 0 0 0-32z" fill="#ffc93c" stroke="#1d2a44" stroke-width="4" stroke-linejoin="round" transform="rotate(-5 120 84)"/>
+<g transform="rotate(-5 120 84)">
+<path d="M164 44v80" stroke="#1d2a44" stroke-width="3" stroke-dasharray="6 6"/>
+<text x="94" y="80" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="20" fill="#1d2a44">EXIT</text>
+<text x="94" y="104" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="20" fill="#1d2a44">TICKET</text>
+<text x="190" y="92" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="26" fill="#ff6b5b">✓</text>
+</g>
+</svg>`,
+
+/* maxime-iconen */
+mQuant:`<svg viewBox="0 0 54 54" aria-hidden="true"><path d="M27 8v36M14 46h26M8 16h38" stroke="#1d2a44" stroke-width="3.5" stroke-linecap="round"/><path d="M8 16l-6 13h12zM46 16l-6 13h12z" fill="#ffc93c" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/><circle cx="27" cy="8" r="4" fill="#ff6b5b" stroke="#1d2a44" stroke-width="2.5"/></svg>`,
+mQual:`<svg viewBox="0 0 54 54" aria-hidden="true"><path d="M27 4l19 7v14c0 12-8 20-19 25C16 45 8 37 8 25V11z" fill="#2fbf8f" stroke="#1d2a44" stroke-width="3.5" stroke-linejoin="round"/><path d="M18 27l7 7 12-13" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+mRel:`<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="#fff" stroke="#1d2a44" stroke-width="3.5"/><circle cx="27" cy="27" r="14" fill="#ff6b5b" stroke="#1d2a44" stroke-width="3"/><circle cx="27" cy="27" r="6" fill="#fff" stroke="#1d2a44" stroke-width="3"/><path d="M27 27L48 6" stroke="#1d2a44" stroke-width="3.5" stroke-linecap="round"/><path d="M42 5h7v7" stroke="#1d2a44" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+mWijze:`<svg viewBox="0 0 54 54" aria-hidden="true"><path d="M27 5a15 15 0 0 0-9 27c2 2 3 4 3 7h12c0-3 1-5 3-7A15 15 0 0 0 27 5z" fill="#ffc93c" stroke="#1d2a44" stroke-width="3.5" stroke-linejoin="round"/><path d="M21 44h12M23 49h8" stroke="#1d2a44" stroke-width="3.5" stroke-linecap="round"/><path d="M27 14v10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+
+/* functie-iconen */
+fInfo:`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#4d8dff" stroke="#1d2a44" stroke-width="3"/><path d="M20 18v11" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="12" r="2.6" fill="#fff"/></svg>`,
+fPers:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 16h6l16-9v26l-16-9H6z" fill="#8a5cf6" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/><path d="M12 24l3 10h5l-2-9" fill="#fff" stroke="#1d2a44" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 14q4 6 0 12" stroke="#1d2a44" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+fAct:`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#ff6b5b" stroke="#1d2a44" stroke-width="3"/><path d="M11 20h17M22 13l7 7-7 7" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+fExpr:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35S4 25 4 14a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 11-16 21-16 21z" fill="#ffc93c" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"/></svg>`,
+fVerpl:`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16" r="12" fill="#2fbf8f" stroke="#1d2a44" stroke-width="3"/><path d="M13 26l-4 11 6-3 4 5 1-12M27 26l4 11-6-3-4 5" fill="#2fbf8f" stroke="#1d2a44" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 16l4 4 7-8" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+
+/* story-illustraties */
+island:`<svg viewBox="0 0 160 130" aria-hidden="true"><circle cx="122" cy="30" r="16" fill="#ffc93c"/><path d="M0 92q20-8 40 0t40 0 40 0 40 0v38H0z" fill="#4d8dff"/><ellipse cx="70" cy="94" rx="46" ry="12" fill="#ffd98a" stroke="#1d2a44" stroke-width="3"/><path d="M72 92q-2-34 10-52" stroke="#8b5a2b" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#2fbf8f" stroke="#1d2a44" stroke-width="2.5" stroke-linejoin="round"><path d="M82 40q-22-12-38 4q18-4 38-4z"/><path d="M82 40q20-14 38 0q-20-2-38 0z"/><path d="M82 40q-6-20 8-30q-2 16-8 30z"/><path d="M82 40q16 2 22 20q-12-10-22-20z"/></g><text x="70" y="124" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="13" fill="#fff">EILAND ZERO</text></svg>`,
+dresses:`<svg viewBox="0 0 160 130" aria-hidden="true"><path d="M10 14h140" stroke="#fff" stroke-width="4" stroke-linecap="round"/><g stroke="#1d2a44" stroke-width="3" stroke-linejoin="round"><path d="M48 14v8M38 30q10-8 20 0l4 14 16 66H22l16-66z" fill="#4d8dff"/><path d="M112 14v8M102 30q10-8 20 0l4 14 16 66H86l16-66z" fill="#2fbf8f"/></g><path d="M48 14q-6 0-6 6M112 14q-6 0-6 6" stroke="#fff" stroke-width="3" fill="none"/><g fill="#ffc93c"><circle cx="46" cy="70" r="3"/><circle cx="56" cy="86" r="3"/><circle cx="40" cy="96" r="3"/><circle cx="114" cy="66" r="3"/><circle cx="104" cy="88" r="3"/><circle cx="122" cy="98" r="3"/></g></svg>`,
+race:`<svg viewBox="0 0 160 130" aria-hidden="true"><path d="M10 110q30-70 70-60t70-30" stroke="#6b7790" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M10 110q30-70 70-60t70-30" stroke="#fff" stroke-width="2" stroke-dasharray="8 8" fill="none"/><g stroke="#1d2a44" stroke-width="3"><path d="M30 34a18 18 0 0 1 36 0v10H30z" fill="#ff6b5b"/><rect x="42" y="30" width="22" height="8" rx="3" fill="#1d2a44"/><path d="M94 76a18 18 0 0 1 36 0v10H94z" fill="#ffc93c"/><rect x="106" y="72" width="22" height="8" rx="3" fill="#1d2a44"/></g><g transform="translate(124 6)"><path d="M0 0v30" stroke="#fff" stroke-width="3"/><rect x="2" y="0" width="22" height="16" fill="#fff"/><g fill="#1d2a44"><rect x="2" y="0" width="5.5" height="4"/><rect x="13" y="0" width="5.5" height="4"/><rect x="7.5" y="4" width="5.5" height="4"/><rect x="18.5" y="4" width="5.5" height="4"/><rect x="2" y="8" width="5.5" height="4"/><rect x="13" y="8" width="5.5" height="4"/><rect x="7.5" y="12" width="5.5" height="4"/><rect x="18.5" y="12" width="5.5" height="4"/></g></g></svg>`
+};
+
+/* =========================================================
+   INHOUD
+   ========================================================= */
+const FN = {
+  info:{label:'Informatief', cls:'sky'}, pers:{label:'Persuasief', cls:'plum'}, act:{label:'Activerend', cls:'coral'}, expr:{label:'Expressief', cls:'sun'}, verpl:{label:'Verplichtend', cls:'mint'}
+};
+
+const STATIONS = [
+/* ---------------- STATION 1 ---------------- */
+{ id:'s1', title:'Wat zeg je, wat bedoel je?', nav:'Bedoeling', art:'s1', min:12,
+  intro:'Woorden hebben een letterlijke betekenis. Maar wat iemand er écht mee bedoelt, hangt af van de situatie. In dit station ontdek je hoe context een zin van kleur doet verschieten.',
+  goal:'Je legt uit hoe de context bepaalt wat een uitspraak betekent.',
+  blocks:[
+    {kind:'html', html:`<div class="card soft"><p style="margin:0 0 .3rem;font-weight:700">Lees deze uitspraak:</p><div class="quote-bubble">‘Er staat nog een berg afwas op het aanrecht.’</div></div>`},
+    {kind:'ex', ex:{id:'e1a', type:'open', title:'Ontrafel de uitspraak',
+      prompt:'Kijk goed naar de uitspraak hierboven en beantwoord de vragen in je eigen woorden.',
+      fields:[
+        {label:'a. Wat is de letterlijke betekenis van deze uitspraak?', model:'Er ligt vuile vaat op het aanrecht die nog niet afgewassen is. Letterlijk is het een gewone vaststelling (een mededeling).'},
+        {label:'b. Je huisgenoot komt na een lange werkdag thuis, ziet de afwas staan en zegt deze zin tegen jou, terwijl jij in de zetel aan het gamen bent. Wat bedoelt hij of zij eigenlijk?', model:'Er zit een verwijt of een verzoek achter: “Jij had de afwas moeten doen” of “Sta op en doe nu de afwas.” Misschien toont de huisgenoot ook dat hij of zij geïrriteerd is.'}
+      ]}},
+    {kind:'theory', tone:'sky', tab:'Goed om te weten', html:`
+      <h3>Twee lagen in elke uitspraak</h3>
+      <p>Elke uitspraak heeft een <span class="keyword">letterlijke betekenis</span>: wat de woorden zeggen. Daaronder ligt vaak een <span class="keyword">bedoeling</span>: wat de zender met die woorden wil bereiken.</p>
+      <p>Om de bedoeling te begrijpen, kijk je naar de <span class="keyword">context</span>, de situatie waarin iets gezegd wordt:</p>
+      <div class="chips"><span class="tag">🗣️ wie spreekt?</span><span class="tag">👂 tegen wie?</span><span class="tag">📍 waar?</span><span class="tag">🕗 wanneer?</span><span class="tag">⏪ wat ging eraan vooraf?</span><span class="tag">🎵 op welke toon?</span></div>
+      <p style="margin-bottom:0">Dezelfde zin kan dus in de ene context een gewone mededeling zijn en in een andere context een verzoek, een verwijt of een grap.</p>`},
+    {kind:'flip', title:'Eén zin, drie werelden', prompt:'Tik op elke kaart. Wat betekent <b>‘Het is hier koud.’</b> telkens?',
+      cards:[
+        {front:'Een bezoeker zit bij jou thuis, naast het open raam.', back:'Een beleefd verzoek: <b>doe het raam dicht</b> of zet de verwarming hoger.'},
+        {front:'Een weervrouw doet live verslag vanuit Lapland.', back:'Gewoon <b>informatie</b>: de temperatuur is daar erg laag.'},
+        {front:'Een verkoper in een jassenwinkel, terwijl jij een dunne jas past.', back:'Een <b>verkoopargument</b>: je hebt een warmere jas nodig – koop er één.'}
+      ]},
+    {kind:'ex', ex:{id:'e1b', type:'mc', title:'Check: context', prompt:'Kies telkens het beste antwoord.',
+      questions:[
+        {q:'Welk element hoort <u>niet</u> bij de context van een uitspraak?', options:['Wie er spreekt','Tegen wie er gesproken wordt','Het aantal letters in de zin','Waar en wanneer het gezegd wordt'], correct:2, why:'Het aantal letters verandert niets aan de bedoeling. De andere drie elementen bepalen samen de context.'},
+        {q:'Een leerkracht zegt aan de deur tegen een leerling die binnenkomt: ‘Het is al 8.35 u.’ Wat bedoelt de leerkracht?', options:['Hij geeft de leerling informatie over het uur.','Hij wijst de leerling erop dat hij te laat is.','Hij vraagt of de leerling een horloge heeft.'], correct:1, why:'In deze context (de les is al begonnen) is de uitspraak een terechtwijzing: je bent te laat.'},
+        {q:'Waarom begrijp je dezelfde zin soms anders?', options:['Omdat de context mee bepaalt wat de zender bedoelt.','Omdat woorden vaak toevallig van betekenis veranderen.','Omdat de ontvanger meestal niet goed luistert.'], correct:0, why:'De woorden blijven dezelfde; de situatie geeft ze een andere lading.'}
+      ]}}
+  ]},
+
+/* ---------------- STATION 2 ---------------- */
+{ id:'s2', title:'Gedeelde kennis', nav:'Vooronderstelling', art:'s2', min:12,
+  intro:'Wie communiceert, gaat ervan uit dat de ander al heel wat weet. Die onuitgesproken aannames heten vooronderstellingen. Klopt die inschatting niet, dan loopt het gesprek mank.',
+  goal:'Je ontdekt welke vooronderstellingen een zender maakt en waarom communicatie daardoor kan mislukken.',
+  blocks:[
+    {kind:'html', html:`<p style="font-weight:700;margin-top:1.2rem">Bekijk deze drie (verzonnen) stories. Wat moeten de volgers al weten om ze te begrijpen?</p>
+    <div class="stories">
+      <div class="phone ph1"><div class="bars"><i class="on"></i><i></i><i></i></div><div class="who"><span></span>@zero.fanpage</div><div class="art">${ART.island}</div><div class="sticker">Wordt Mila vanavond van het eiland gestemd? 😱</div><div class="poll"><span>JA</span><span>NEE</span></div></div>
+      <div class="phone ph2"><div class="bars"><i class="on"></i><i class="on"></i><i></i></div><div class="who"><span></span>@noor_xo</div><div class="art">${ART.dresses}</div><div class="sticker">Help!! Welke voor zaterdag? 💃</div><div class="poll"><span>Blauw</span><span>Groen</span></div></div>
+      <div class="phone ph3"><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="who"><span></span>@pitlane.paula</div><div class="art">${ART.race}</div><div class="sticker">Wie pakt zondag de titel? 🏁</div><div class="poll"><span>Van Dyck</span><span>Moreau</span></div></div>
+    </div>`},
+    {kind:'ex', ex:{id:'e2a', type:'open', title:'Wat moet je al weten?',
+      prompt:'Van welke vooronderstellingen gaat de maker van elke story uit? Noteer er telkens minstens twee.',
+      fields:[
+        {label:'Story 1 – @zero.fanpage', model:'De volgers kennen het (fictieve) programma ‘Eiland Zero’, weten wie Mila is, weten dat er vanavond een uitzending of stemming is en dat kandidaten van het eiland gestemd kunnen worden.'},
+        {label:'Story 2 – @noor_xo', model:'De volgers weten wat er zaterdag te doen is (bijvoorbeeld een galabal of feest), ze kennen Noor en vinden het leuk om mee te kiezen. Ze begrijpen dat het over een outfit gaat.'},
+        {label:'Story 3 – @pitlane.paula', model:'De volgers volgen de autosport, kennen de pilotes Van Dyck en Moreau, weten dat er zondag een beslissende race is en dat het over het kampioenschap gaat.'}
+      ]}},
+    {kind:'theory', tone:'mint', tab:'Theorie', html:`
+      <h3>Vooronderstellingen en ‘common ground’</h3>
+      <p>Wanneer je met iemand praat, ga je ervan uit dat jullie een stuk <span class="keyword">gedeelde kennis</span> hebben: de <i>common ground</i>. Je neemt dingen aan zonder ze te zeggen. Dat zijn <span class="keyword">vooronderstellingen</span>.</p>
+      <p>Op basis daarvan bepaalt de zender hoeveel uitleg hij geeft. Hoe meer zender en ontvanger hetzelfde <span class="keyword">referentiekader</span> en dezelfde <span class="keyword">kennis van de wereld</span> hebben, hoe groter de kans dat de vooronderstelling klopt.</p>
+      <div class="example"><b>‘De Buffalo’s lagen er in de beker al in de eerste ronde uit.’</b><br>Een Gentse voetbalsupporter snapt dit meteen (de Buffalo’s = KAA Gent). Een toerist, of iemand die nooit voetbal volgt, begrijpt er waarschijnlijk niets van.</div>
+      <p style="margin-bottom:0">In <b>gesprekken tussen culturen</b> is die inschatting extra moeilijk: wat voor jou vanzelfsprekend is, is dat voor de ander misschien helemaal niet.</p>`},
+    {kind:'ex', ex:{id:'e2b', type:'sort', title:'Wie snapt het?',
+      prompt:'Uitspraak: <b>‘De Buffalo’s lagen er in de beker al in de eerste ronde uit.’</b> Wie begrijpt deze uitspraak waarschijnlijk wél, wie waarschijnlijk niet?',
+      bins:[{id:'wel', label:'👍 Begrijpt het waarschijnlijk', color:'mint'},{id:'niet', label:'🤷 Begrijpt het waarschijnlijk niet', color:'coral'}],
+      items:[
+        {id:'a', text:'een supporter van KAA Gent', bin:'wel'},
+        {id:'b', text:'een Japanse toerist op citytrip in Brussel', bin:'niet'},
+        {id:'c', text:'een sportjournalist van een Vlaamse krant', bin:'wel'},
+        {id:'d', text:'je grootmoeder die nooit naar voetbal kijkt', bin:'niet'},
+        {id:'e', text:'een Nederlandse fan die de Belgische competitie volgt', bin:'wel'},
+        {id:'f', text:'een nieuwkomer die net Nederlands begint te leren', bin:'niet'}
+      ]}},
+    {kind:'ex', ex:{id:'e2c', type:'mc', title:'Spot de vooronderstelling', prompt:'Welke vooronderstelling zit verstopt in deze zinnen?',
+      questions:[
+        {q:'‘Is je broer al terug van zijn reis?’', options:['De ontvanger heeft een broer die op reis vertrokken is.','De zender wil zelf op reis gaan.','De broer is nooit weggeweest.'], correct:0, why:'Zonder broer en zonder reis heeft de vraag geen zin.'},
+        {q:'‘Ik ben gestopt met roken.’', options:['De spreker heeft nooit gerookt.','De spreker rookte vroeger.','De spreker wil dat jij stopt met roken.'], correct:1, why:'Je kan alleen stoppen met iets wat je eerder deed.'},
+        {q:'‘Wanneer begin je aan je nieuwe job?’', options:['De ontvanger zoekt nog werk.','De zender heeft een nieuwe job.','De ontvanger heeft een nieuwe job gevonden.'], correct:2, why:'De vraag gaat ervan uit dat er al een nieuwe job is.'},
+        {q:'‘Ook dit jaar won onze school de quiz.’', options:['De school won de quiz ook al eerder.','De school doet voor het eerst mee.','De quiz bestaat niet meer.'], correct:0, why:'Het woordje ‘ook’ verraadt dat het niet de eerste keer is.'}
+      ]}}
+  ]},
+
+/* ---------------- STATION 3 ---------------- */
+{ id:'s3', title:'De spelregels van een gesprek', nav:'Maximes', art:'s3', min:14,
+  intro:'Een gesprek is een beetje als een spel: het loopt pas vlot als iedereen dezelfde spelregels volgt. De filosoof Paul Grice zette die regels op een rij.',
+  goal:'Je herkent de vier gespreksregels (maximes) en legt uit welke regel geschonden wordt.',
+  blocks:[
+    {kind:'theory', tone:'coral', tab:'Theorie', html:`
+      <h3>Het coöperatieprincipe</h3>
+      <p>Communicatie slaagt alleen als zender en ontvanger <span class="keyword">samenwerken</span>. Paul Grice noemde dat het <span class="keyword">coöperatieprincipe</span>. Hij beschreef vier gespreksregels, de <span class="keyword">maximes</span>:</p>
+      <div class="maximes">
+        <div class="maxime">${ART.mQuant}<h4>Kwantiteit</h4><p>Geef zoveel informatie als nodig: niet te veel en niet te weinig.</p></div>
+        <div class="maxime">${ART.mQual}<h4>Kwaliteit</h4><p>Geef geen informatie waarvan je weet dat ze fout is.</p></div>
+        <div class="maxime">${ART.mRel}<h4>Relevantie</h4><p>Zorg dat wat je zegt ter zake doet.</p></div>
+        <div class="maxime">${ART.mWijze}<h4>Wijze (stijl)</h4><p>Wees duidelijk, ordelijk en niet dubbelzinnig.</p></div>
+      </div>
+      <p style="margin-bottom:0">Daarnaast moet je <b>beleefd</b> communiceren en moet je taalhandeling <b>bij de context passen</b>. Daarover gaan de volgende stations.</p>`},
+    {kind:'html', html:`<div class="card"><div class="scenario"><div>${ART.s3}</div><div>
+      <span class="tag" style="background:var(--sun)">Scenario</span>
+      <h3 style="margin-top:.5rem">Laatste trein</h3>
+      <p>Het is 22.40 u. Je bent in een stad die je niet kent en je laatste trein vertrekt om 23.05 u. Je spreekt een vrouw aan die haar hond uitlaat: <b>‘Pardon, hoe kom ik het snelst bij het station?’</b></p>
+      <p style="margin-bottom:0">Je krijgt zes mogelijke antwoorden te lezen …</p></div></div>
+      <div class="answers">
+        <div class="answer"><span class="letter">A</span><div class="text">‘O, het station! Daar ben ik vorige week nog geweest met mijn neef Bram, die studeert geschiedenis, wist je dat? Enfin, je gaat hier rechtdoor langs de bakker – die heeft trouwens de lekkerste krentenbollen van de stad – dan voorbij de kerk uit 1873, en dan zie je de sporen. Mijn hond Pip loopt die toer elke ochtend, hè Pip?’</div></div>
+        <div class="answer"><span class="letter">B</span><div class="text">‘Daarginds.’ <i>(Ze wandelt verder zonder te wijzen.)</i></div></div>
+        <div class="answer"><span class="letter">C</span><div class="text">‘Het station? Dat is al een jaar dicht, hier rijden geen treinen meer.’ <i>(Twee minuten later hoor je een trein binnenrijden.)</i></div></div>
+        <div class="answer"><span class="letter">D</span><div class="text">‘Mijn hond is vandaag al drie keer gaan wandelen.’</div></div>
+        <div class="answer"><span class="letter">E</span><div class="text">‘Je moet daar ergens bij dat ding, je weet wel, waar het vroeger anders was, en dan min of meer die kant uit.’</div></div>
+        <div class="answer"><span class="letter">F</span><div class="text">‘Kun je zelf niet eens je gsm gebruiken? Zoek het maar uit, sukkel.’</div></div>
+      </div></div>`},
+    {kind:'ex', ex:{id:'e3a', type:'sort', title:'Welke regel gaat onderuit?',
+      prompt:'Sleep elk antwoord uit ‘Laatste trein’ naar de regel die niet gerespecteerd wordt. Eén vak krijgt twee antwoorden.',
+      bins:[{id:'quant', label:'Kwantiteit', color:'sun'},{id:'qual', label:'Kwaliteit', color:'mint'},{id:'rel', label:'Relevantie', color:'coral'},{id:'wijze', label:'Wijze', color:'sky'},{id:'bel', label:'Beleefdheid', color:'plum'}],
+      items:[
+        {id:'A', text:'A · het hele verhaal over neef Bram, de bakker en Pip', bin:'quant'},
+        {id:'B', text:'B · ‘Daarginds.’', bin:'quant'},
+        {id:'C', text:'C · ‘Dat is al een jaar dicht.’', bin:'qual'},
+        {id:'D', text:'D · ‘Mijn hond is al drie keer gaan wandelen.’', bin:'rel'},
+        {id:'E', text:'E · ‘bij dat ding, je weet wel …’', bin:'wijze'},
+        {id:'F', text:'F · ‘Zoek het maar uit, sukkel.’', bin:'bel'}
+      ],
+      feedback:'A geeft te veel en B te weinig informatie: allebei schenden ze het maxime van de kwantiteit.'}},
+    {kind:'ex', ex:{id:'e3b', type:'mc', title:'Regels in het dagelijks leven', prompt:'Welk maxime wordt hier geschonden?',
+      questions:[
+        {q:'Je oom vraagt: ‘Hoe was je examen?’ Jij vertelt een halfuur lang over elke vraag, je ontbijt en de busrit.', options:['Kwantiteit','Kwaliteit','Relevantie','Wijze'], correct:0, why:'Veel te veel informatie voor een korte vraag.'},
+        {q:'Je mama vraagt of je je kamer hebt opgeruimd. Je zegt ‘Ja hoor!’, maar er ligt nog overal kleding.', options:['Kwantiteit','Kwaliteit','Relevantie','Wijze'], correct:1, why:'Je geeft bewust foute informatie.'},
+        {q:'‘Hoe laat begint de film?’ – ‘Ik heb nieuwe schoenen gekocht.’', options:['Kwantiteit','Kwaliteit','Relevantie','Wijze'], correct:2, why:'Het antwoord heeft niets met de vraag te maken.'},
+        {q:'Een handleiding zegt: ‘Steek het ene ding in het andere en draai daarna zoals gewoonlijk.’', options:['Kwantiteit','Kwaliteit','Relevantie','Wijze'], correct:3, why:'Vaag en onduidelijk: je weet niet wat je moet doen.'}
+      ]}},
+    {kind:'ex', ex:{id:'e3c', type:'open', title:'Het perfecte antwoord',
+      prompt:'Schrijf het antwoord dat de vrouw met de hond had moeten geven. Het respecteert alle vier de maximes én is beleefd.',
+      fields:[{label:'Jouw ideale antwoord', model:'‘Ga hier rechtdoor en neem de tweede straat links. Na een vijftal minuten ziet u het station aan uw rechterkant.’ (kort, juist, relevant, duidelijk en beleefd)'}]}}
+  ]},
+
+/* ---------------- STATION 4 ---------------- */
+{ id:'s4', title:'Beleefd of bot?', nav:'Beleefdheid', art:'s4', min:15,
+  intro:'‘Doe de deur dicht!’ en ‘Zou je de deur even dicht kunnen doen?’ vragen precies hetzelfde. Toch voelen ze heel anders aan. Hoe komt dat?',
+  goal:'Je herkent en gebruikt taalmiddelen om beleefd te communiceren.',
+  blocks:[
+    {kind:'theory', tone:'plum', tab:'Theorie', html:`
+      <h3>Het beleefdheidsprincipe</h3>
+      <p><span class="keyword">Beleefdheid</span> is essentieel voor sociale interactie. Met kleine taalkundige ingrepen maak je een boodschap vriendelijker:</p>
+      <div class="grid2">
+        <div><ul>
+          <li><b>modale werkwoorden</b>: kunnen, mogen, zouden … <i>‘Kun je …?’</i></li>
+          <li><b>zinstype</b>: een vraag of suggestie in plaats van een bevel</li>
+          <li><b>kleine woordjes</b>: even, eens, misschien, wel</li>
+          <li><b>alsjeblieft / alstublieft</b></li>
+        </ul></div>
+        <div><ul>
+          <li><b>verkleinwoord</b>: <i>een koffietje</i></li>
+          <li><b>indirecte vraag</b>: <i>‘Zou je het erg vinden als …?’</i></li>
+          <li><b>intonatie</b>: een vriendelijke toon, klemtoon achteraan</li>
+          <li><b>aanspreekvorm</b>: <i>u</i> tegenover <i>je/jij</i></li>
+        </ul></div>
+      </div>
+      <div class="example"><b>U of je?</b> Met <i>u</i> toon je respect en afstand, bijvoorbeeld tegenover onbekende volwassenen, klanten of in een formele mail. <i>Je</i> klinkt vertrouwelijk. In de Vlaamse omgangstaal hoor je ook <i>ge/gij</i>, maar in Standaardnederlands kies je voor <i>je</i> of <i>u</i>. Meer weten? Je zoekt het straks op in de webspeurtocht.</div>`},
+    {kind:'ex', ex:{id:'e4a', type:'select', title:'Van bot naar beleefd',
+      prompt:'De tweede zin is telkens beleefder dan de eerste. Welk middel werd gebruikt? Kies uit de lijst. Elk middel komt één keer voor.',
+      rows:[
+        {left:'‘Geef me het zout.’', right:'‘Geef me het zout, alsjeblieft.’', correct:'toevoeging van ‘alsjeblieft’'},
+        {left:'‘Zet die muziek stiller!’', right:'‘Kun je die muziek stiller zetten?’', correct:'modaal werkwoord in een vraag'},
+        {left:'‘Help me met die doos.’', right:'‘Help me even met die doos.’', correct:'klein woordje (even, eens)'},
+        {left:'‘Ik wil een koffie.’', right:'‘Ik wil een koffietje.’', correct:'verkleinwoord'},
+        {left:'‘Leen me je fiets.’', right:'‘Zou je het erg vinden als ik je fiets leen?’', correct:'indirecte vraag'},
+        {left:'‘Schrijf je in vóór vrijdag!’', right:'‘Misschien schrijf je je best in vóór vrijdag.’', correct:'suggestie in plaats van bevel'},
+        {left:'Tegen een onbekende klant: ‘Vul jij dit formulier in?’', right:'‘Vult u dit formulier in?’', correct:'beleefdheidsvorm u'},
+        {left:'‘Kun je het licht aandoen?’ (klemtoon op ‘kun’)', right:'‘Kun je het licht aandoen?’ (klemtoon op ‘aandoen’)', correct:'intonatie'}
+      ]}},
+    {kind:'ex', ex:{id:'e4b', type:'rank', title:'De beleefdheidsmeter',
+      prompt:'Zet de zinnen in de juiste volgorde: bovenaan de botste zin, onderaan de beleefdste. Gebruik de pijltjes.',
+      items:['‘Raam dicht!’','‘Doe dat raam dicht.’','‘Doe het raam dicht, alsjeblieft.’','‘Kun je het raam even dichtdoen?’','‘Zou je het erg vinden om het raam dicht te doen?’'],
+      feedback:'Hoe meer beleefdheidsmiddelen (alsjeblieft, een modaal werkwoord, een vraag, een indirecte formulering), hoe hoger op de meter.'}},
+    {kind:'ex', ex:{id:'e4c', type:'open', title:'Herschrijf het beleefd',
+      prompt:'Pas de uitspraak aan de situatie aan. Gebruik minstens twee beleefdheidsmiddelen.',
+      fields:[
+        {label:'a. Je mailt je stagementor: ‘Stuur me het uurrooster.’', model:'‘Beste mevrouw Peeters, zou u mij het uurrooster voor volgende week kunnen bezorgen? Alvast bedankt!’ (aanspreekvorm u, modaal werkwoord, vraag, bedanking)'},
+        {label:'b. Op de trein, tegen een onbekende reiziger: ‘Haal je tas van die stoel.’', model:'‘Pardon, mag ik misschien op deze stoel zitten? Zou u uw tas even weg kunnen nemen?’ (pardon, modaal werkwoord, misschien, even, u)'}
+      ]}}
+  ]},
+
+/* ---------------- STATION 5 ---------------- */
+{ id:'s5', title:'Tussen de regels', nav:'Verborgen bedoeling', art:'s5', min:10,
+  intro:'Soms zeg je iets niet rechtstreeks, maar hoop je dat de ander het toch begrijpt. Net als bij een ijsberg zit het grootste deel van de boodschap onder water.',
+  goal:'Je leest de verborgen bedoeling achter een uitspraak.',
+  blocks:[
+    {kind:'theory', tone:'sky', tab:'Theorie', html:`
+      <h3>De verborgen bedoeling</h3>
+      <p>Met een taalhandeling probeer je soms iets duidelijk te maken <span class="keyword">zonder het letterlijk te zeggen</span>. Dat is de <span class="keyword">verborgen (impliciete) bedoeling</span>. De zender hoopt dat de ontvanger die bedoeling snapt.</p>
+      <p>Waarom doen we dat? Vaak uit <b>beleefdheid</b> (een direct bevel klinkt bot), om iemand niet in verlegenheid te brengen, of gewoon met <b>humor</b>.</p>
+      <div class="example">‘Daar ligt een prop papier op de grond.’ (leerkracht tegen leerling) → <b>Raap die prop op.</b></div>`},
+    {kind:'ex', ex:{id:'e5a', type:'mc', title:'Wat bedoelt hij of zij?', prompt:'Welke bedoeling kan de ontvanger lezen achter deze uitspraken?',
+      questions:[
+        {q:'De trainer tegen een speler die altijd te laat is: ‘De bus vertrekt om acht uur. Stipt.’', options:['De trainer deelt het vertrekuur mee aan de hele ploeg.','Zorg dat jij deze keer op tijd bent.','De trainer twijfelt of de bus wel komt.'], correct:1, why:'Het woordje ‘stipt’ en de context (altijd te laat) maken er een waarschuwing van.'},
+        {q:'Een collega, terwijl jij naast de printer staat: ‘Ik zie dat het papier bijna op is.’', options:['Kun jij nieuw papier in de printer leggen?','De collega houdt de voorraad bij.','De printer is kapot.'], correct:0, why:'Een vaststelling die eigenlijk een verzoek is.'},
+        {q:'Een leerling tegen de leerkracht: ‘Ik snap opdracht 3 niet goed.’', options:['De leerling wil opdracht 3 niet maken.','De leerling klaagt over de les.','Wilt u opdracht 3 nog eens uitleggen?'], correct:2, why:'De leerling vraagt beleefd om extra uitleg.'},
+        {q:'Een vader om één uur ’s nachts tegen zijn zoon die net thuiskomt: ‘Weet jij hoe laat het is?’', options:['Hij wil weten of zijn zoon een horloge heeft.','Je bent veel te laat thuis.','Hij is de tijd vergeten.'], correct:1, why:'Geen echte vraag, maar een verwijt.'},
+        {q:'Een vriendin kijkt naar jouw portie friet: ‘Mmm, die frietjes ruiken echt lekker.’', options:['Mag ik er een paar?','Ze geeft een recensie van het frietkot.','Ze heeft geen honger.'], correct:0, why:'Via een compliment vraagt ze indirect om te mogen proeven.'},
+        {q:'Een klant aan de kassa: ‘Deze trui kocht ik gisteren, maar er zit een gat in.’', options:['De klant vertelt over haar aankoop.','De klant wil een tweede trui kopen.','Ik wil de trui ruilen of mijn geld terugkrijgen.'], correct:2, why:'Een klacht met de bedoeling om iets te laten doen.'}
+      ]}},
+    {kind:'ex', ex:{id:'e5b', type:'open', title:'Jouw ijsberg',
+      prompt:'Bedenk zelf een situatie uit je eigen leven (thuis, op school, op je werk, in je sportclub) waarin iemand iets zegt met een verborgen bedoeling.',
+      fields:[
+        {label:'a. De situatie en de letterlijke uitspraak', model:'Bijvoorbeeld: mijn zus zegt aan tafel tegen mij: ‘Jij hebt precies nog veel saus over.’'},
+        {label:'b. De verborgen bedoeling', model:'Mag ik wat van jouw saus? (Een verzoek verpakt als vaststelling.)'}
+      ]}}
+  ]},
+
+/* ---------------- STATION 6 ---------------- */
+{ id:'s6', title:'Doen met woorden', nav:'Taalhandelingen', art:'s6', min:18,
+  intro:'Met taal zeg je niet alleen iets, je dóét ook iets: je belooft, je waarschuwt, je bedankt, je overtuigt. Dat zijn taalhandelingen.',
+  goal:'Je herkent de functie van een taalhandeling en formuleert zelf taalhandelingen die bij een situatie passen.',
+  blocks:[
+    {kind:'theory', tone:'coral', tab:'Theorie', html:`
+      <h3>Wat is een taalhandeling?</h3>
+      <p>Een <span class="keyword">taalhandeling</span> is wat je doet door middel van taal. Stel: een groepje mensen blokkeert de gang. Je kan ze opzij duwen, of je kan zeggen: <i>‘Mag ik er even door?’</i> In het tweede geval bereik je je doel met een taalhandeling: een verzoek.</p>
+      <p>Elke taalhandeling heeft een <span class="keyword">functie</span>. We onderscheiden er vijf:</p>
+      <div class="functions">
+        <div class="fcard f-info">${ART.fInfo}<h4>Informatief</h4>De zender wil de ontvanger iets laten weten.<em>meedelen, beschrijven, verslag uitbrengen</em></div>
+        <div class="fcard f-pers">${ART.fPers}<h4>Persuasief</h4>De zender wil de ontvanger overtuigen.<em>argumenteren, beoordelen, weerleggen</em></div>
+        <div class="fcard f-act">${ART.fAct}<h4>Activerend</h4>De ontvanger moet iets doen of laten.<em>bevelen, vragen, uitnodigen, waarschuwen, adviseren</em></div>
+        <div class="fcard f-expr">${ART.fExpr}<h4>Expressief</h4>De zender speelt in op gevoelens.<em>feliciteren, bedanken, zich verontschuldigen, klagen</em></div>
+        <div class="fcard f-verpl">${ART.fVerpl}<h4>Verplichtend</h4>De zender verplicht zichzelf tot iets.<em>beloven, zweren, een eed afleggen</em></div>
+      </div>`},
+    {kind:'ex', ex:{id:'e6a', type:'sort', title:'Taalhandelingen sorteren',
+      prompt:'Welke functie heeft elke uitspraak? Plaats ze in het juiste vak. Elk vak krijgt er twee.',
+      bins:[{id:'info', label:'Informatief', color:'sky'},{id:'pers', label:'Persuasief', color:'plum'},{id:'act', label:'Activerend', color:'coral'},{id:'expr', label:'Expressief', color:'sun'},{id:'verpl', label:'Verplichtend', color:'mint'}],
+      items:[
+        {id:'1', text:'‘Proficiat met je diploma!’', bin:'expr'},
+        {id:'2', text:'‘Het zwembad is maandag gesloten.’', bin:'info'},
+        {id:'3', text:'‘Ik zweer dat ik de waarheid spreek.’', bin:'verpl'},
+        {id:'4', text:'‘Let op, de vloer is nat!’', bin:'act'},
+        {id:'5', text:'‘Deze gsm is beter: hij is goedkoper en de batterij gaat langer mee.’', bin:'pers'},
+        {id:'6', text:'‘Sorry dat ik je verjaardag vergeten ben.’', bin:'expr'},
+        {id:'7', text:'‘Ga je zaterdag mee naar de film?’', bin:'act'},
+        {id:'8', text:'‘Als je me helpt verhuizen, trakteer ik op pizza.’', bin:'verpl'},
+        {id:'9', text:'‘De trein naar Gent heeft tien minuten vertraging.’', bin:'info'},
+        {id:'10', text:'‘De school moet meer fietsenstallingen bouwen, want er is nu te weinig plaats.’', bin:'pers'}
+      ]}},
+    {kind:'ex', ex:{id:'e6b', type:'gap', title:'Vul de theorie aan',
+      prompt:'Vul de ontbrekende woorden in. Tik op een woord in de woordenbank om het in het actieve vakje te zetten. Let op: er is één woord te veel.',
+      bank:['taalhandeling','informatief','persuasief','activerend','expressief','verplicht','maxime'],
+      text:'Een {{0}} is wat je doet met taal, zoals een verzoek doen of een belofte maken. Wil de zender de ontvanger gewoon iets laten weten, dan is de functie {{1}}. Probeert de zender de ontvanger van een standpunt te overtuigen, dan is de taalhandeling {{2}}. Een bevel, een uitnodiging of een waarschuwing is {{3}}: de ontvanger moet iets doen of laten. Een felicitatie of een verontschuldiging speelt in op gevoelens en is dus {{4}}. Wie een belofte doet of een eed aflegt, {{5}} zichzelf tot iets.',
+      answers:[['taalhandeling'],['informatief','informatieve'],['persuasief','persuasieve'],['activerend','activerende'],['expressief','expressieve'],['verplicht']]}},
+    {kind:'ex', ex:{id:'e6c', type:'open', title:'Jobstudent in het ijssalon',
+      prompt:'Je werkt deze zomer als jobstudent in een ijssalon. Schrijf bij elke taalhandeling twee zinnen die je daar echt zou kunnen gebruiken. Let op je register: tegen klanten gebruik je <i>u</i>.',
+      fields:[
+        {label:'a. Je verontschuldigen bij een klant die lang moest wachten', model:'‘Sorry dat u zo lang moest wachten, het is erg druk vandaag.’ / ‘Excuseer voor het wachten. Wat mag het zijn?’'},
+        {label:'b. Een klant advies geven die twijfelt tussen twee smaken', model:'‘Als ik u was, zou ik pistache nemen, dat is onze bestseller.’ / ‘Wilt u misschien eerst eens proeven?’'},
+        {label:'c. Je baas iets beloven', model:'‘Ik beloof dat ik zaterdag inval.’ / ‘Geen probleem, ik ben er morgen om tien uur stipt.’'},
+        {label:'d. Waarschuwen voor iets', model:'‘Opgelet, de vloer is net gedweild en nog nat!’ / ‘Let op: in deze smaak zitten noten.’'},
+        {label:'e. Klagen bij een leverancier (formeel)', model:'‘Helaas hebben we een verkeerde levering ontvangen: in plaats van vanille kregen we citroen.’ / ‘We zijn niet tevreden over de levering van vanochtend en vragen u dit snel op te lossen.’'}
+      ]}}
+  ]},
+
+/* ---------------- STATION 7 ---------------- */
+{ id:'s7', title:'Leestest', nav:'Leestest', art:'s7', min:15,
+  intro:'Lees de column aandachtig. Je mag de tekst zo vaak herlezen als je wil. Beantwoord daarna de vragen.',
+  goal:'Je haalt de hoofdgedachte en belangrijke informatie uit een tekst over taal in context.',
+  blocks:[
+    {kind:'html', html:`<article class="article">
+      <div class="rubric">Column · Taal & mens</div>
+      <h3>‘Alles goed?’ Nee, dat is geen vraag</h3>
+      <p class="lead">Je stapt ’s ochtends de schoolpoort binnen en een klasgenoot roept: ‘Alles goed?’ Jij antwoordt: ‘Ja, en met jou?’ Nog voor je zin af is, is hij al de trap op. Onbeleefd? Helemaal niet. Jullie hebben net een perfect gesprek gevoerd.</p>
+      <p>Taalkundigen noemen zo’n uitwisseling een begroetingsritueel. Wie ‘Alles goed?’ zegt, wil geen verslag over je nachtrust of je toets wiskunde. Hij wil vooral tonen dat hij je gezien heeft en dat jullie band in orde is. De letterlijke vraag is dus niet de echte bedoeling. Het is een expressieve taalhandeling, verkleed als vraag.</p>
+      <p>Dat werkt alleen omdat jullie allebei dezelfde spelregels kennen. Je klasgenoot gaat ervan uit dat jij weet dat er geen uitgebreid antwoord verwacht wordt. Die gedeelde kennis heet ‘common ground’. Begin je toch over je zieke kat, de ruzie thuis en je kapotte fiets, dan schend je het maxime van de kwantiteit: je geeft veel meer informatie dan de situatie vraagt. Je gesprekspartner voelt zich ongemakkelijk, niet omdat hij niet om je geeft, maar omdat jij plots de regels van het spel verandert.</p>
+      <p>Lastig wordt het wanneer gesprekspartners niet dezelfde verwachtingen hebben. In sommige culturen is ‘Hoe gaat het?’ wél een uitnodiging om te vertellen, en klinkt een kort ‘goed’ afstandelijk. Omgekeerd kijken bezoekers soms vreemd op als een Vlaamse kassierster ‘Alles goed?’ vraagt zonder op antwoord te wachten. Wat in de ene context hartelijk klinkt, kan in een andere kil of zelfs onbeleefd overkomen.</p>
+      <p>Ook de relatie speelt mee. Vraagt je beste vriendin met een bezorgde blik ‘Gaat het echt?’, dan verandert alles. Het woordje ‘echt’, haar toon en de situatie maken duidelijk dat ze wél een eerlijk antwoord wil. Wie dan ‘ja hoor’ mompelt terwijl het niet zo is, weet dat het maxime van de kwaliteit even sneuvelt – en zij weet het waarschijnlijk ook.</p>
+      <p>Taal is dus geen code die je woord voor woord ontcijfert. Wie wil begrijpen wat iemand bedoelt, moet tussen de regels lezen: wie spreekt, tegen wie, waar en wanneer? Wie daar oog voor heeft, merkt al snel dat de kleinste vraag soms het meest te vertellen heeft.</p>
+      <div class="meta">Tekst geschreven voor dit leertraject · ± 420 woorden</div>
+    </article>`},
+    {kind:'ex', ex:{id:'e7a', type:'mc', title:'Vragen bij de column', prompt:'Kies telkens het beste antwoord. Zoek het antwoord terug in de tekst.',
+      questions:[
+        {q:'Wat is de hoofdgedachte van de column?', options:['Jongeren begroeten elkaar tegenwoordig onbeleefd.','Wat een eenvoudige vraag als ‘Alles goed?’ betekent, hangt af van de context, de relatie en gedeelde verwachtingen.','In Vlaanderen wacht niemand nog op een antwoord.','Je moet altijd eerlijk vertellen hoe het met je gaat.'], correct:1, why:'Alle alinea’s tonen hoe context, cultuur en relatie de betekenis bepalen.'},
+        {q:'Waarom noemt de schrijver het korte gesprek aan de schoolpoort ‘perfect’?', options:['Omdat beide klasgenoten dezelfde ongeschreven regels van een begroeting volgen.','Omdat de klasgenoot heel beleefd is.','Omdat er veel informatie uitgewisseld wordt.'], correct:0, why:'Ze kennen allebei de spelregels: geen uitgebreid antwoord verwacht.'},
+        {q:'Welke soort taalhandeling is ‘Alles goed?’ aan de schoolpoort volgens de tekst?', options:['Informatief','Activerend','Expressief','Verplichtend'], correct:2, why:'Het gaat om contact en relatie: een expressieve taalhandeling, verkleed als vraag.'},
+        {q:'Wat betekent ‘common ground’ in de tekst?', options:['Een gemeenschappelijke speelplaats','De kennis en verwachtingen die gesprekspartners delen','Een begroeting in het Engels'], correct:1, why:'Zie alinea 3: gedeelde kennis.'},
+        {q:'Wie lang vertelt over zijn zieke kat en kapotte fiets, schendt volgens de tekst …', options:['het maxime van de relevantie.','het maxime van de kwaliteit.','het maxime van de kwantiteit.'], correct:2, why:'Meer informatie dan de situatie vraagt = kwantiteit.'},
+        {q:'Waarom kan ‘Alles goed?’ zonder op antwoord te wachten voor sommige bezoekers onbeleefd overkomen?', options:['Omdat ze in hun cultuur andere verwachtingen hebben over zo’n vraag.','Omdat kassiersters onvriendelijk zijn.','Omdat ze geen Nederlands begrijpen.'], correct:0, why:'Verschillende culturen = verschillende common ground.'},
+        {q:'Welke signalen tonen dat de beste vriendin wél een eerlijk antwoord wil?', options:['Ze stelt de vraag aan de schoolpoort.','Het woordje ‘echt’, haar toon en de situatie.','Ze wacht niet op een antwoord.'], correct:1, why:'Zie alinea 5.'},
+        {q:'Wat betekent ‘begroetingsritueel’ in deze tekst?', options:['Een plechtige ceremonie bij een huwelijk','Een vaste manier om elkaar te begroeten, waarbij de vorm belangrijker is dan de inhoud','Een uitgebreid gesprek over hoe het met je gaat'], correct:1, why:'Een ritueel is een vaste, herhaalde handeling; de woorden zelf doen er weinig toe.'}
+      ]}}
+  ]},
+
+/* ---------------- STATION 8 ---------------- */
+{ id:'s8', title:'Webspeurtocht', nav:'Webspeurtocht', art:'s8', min:15,
+  intro:'Tijd om zelf op onderzoek te gaan! Open de websites (ze openen in een nieuw tabblad), zoek de antwoorden en noteer ze in je eigen woorden.',
+  goal:'Je zoekt gericht informatie op betrouwbare websites en beoordeelt die bronnen kritisch.',
+  blocks:[
+    {kind:'html', html:`<div class="links">
+      <a class="linkcard" href="https://www.vlaanderen.be/team-taaladvies/taaladviezen/je-jij-jullie-u" target="_blank" rel="noopener"><span class="ln" style="background:var(--sky)">1</span><span><b>Team Taaladvies – je, jij / jullie / u</b>Taaladviesdienst van de Vlaamse overheid<br><small>vlaanderen.be/team-taaladvies/taaladviezen/je-jij-jullie-u</small></span></a>
+      <a class="linkcard" href="https://www.vlaanderen.be/team-taaladvies/taaladviezen/teksten-schrijven/formulering/woordgebruik-verwijzingen-naar-de-lezer-of-toehoorder" target="_blank" rel="noopener"><span class="ln" style="background:var(--plum)">2</span><span><b>Team Taaladvies – de lezer of toehoorder aanspreken</b>Tips om je doelgroep aan te spreken<br><small>vlaanderen.be/team-taaladvies/…/woordgebruik-verwijzingen-naar-de-lezer-of-toehoorder</small></span></a>
+      <a class="linkcard" href="https://www.uni-muenster.de/HausDerNiederlande/Philologie.plus/InleidingTaalkunde/pragmatiek.htm" target="_blank" rel="noopener"><span class="ln" style="background:var(--coral)">3</span><span><b>Inleiding taalkunde – Pragmatiek</b>Universiteit Münster (Haus der Niederlande)<br><small>uni-muenster.de/…/InleidingTaalkunde/pragmatiek.htm</small></span></a>
+      <a class="linkcard" href="https://www.dbnl.org/tekst/dela012alge01_01/dela012alge01_01_05142.php" target="_blank" rel="noopener"><span class="ln" style="background:var(--mint)">4</span><span><b>Algemeen letterkundig lexicon – ‘taalhandeling’</b>Digitale Bibliotheek voor de Nederlandse Letteren (DBNL)<br><small>dbnl.org/tekst/dela012alge01_01/…</small></span></a>
+    </div>
+    <div class="card soft" style="margin-top:1rem"><b>💡 Zoektip:</b> lees eerst de vraag, en scan dan de pagina op sleutelwoorden. Met <kbd>Ctrl</kbd>+<kbd>F</kbd> (of <kbd>⌘</kbd>+<kbd>F</kbd> op een Mac) zoek je snel een woord op een webpagina.</div>`},
+    {kind:'ex', ex:{id:'e8a', type:'open', title:'Op zoek naar antwoorden',
+      prompt:'Beantwoord de vragen met de informatie van de websites. Schrijf in je eigen woorden, kopieer geen zinnen.',
+      fields:[
+        {label:'1. (site 1) Welke aanspreekvorm is de beleefdheidsvorm? Mag je die ook gebruiken als je een hele groep aanspreekt?', model:'De beleefdheidsvorm is ‘u’. Je gebruikt ‘u’ zowel in het enkelvoud als in het meervoud. ‘Jullie’ als beleefd meervoud wordt afgeraden.'},
+        {label:'2. (site 2) Wat druk je uit met de u-vorm, en wat is de belangrijkste tip als je een tekst schrijft?', model:'Met ‘u’ druk je afstand (en respect) uit. Tip: wees consequent en kies de u-vorm als de situatie of de context dat vereist; wissel niet af tussen u en je.'},
+        {label:'3. (site 3) Wat is het verschil tussen een directe en een indirecte taalhandeling? Geef een eigen voorbeeld van een indirecte taalhandeling.', model:'Een directe taalhandeling bevat een performatief werkwoord dat de handeling benoemt (‘Ik beloof je dat …’). Bij een indirecte taalhandeling blijkt de bedoeling pas uit de context, bv. ‘Het tocht hier.’ = ‘Doe de deur dicht.’'},
+        {label:'4. (site 4) Welke twee taalfilosofen worden genoemd? Wat bedoelt men met ‘daden stellen met taal’?', model:'Austin en Searle. Taal dient niet alleen om iets over de werkelijkheid te zeggen, maar ook om handelingen uit te voeren, zoals een bevel geven of een belofte doen.'},
+        {label:'5. Kritisch denken: welke van de vier bronnen vind jij het betrouwbaarst voor een schooltaak? Waarom? Let op de afzender, het doel en hoe actueel de informatie is.', model:'Bijvoorbeeld Team Taaladvies: de officiële taaladviesdienst van de Vlaamse overheid, met actuele en duidelijke adviezen. De DBNL en de universiteit zijn ook betrouwbaar (wetenschappelijke afzenders), maar schrijven technischer en soms minder actueel.'}
+      ]}}
+  ]},
+
+/* ---------------- STATION 9 ---------------- */
+{ id:'s9', title:'Woordenschat', nav:'Woordenschat', art:'s9', min:12,
+  intro:'Eerst oefenen met flitskaarten, dan testen. Draai elke kaart om en probeer de betekenis eerst zelf te geven.',
+  goal:'Je kent de vakbegrippen over taal in context en gebruikt ze correct.',
+  blocks:[
+    {kind:'flash', title:'Flitskaarten', prompt:'Tik op een kaart om de omschrijving te zien.', terms:'VOCAB'},
+    {kind:'ex', ex:{id:'e9a', type:'select', title:'Begrip zoekt omschrijving',
+      prompt:'Koppel elk begrip aan de juiste omschrijving.', rows:'VOCAB'}},
+    {kind:'ex', ex:{id:'e9b', type:'gap', title:'Begrippen in actie',
+      prompt:'Vul de zinnen aan met het juiste begrip. Twee woorden in de woordenbank blijven over.',
+      bank:['impliciete','vooronderstelling','maxime','register','modaal','expliciete','persuasief'],
+      text:'Wanneer iemand iets bedoelt zonder het letterlijk te zeggen, spreken we van een {{0}} boodschap. Een vriend die zegt ‘Je vergeet mijn verjaardag dit jaar toch niet weer, hè?’, maakt de {{1}} dat je die al eens vergeten bent. Wie veel meer uitlegt dan nodig, overtreedt een {{2}}. In een sollicitatiebrief kies je een formeel {{3}}. Met ‘Kun je …?’ gebruik je een {{4}} werkwoord om beleefd iets te vragen.',
+      answers:[['impliciete'],['vooronderstelling'],['maxime','gespreksregel'],['register'],['modaal']]}}
+  ]},
+
+/* ---------------- EXIT ---------------- */
+{ id:'exit', title:'Exit ticket', nav:'Exit ticket', art:'exit', min:8, isExit:true,
+  intro:'Laatste halte! Acht snelle vragen om te checken of je de kern begrijpt. Daarna zie je per begrip hoe je scoort.',
+  goal:'Je toont dat je de kernbegrippen van dit traject begrijpt en kan toepassen.',
+  blocks:[
+    {kind:'ex', ex:{id:'exit', type:'mc', title:'Exit ticket', prompt:'Beantwoord alle vragen en klik dan op ‘Controleer’.',
+      questions:[
+        {tag:'bedoeling', q:'In een bloedheet lokaal zucht een klasgenoot: ‘Het is hier precies een sauna.’ Wat bedoelt hij waarschijnlijk?', options:['Kan iemand een raam openzetten?','Er is een sauna in de school.','Hij klaagt over zijn kleren.'], correct:0, why:'Een vaststelling met een verborgen verzoek.'},
+        {tag:'vooronderstelling', q:'‘Heb je je nieuwe gsm al teruggevonden?’ Welke vooronderstelling maakt de zender?', options:['De ontvanger wil een nieuwe gsm kopen.','De ontvanger is zijn nieuwe gsm kwijtgeraakt.','De zender heeft de gsm gevonden.'], correct:1, why:'Je kan iets alleen terugvinden als je het verloren bent.'},
+        {tag:'maximes', q:'Je vraagt de weg en krijgt er de geschiedenis van elk gebouw onderweg bij. Welk maxime wordt geschonden?', options:['Kwaliteit','Relevantie','Kwantiteit','Wijze'], correct:2, why:'Te veel informatie.'},
+        {tag:'maximes', q:'Wat bedoelt Grice met het coöperatieprincipe?', options:['Gesprekspartners moeten het altijd met elkaar eens zijn.','Gesprekspartners werken samen zodat de communicatie slaagt.','Iedereen moet even lang aan het woord zijn.'], correct:1, why:'Coöperatie = samenwerking.'},
+        {tag:'beleefdheid', q:'Welke zin is het beleefdst?', options:['‘Help me.’','‘Help me even.’','‘Help me nu!’','‘Zou je me even kunnen helpen?’'], correct:3, why:'Modaal werkwoord, vraagvorm en ‘even’ samen.'},
+        {tag:'beleefdheid', q:'Welke beleefdheidsmiddelen zie je in ‘Mag ik eens kijken?’', options:['Een modaal werkwoord en het woordje ‘eens’','Een verkleinwoord en een bevel','De beleefdheidsvorm u'], correct:0, why:'‘Mag’ (modaal werkwoord) + ‘eens’ (klein woordje) in een vraag.'},
+        {tag:'taalhandelingen', q:'‘Ik beloof dat ik om middernacht thuis ben.’ Welke functie heeft deze taalhandeling?', options:['Informatief','Verplichtend','Expressief','Persuasief'], correct:1, why:'Met een belofte verplicht je jezelf.'},
+        {tag:'taalhandelingen', q:'‘Proficiat met je rijbewijs!’ Welke functie heeft deze taalhandeling?', options:['Expressief','Activerend','Informatief','Verplichtend'], correct:0, why:'Feliciteren speelt in op gevoelens.'}
+      ]}},
+    {kind:'exitResult'}
+  ]}
+];
+
+const VOCAB = [
+  ['context','de situatie waarin iets gezegd wordt: wie, tegen wie, waar en wanneer'],
+  ['vooronderstelling','iets wat de zender als bekend of waar aanneemt, zonder het te zeggen'],
+  ['common ground','de kennis die zender en ontvanger met elkaar delen'],
+  ['maxime','een gespreksregel die helpt om samen goed te communiceren'],
+  ['coöperatieprincipe','het idee dat gesprekspartners samenwerken om communicatie te laten slagen'],
+  ['impliciet','niet letterlijk uitgesproken, maar wel bedoeld'],
+  ['expliciet','duidelijk en letterlijk uitgesproken'],
+  ['modaal werkwoord','een werkwoord zoals kunnen, mogen of zullen, dat een houding uitdrukt'],
+  ['persuasief','gericht op overtuigen'],
+  ['register','de taalkeuze (formeel of informeel) die bij de situatie past']
+];
+// vul VOCAB-oefeningen in
+STATIONS.forEach(st=>st.blocks.forEach(b=>{
+  if(b.kind==='flash' && b.terms==='VOCAB'){ b.cards = VOCAB.map(v=>({front:v[0], back:v[1]})); }
+  if(b.kind==='ex' && b.ex.rows==='VOCAB'){ b.ex.rows = VOCAB.map(v=>({left:'<b>'+v[0]+'</b>', correct:v[1]})); b.ex.optLabel='Kies de omschrijving …'; }
+}));
+
+const TAGS = {
+  bedoeling:{label:'Bedoeling en context', st:5},
+  vooronderstelling:{label:'Vooronderstellingen', st:2},
+  maximes:{label:'Coöperatieprincipe en maximes', st:3},
+  beleefdheid:{label:'Beleefdheid', st:4},
+  taalhandelingen:{label:'Taalhandelingen', st:6}
+};
+
+/* =========================================================
+   STATE
+   ========================================================= */
+const KEY = 'tussen-de-regels-v1';
+const PAGES = ['start', ...STATIONS.map(s=>s.id), 'report'];
+const EX = {}; const EXLIST = []; const LABEL = {}; const EXSTATION = {};
+STATIONS.forEach((st, si)=>{ let k=0; st.blocks.forEach(b=>{ if(b.kind==='ex'){ k++; EX[b.ex.id]=b.ex; EXLIST.push(b.ex.id); EXSTATION[b.ex.id]=si; LABEL[b.ex.id]= st.isExit ? 'Exit ticket' : `Opdracht ${si+1}.${k}`; } }); });
+
+let S = load() || {name:'', klas:'', cur:0, ex:{}};
+function load(){ try{ const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function st(id){ if(!S.ex[id]) S.ex[id]={}; return S.ex[id]; }
+let SEL = null; // geselecteerde chip {ex,item}
+let lastGap = null;
+
+/* =========================================================
+   HULPFUNCTIES
+   ========================================================= */
+const $ = s => document.querySelector(s);
+function esc(t){ return String(t==null?'':t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function strip(h){ const d=document.createElement('div'); d.innerHTML=h; return d.textContent; }
+function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function norm(t){ return String(t||'').toLowerCase().trim().replace(/[.,;:!?‘’'"]/g,'').replace(/\s+/g,' '); }
+function maxOf(ex){ switch(ex.type){ case 'mc': return ex.questions.length; case 'sort': return ex.items.length; case 'select': return ex.rows.length; case 'gap': return ex.answers.length; case 'rank': return ex.items.length; case 'open': return ex.fields.length; } return 0; }
+function fmt(n){ return (Math.round(n*10)/10).toString().replace('.', ','); }
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2200); }
+const TYPE_LABEL = {mc:'Meerkeuze', sort:'Sorteren', select:'Koppelen', gap:'Invuloefening', rank:'Rangschikken', open:'Schrijfopdracht'};
+const ICON_COLORS = ['var(--coral)','var(--sky)','var(--mint)','var(--plum)','var(--sun)'];
+
+function stationScore(si){ let s=0,m=0,done=0,tot=0; STATIONS[si].blocks.forEach(b=>{ if(b.kind==='ex'){ const e=b.ex; m+=maxOf(e); tot++; const x=S.ex[e.id]; if(x&&x.done){ s+=x.score; done++; } } }); return {s,m,done,tot}; }
+function totals(){ let s=0,m=0,done=0; EXLIST.forEach(id=>{ m+=maxOf(EX[id]); const x=S.ex[id]; if(x&&x.done){ s+=x.score; done++; } }); return {s,m,done,tot:EXLIST.length}; }
+
+/* =========================================================
+   CHROME (header, nav, voortgang)
+   ========================================================= */
+function renderChrome(){
+  $('#logo').innerHTML = ART.bubbel;
+  const t = totals();
+  const pct = Math.round(t.done/t.tot*100);
+  $('#progBar span').style.width = pct+'%';
+  $('#progBar').setAttribute('aria-valuenow', pct);
+  $('#progText').textContent = `${t.done} / ${t.tot} opdrachten · ${pct}%`;
+  $('#stationnav').innerHTML = PAGES.map((p,i)=>{
+    let label, num, done=false;
+    if(p==='start'){ label='Start'; num='★'; }
+    else if(p==='report'){ label='Mijn verslag'; num='✓'; }
+    else { const si=i-1; const stn=STATIONS[si]; label=stn.nav; num= stn.isExit ? '🎟' : (si+1); const sc=stationScore(si); done = sc.done===sc.tot; }
+    return `<button class="pill ${i===S.cur?'active':''} ${done?'done':''}" data-act="go" data-to="${i}" ${i===S.cur?'aria-current="page"':''}><span class="num">${done?'✓':num}</span>${label}</button>`;
+  }).join('');
+  const a = document.querySelector('.pill.active'); if(a) a.scrollIntoView({block:'nearest', inline:'center'});
+}
+
+/* =========================================================
+   PAGINA'S
+   ========================================================= */
+function render(){
+  const p = PAGES[S.cur];
+  const m = $('#main');
+  if(p==='start') m.innerHTML = renderStart();
+  else if(p==='report') m.innerHTML = renderReport();
+  else m.innerHTML = renderStation(S.cur-1);
+  renderChrome();
+}
+function goTo(i){ S.cur = Math.max(0, Math.min(PAGES.length-1, i)); SEL=null; save(); render(); document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0,0); document.documentElement.style.scrollBehavior=''; $('#main').focus({preventScroll:true}); }
+
+function renderStart(){
+  const route = STATIONS.map((s,si)=>{ const sc=stationScore(si); const done=sc.done===sc.tot; return `<button class="routecard ${done?'done':''}" data-act="go" data-to="${si+1}"><span class="n">${s.isExit?'FINALE':'STATION '+(si+1)} ${done?'· ✓':''}</span><b>${s.title}</b><span class="min">± ${s.min} min · ${sc.tot} ${sc.tot===1?'opdracht':'opdrachten'}</span></button>`; }).join('');
+  return `
+  <section class="hero start-hero">
+    <div class="msg"><div class="avatar">${ART.bubbel}</div>
+      <div class="bubble"><span class="kicker">Welkom</span>
+        <h2>Tussen de regels</h2>
+        <p>Hoi! Ik ben <b>Bubbel</b>, je taalcoach. Wist je dat mensen bijna nooit <i>precies</i> zeggen wat ze bedoelen? In dit traject leer je lezen wat er tússen de regels staat <span class="typing"><i></i><i></i><i></i></span></p>
+      </div></div>
+    <div class="hero-art">${ART.start}</div>
+  </section>
+  <div class="grid2">
+    <section class="card">
+      <h3>Na dit traject kan je …</h3>
+      <ul class="doellijst">
+        <li>uitleggen hoe de context bepaalt wat een uitspraak betekent;</li>
+        <li>vooronderstellingen in een boodschap ontdekken;</li>
+        <li>de vier gespreksregels (maximes) herkennen en toepassen;</li>
+        <li>beleefd formuleren, aangepast aan je gesprekspartner;</li>
+        <li>de verborgen bedoeling achter een uitspraak lezen;</li>
+        <li>taalhandelingen en hun functie herkennen en zelf gebruiken.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h3>Wie ben jij?</h3>
+      <p class="ex-prompt" style="margin-top:0">Je naam en klas komen op je verslag (PDF).</p>
+      <div class="form-row">
+        <div class="field" style="margin:0"><label for="f-name">Naam</label><input id="f-name" class="txt" data-act="field" data-k="name" value="${esc(S.name)}" autocomplete="name"></div>
+        <div class="field" style="margin:0"><label for="f-klas">Klas</label><input id="f-klas" class="txt" data-act="field" data-k="klas" value="${esc(S.klas)}"></div>
+      </div>
+      <h3 style="margin-top:1rem">Zo werkt het</h3>
+      <p style="margin:0;font-size:.95rem">Je doorloopt 9 stations en een exit ticket (± 2 lesuren). De voortgangsbalk bovenaan toont hoe ver je staat, het 🏆 <b>scorebord</b> toont je punten. Je antwoorden worden automatisch bewaard in deze browser. Op het einde exporteer je alles als <b>PDF</b>.</p>
+    </section>
+  </div>
+  <section class="card soft"><h3>Jouw route</h3><div class="route">${route}</div></section>
+  <div class="pager"><span></span><button class="btn coral" data-act="go" data-to="1">Start met station 1 →</button></div>`;
+}
+
+function renderStation(si){
+  const stn = STATIONS[si];
+  let html = `<section class="hero">
+    <div class="msg"><div class="avatar">${ART.bubbel}</div>
+      <div class="bubble"><span class="kicker">${stn.isExit?'Finale':'Station '+(si+1)} · ± ${stn.min} min</span>
+        <h2>${stn.title}</h2><p style="margin-bottom:0">${stn.intro}</p>
+        <div class="goal"><span>🎯</span><span><b>Doel:</b> ${stn.goal}</span></div>
+      </div></div>
+    <div class="hero-art">${ART[stn.art]}</div>
+  </section>`;
+  stn.blocks.forEach(b=>{ html += renderBlock(b); });
+  const prevLabel = si===0 ? '← Start' : '← Vorige';
+  const nextLabel = si===STATIONS.length-1 ? 'Naar mijn verslag →' : 'Volgend station →';
+  html += `<div class="pager"><button class="btn ghost" data-act="go" data-to="${S.cur-1}">${prevLabel}</button><button class="btn coral" data-act="go" data-to="${S.cur+1}">${nextLabel}</button></div>`;
+  return html;
+}
+
+function renderBlock(b){
+  switch(b.kind){
+    case 'html': return b.html;
+    case 'theory': return `<section class="theory t-${b.tone||'sky'}"><span class="tab">${b.tab||'Theorie'}</span>${b.html}</section>`;
+    case 'flip': return `<section class="card"><div class="ex-head"><span class="ex-label">Ontdek</span><span class="ex-type">Flipkaarten</span></div><h3>${b.title}</h3><p class="ex-prompt">${b.prompt}</p>
+      <div class="flipgrid">${b.cards.map(c=>`<button class="flip" data-act="flip" aria-label="Kaart omdraaien"><div class="flip-inner"><div class="flip-face flip-front"><small>Context</small><b>${c.front}</b><span class="flip-hint">↻ tik om te draaien</span></div><div class="flip-face flip-back"><small>Bedoeling</small><span>${c.back}</span><span class="flip-hint">↻</span></div></div></button>`).join('')}</div></section>`;
+    case 'flash': return `<section class="card"><div class="ex-head"><span class="ex-label">Oefen</span><span class="ex-type">Flitskaarten</span></div><h3>${b.title}</h3><p class="ex-prompt">${b.prompt}</p>
+      <div class="flipgrid five">${b.cards.map((c,i)=>`<button class="flip" data-act="flip" aria-label="Kaart omdraaien" style="min-height:150px"><div class="flip-inner" style="min-height:150px"><div class="flip-face flip-front" style="background:${['var(--sky-l)','var(--sun-l)','var(--coral-l)','var(--plum-l)','var(--mint-l)'][i%5]}"><small>Begrip</small><b>${c.front}</b><span class="flip-hint">↻</span></div><div class="flip-face flip-back"><small>Betekenis</small><span style="font-size:.9rem">${c.back}</span><span class="flip-hint">↻</span></div></div></button>`).join('')}</div></section>`;
+    case 'ex': return exCard(b.ex);
+    case 'exitResult': return renderExitResult();
+  }
+  return '';
+}
+
+/* =========================================================
+   OEFENINGEN
+   ========================================================= */
+function exCard(ex){
+  const x = st(ex.id); const max = maxOf(ex);
+  let body='', actions='';
+  switch(ex.type){
+    case 'mc': body = bodyMC(ex,x); break;
+    case 'sort': body = bodySort(ex,x); break;
+    case 'select': body = bodySelect(ex,x); break;
+    case 'gap': body = bodyGap(ex,x); break;
+    case 'rank': body = bodyRank(ex,x); break;
+    case 'open': body = bodyOpen(ex,x); break;
+  }
+  if(ex.type==='open'){
+    if(!x.revealed) actions = `<button class="btn" data-act="reveal" data-ex="${ex.id}">Toon modelantwoord</button><span class="hint">Schrijf eerst je eigen antwoord. Daarna vergelijk je met het model en geef je jezelf punten.</span>`;
+    else if(!x.done) actions = `<span class="hint">👉 Vergelijk je antwoord met het model en beoordeel jezelf bij elke vraag.</span>`;
+    else actions = `<span class="hint">✔︎ Afgewerkt. Je antwoorden staan in je verslag.</span><button class="btn ghost small" data-act="retry" data-ex="${ex.id}">Opnieuw</button>`;
+  } else {
+    if(!x.done) actions = `<button class="btn" data-act="check" data-ex="${ex.id}">Controleer</button>`;
+    else actions = `<button class="btn ghost small" data-act="retry" data-ex="${ex.id}">↺ Probeer opnieuw</button>${ex.feedback?`<span class="hint">💡 ${ex.feedback}</span>`:''}`;
+  }
+  const scoreTxt = x.done ? `${fmt(x.score)} / ${max}` : `${max} pt`;
+  return `<section class="card ex" id="ex-${ex.id}">
+    <div class="ex-head"><span class="ex-label">${LABEL[ex.id]}</span><span class="ex-type">${TYPE_LABEL[ex.type]}</span><span class="ex-score ${x.done?'ok':''}">${scoreTxt}</span></div>
+    <h3>${ex.title}</h3><p class="ex-prompt">${ex.prompt}</p>
+    ${body}
+    <div class="ex-msg" role="status"></div>
+    <div class="ex-actions">${actions}</div>
+  </section>`;
+}
+function rerenderEx(id){ const el=document.getElementById('ex-'+id); if(el) el.outerHTML = exCard(EX[id]); if(EX[id].id==='exit'){ const r=document.getElementById('exitResult'); if(r) r.outerHTML = renderExitResult(); } renderChrome(); }
+function exMsg(id,m){ const el=document.querySelector('#ex-'+id+' .ex-msg'); if(el){ el.textContent=m; } }
+
+/* MC */
+function bodyMC(ex,x){
+  const a = x.a||{};
+  return ex.questions.map((q,i)=>{
+    const ok = x.done && a[i]===q.correct;
+    return `<div class="q"><p class="q-text">${i+1}. ${q.q}</p><div class="opts" role="radiogroup">${q.options.map((o,j)=>{
+      let c='opt'; if(a[i]===j) c+=' picked';
+      if(x.done){ if(j===q.correct) c+=' right'; else if(a[i]===j) c+=' wrong'; }
+      return `<button class="${c}" role="radio" aria-checked="${a[i]===j}" data-act="mc" data-ex="${ex.id}" data-q="${i}" data-o="${j}" ${x.done?'disabled':''}><span class="opt-letter">${'ABCDE'[j]}</span><span>${o}</span></button>`;
+    }).join('')}</div>${x.done && q.why ? `<p class="why">${ok?'✅':'❌'} ${q.why}</p>`:''}</div>`;
+  }).join('');
+}
+
+/* SORT */
+function bodySort(ex,x){
+  if(!x.order) x.order = shuffle(ex.items.map(i=>i.id));
+  const place = x.place||{};
+  const chip = id => { const it=ex.items.find(i=>i.id===id); let c='chip'; let extra='';
+    if(x.done){ const ok=place[id]===it.bin; c+= ok?' ok':' bad'; if(!ok){ const b=ex.bins.find(b=>b.id===it.bin); extra=`<small>→ hoort bij: ${strip(b.label)}</small>`; } }
+    else if(SEL && SEL.ex===ex.id && SEL.item===id) c+=' sel';
+    return x.done ? `<div class="${c}">${it.text}${extra}</div>` : `<button class="${c}" draggable="true" data-act="chip" data-ex="${ex.id}" data-item="${id}">${it.text}</button>`; };
+  const pool = x.order.filter(id=>!place[id]);
+  return `<p class="hint">👆 Tik op een kaartje en daarna op het juiste vak – of sleep het. Tik op een geplaatst kaartje om het te verplaatsen.</p>
+   ${x.done?'':`<div class="pool" data-act="bin" data-ex="${ex.id}" data-bin=""><div class="pool-title">Nog te sorteren (${pool.length})</div><div class="chips">${pool.length?pool.map(chip).join(''):'<span class="hint">Alles is gesorteerd. Klik op ‘Controleer’.</span>'}</div></div>`}
+   <div class="bins">${ex.bins.map(b=>`<div class="bin b-${b.color}" ${x.done?'':`data-act="bin" data-ex="${ex.id}" data-bin="${b.id}"`}><div class="bin-head">${b.label}</div><div class="bin-body">${x.order.filter(id=>place[id]===b.id).map(chip).join('')}</div></div>`).join('')}</div>`;
+}
+
+/* SELECT */
+function bodySelect(ex,x){
+  if(!x.opts) x.opts = shuffle(ex.rows.map(r=>r.correct));
+  const a = x.a||{};
+  return `<table class="seltable"><tbody>${ex.rows.map((r,i)=>{
+    const ok = a[i]===r.correct; const cls = x.done ? (ok?'ok':'bad') : '';
+    const left = r.right ? `${r.left} <span class="arrow">→</span> ${r.right}` : r.left;
+    return `<tr class="${cls}"><td>${left}</td><td>${x.done
+      ? `<b>${esc(a[i]||'—')}</b> ${ok?'✅':'❌'}${ok?'':`<span class="fix">Juist: ${esc(r.correct)}</span>`}`
+      : `<select data-act="sel" data-ex="${ex.id}" data-i="${i}" aria-label="Kies voor rij ${i+1}"><option value="">${ex.optLabel||'Kies het middel …'}</option>${x.opts.map(o=>`<option ${a[i]===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`}</td></tr>`;
+  }).join('')}</tbody></table>`;
+}
+
+/* GAP */
+function bodyGap(ex,x){
+  const a = x.a||{};
+  const txt = ex.text.replace(/\{\{(\d+)\}\}/g,(m,n)=>{ n=+n; const val=a[n]||''; const w = Math.max(...ex.answers[n].map(s=>s.length), 8)+2;
+    if(x.done){ const ok = ex.answers[n].map(norm).includes(norm(val)); return `<input class="gap ${ok?'ok':'bad'}" value="${esc(val)}" readonly style="width:${w}ch" aria-label="invulvak ${n+1}">${ok?'':`<span class="gapfix">(${esc(ex.answers[n][0])})</span>`}`; }
+    return `<input class="gap" data-act="gap" data-ex="${ex.id}" data-i="${n}" value="${esc(val)}" style="width:${w}ch" aria-label="invulvak ${n+1}" autocomplete="off" spellcheck="false">`; });
+  return `${x.done?'':`<div class="bank" aria-label="Woordenbank">${ex.bank.map(w=>`<button data-act="bank" data-ex="${ex.id}" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>`}<p class="gaptext">${txt}</p>`;
+}
+
+/* RANK */
+function bodyRank(ex,x){
+  if(!x.order){ let o; do{ o=shuffle(ex.items.map((_,i)=>i)); }while(o.every((v,i)=>v===i)); x.order=o; }
+  const cols = ['#ff6b5b','#ff8f5b','#ffc93c','#8fd16b','#2fbf8f'];
+  return `<div class="rank-scale"><span>▲ BOT</span></div><ol class="ranklist">${x.order.map((v,i)=>{
+    const ok = x.done && v===i; const cls = x.done ? (ok?'ok':'bad') : '';
+    return `<li class="${cls}"><span class="pos" style="background:${cols[i]}">${i+1}</span><span class="t">${ex.items[v]}${x.done&&!ok?` <small>(juiste plaats: ${v+1})</small>`:''}</span>${x.done?'':`<span class="mv"><button data-act="rk" data-ex="${ex.id}" data-i="${i}" data-d="-1" ${i===0?'disabled':''} aria-label="Omhoog">↑</button><button data-act="rk" data-ex="${ex.id}" data-i="${i}" data-d="1" ${i===x.order.length-1?'disabled':''} aria-label="Omlaag">↓</button></span>`}</li>`;
+  }).join('')}</ol><div class="rank-scale"><span></span><span>▼ BELEEFD</span></div>`;
+}
+
+/* OPEN */
+function bodyOpen(ex,x){
+  const t = x.t||{}; const self = x.self||{};
+  return ex.fields.map((f,i)=>`<div class="field"><label for="ta-${ex.id}-${i}">${f.label}</label>
+    <textarea id="ta-${ex.id}-${i}" data-act="open" data-ex="${ex.id}" data-f="${i}" ${x.revealed?'readonly':''} placeholder="Typ hier je antwoord …">${esc(t[i]||'')}</textarea>
+    ${x.revealed?`<div class="model"><b>Modelantwoord</b>${f.model}</div>
+    <div class="selfscore">Mijn antwoord is: ${[[1,'✅ gelukt'],[0.5,'➗ deels'],[0,'❌ nog niet']].map(([v,l])=>`<button class="${self[i]===v?'on':''}" data-act="self" data-ex="${ex.id}" data-f="${i}" data-v="${v}" ${x.done?'disabled':''}>${l}</button>`).join('')}</div>`:''}
+  </div>`).join('');
+}
+
+/* ACTIES */
+function check(id){
+  const ex=EX[id], x=st(id); let score=0;
+  if(ex.type==='mc'){ const a=x.a||{}; if(Object.keys(a).length<ex.questions.length) return exMsg(id,'Beantwoord eerst alle vragen.'); ex.questions.forEach((q,i)=>{ if(a[i]===q.correct) score++; }); }
+  if(ex.type==='sort'){ const p=x.place||{}; if(Object.keys(p).length<ex.items.length) return exMsg(id,'Sorteer eerst alle kaartjes.'); ex.items.forEach(it=>{ if(p[it.id]===it.bin) score++; }); }
+  if(ex.type==='select'){ const a=x.a||{}; if(ex.rows.some((r,i)=>!a[i])) return exMsg(id,'Maak eerst bij elke rij een keuze.'); ex.rows.forEach((r,i)=>{ if(a[i]===r.correct) score++; }); }
+  if(ex.type==='gap'){ const a=x.a||{}; if(ex.answers.some((_,i)=>!norm(a[i]))) return exMsg(id,'Vul eerst alle vakjes in.'); ex.answers.forEach((ans,i)=>{ if(ans.map(norm).includes(norm(a[i]))) score++; }); }
+  if(ex.type==='rank'){ x.order.forEach((v,i)=>{ if(v===i) score++; }); }
+  x.done=true; x.score=score; SEL=null; save(); rerenderEx(id);
+  const max=maxOf(ex); toast(score===max ? '🎉 Foutloos! '+score+'/'+max : 'Score: '+score+'/'+max+' – bekijk de feedback');
+}
+function retry(id){ delete S.ex[id]; SEL=null; save(); rerenderEx(id); }
+
+/* =========================================================
+   EXIT-RESULTAAT
+   ========================================================= */
+function renderExitResult(){
+  const x = S.ex['exit'];
+  if(!x || !x.done) return `<div id="exitResult"></div>`;
+  const ex = EX['exit']; const per={};
+  ex.questions.forEach((q,i)=>{ per[q.tag]=per[q.tag]||{ok:0,n:0}; per[q.tag].n++; if(x.a[i]===q.correct) per[q.tag].ok++; });
+  const max = maxOf(ex); const pct = x.score/max;
+  const msg = pct===1 ? 'Topprestatie! Je beheerst de kern volledig.' : pct>=.75 ? 'Sterk gedaan! Je begrijpt de kern goed. Werk nog even de rode puntjes bij.' : pct>=.5 ? 'Je bent goed op weg. Herhaal de stations die hieronder rood kleuren.' : 'Nog niet helemaal mee. Neem de theorie van de rode stations opnieuw door en vraag gerust hulp.';
+  return `<section class="result" id="exitResult"><div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap"><div class="big">${x.score}/${max}</div><div><b>Jouw exit ticket</b><br>${msg}</div></div>
+    <div class="conceptlist">${Object.entries(per).map(([k,v])=>{ const ok=v.ok===v.n; return `<div class="concept"><span>${TAGS[k].label}</span><span class="st ${ok?'ok':'bad'}">${v.ok}/${v.n} ${ok?'✓ in orde':`→ herhaal <button class="linkbtn" data-act="go" data-to="${TAGS[k].st}">station ${TAGS[k].st}</button>`}</span></div>`; }).join('')}</div>
+    <div class="ex-actions no-print"><button class="btn coral" data-act="go" data-to="${PAGES.length-1}">Bekijk mijn verslag →</button><button class="btn mint" data-act="export">⬇ Exporteer als PDF</button></div></section>`;
+}
+
+/* =========================================================
+   VERSLAG / PDF
+   ========================================================= */
+function repEx(ex){
+  const x = S.ex[ex.id]; const max=maxOf(ex);
+  let h = `<div class="rep-ex"><h4><span>${LABEL[ex.id]} · ${ex.title}</span><span>${x&&x.done?fmt(x.score)+' / '+max:'<span class="badc">niet afgewerkt</span>'}</span></h4>`;
+  if(!x || !x.done){ return h + `<div class="rep-item" style="color:var(--muted)">Deze opdracht is nog niet (volledig) gemaakt.</div></div>`; }
+  const mark = ok => ok ? '<span class="okc">✓</span>' : '<span class="badc">✗</span>';
+  if(ex.type==='mc') ex.questions.forEach((q,i)=>{ const ok=x.a[i]===q.correct; h+=`<div class="rep-item">${mark(ok)} <b>${i+1}.</b> ${strip(q.q)}<br>Jouw antwoord: ${esc(strip(q.options[x.a[i]]||'—'))}${ok?'':` · <i>juist: ${esc(strip(q.options[q.correct]))}</i>`}</div>`; });
+  if(ex.type==='sort') ex.items.forEach(it=>{ const ok=x.place[it.id]===it.bin; const yb=ex.bins.find(b=>b.id===x.place[it.id]); const cb=ex.bins.find(b=>b.id===it.bin); h+=`<div class="rep-item">${mark(ok)} ${esc(strip(it.text))} → ${esc(strip(yb?yb.label:'—'))}${ok?'':` · <i>juist: ${esc(strip(cb.label))}</i>`}</div>`; });
+  if(ex.type==='select') ex.rows.forEach((r,i)=>{ const ok=x.a[i]===r.correct; h+=`<div class="rep-item">${mark(ok)} ${esc(strip(r.left))}${r.right?' → '+esc(strip(r.right)):''}<br>Jouw keuze: ${esc(x.a[i]||'—')}${ok?'':` · <i>juist: ${esc(r.correct)}</i>`}</div>`; });
+  if(ex.type==='gap') ex.answers.forEach((ans,i)=>{ const ok=ans.map(norm).includes(norm(x.a[i])); h+=`<div class="rep-item">${mark(ok)} Vakje ${i+1}: ${esc(x.a[i]||'—')}${ok?'':` · <i>juist: ${esc(ans[0])}</i>`}</div>`; });
+  if(ex.type==='rank') x.order.forEach((v,i)=>{ const ok=v===i; h+=`<div class="rep-item">${mark(ok)} Plaats ${i+1}: ${esc(strip(ex.items[v]))}${ok?'':` · <i>juiste plaats: ${v+1}</i>`}</div>`; });
+  if(ex.type==='open') ex.fields.forEach((f,i)=>{ const v=x.self[i]; h+=`<div class="rep-item"><b>${esc(strip(f.label))}</b><div class="ans">Jouw antwoord: ${esc((x.t&&x.t[i])||'—')}</div><div style="color:#178a64">Model: ${esc(strip(f.model))}</div>Zelfevaluatie: ${v===1?'✅ gelukt':v===0.5?'➗ deels':'❌ nog niet'}</div>`; });
+  return h+'</div>';
+}
+function renderReport(){
+  const t=totals(); const d=new Date().toLocaleDateString('nl-BE',{day:'numeric',month:'long',year:'numeric'});
+  const rows = STATIONS.map((s,si)=>{ const sc=stationScore(si); return `<tr><td>${s.isExit?'Exit ticket':(si+1)+'. '+s.title}</td><td class="r">${sc.done}/${sc.tot}</td><td class="r">${fmt(sc.s)} / ${sc.m}</td></tr>`; }).join('');
+  const ex = S.ex['exit'];
+  return `<section class="card">
+    <div class="report-head"><div><span class="kicker" style="display:inline-block;font-family:var(--font-display);font-weight:800;font-size:.8rem;background:var(--sun);border:1.5px solid var(--ink);border-radius:99px;padding:.1rem .6rem">VERSLAG</span>
+      <h2 style="margin-top:.4rem">Tussen de regels – taal in context</h2>
+      <p style="margin:0"><b>Naam:</b> ${esc(S.name)||'<i>(niet ingevuld)</i>'} &nbsp; <b>Klas:</b> ${esc(S.klas)||'<i>(niet ingevuld)</i>'} &nbsp; <b>Datum:</b> ${d}</p></div>
+      <div class="total-box" style="min-width:180px;margin:0"><div>Totaalscore</div><div class="big">${fmt(t.s)}/${t.m}</div><div>${t.done}/${t.tot} opdrachten · ${Math.round(t.s/t.m*100)}%</div></div></div>
+    ${(!S.name)?`<p class="no-print ex-msg" style="display:block">Tip: vul je naam en klas in op de <button class="linkbtn" data-act="go" data-to="0">startpagina</button> voor je exporteert.</p>`:''}
+    <table class="summary-table"><thead><tr><th>Station</th><th>Afgewerkt</th><th>Score</th></tr></thead><tbody>${rows}</tbody></table>
+    ${ex&&ex.done?`<p style="margin:.4rem 0 0"><b>Exit ticket:</b> ${ex.score}/${maxOf(EX.exit)}</p>`:''}
+    <div class="ex-actions no-print"><button class="btn mint" data-act="export">⬇ Exporteer als PDF</button><span class="hint">Kies in het afdrukvenster ‘Opslaan als PDF’ als bestemming.</span></div>
+  </section>
+  ${STATIONS.map((s,si)=>`<h3 class="rep-station">${s.isExit?'Exit ticket':'Station '+(si+1)+' · '+s.title}</h3>${s.blocks.filter(b=>b.kind==='ex').map(b=>repEx(b.ex)).join('')}`).join('')}
+  <p class="print-only" style="font-size:9pt;color:#6b7790;margin-top:1rem">Verslag gegenereerd met de webapp ‘Tussen de regels’.</p>
+  <div class="pager no-print"><button class="btn ghost" data-act="go" data-to="${PAGES.length-2}">← Exit ticket</button><button class="btn" data-act="go" data-to="0">Naar start</button></div>`;
+}
+function exportPDF(){
+  closeAll();
+  if(PAGES[S.cur]!=='report'){ goTo(PAGES.length-1); setTimeout(()=>window.print(), 350); }
+  else window.print();
+}
+
+/* =========================================================
+   SCOREBORD & LEERKRACHT
+   ========================================================= */
+function openDrawer(){
+  const t=totals();
+  $('#drawer').innerHTML = `<div class="drawer-head"><h3 style="margin:0">🏆 Scorebord</h3><button class="closebtn" data-act="closeall" aria-label="Sluiten">×</button></div>
+    <div class="total-box"><div>Totaal</div><div class="big">${fmt(t.s)} / ${t.m}</div><div>${t.done} van ${t.tot} opdrachten afgewerkt</div></div>
+    ${STATIONS.map((s,si)=>{ const sc=stationScore(si); const pct = sc.m? Math.round(sc.s/sc.m*100):0; return `<div class="scorerow" data-act="go" data-to="${si+1}" role="button" tabindex="0"><div class="top"><span>${s.isExit?'🎟 Exit ticket':(si+1)+'. '+s.title}</span><span>${fmt(sc.s)}/${sc.m}</span></div><div class="meter"><span style="width:${sc.done?pct:0}%;background:${pct>=75?'var(--mint)':pct>=50?'var(--sun)':'var(--coral)'}"></span></div><div style="font-size:.8rem;color:var(--muted);margin-top:.2rem">${sc.done}/${sc.tot} opdrachten afgewerkt</div></div>`; }).join('')}
+    <button class="btn mint" style="width:100%;justify-content:center;margin-top:.6rem" data-act="export">⬇ Exporteer als PDF</button>`;
+  $('#drawer').classList.add('show'); $('#overlay').classList.add('show');
+}
+function openTeacher(){
+  const L=[
+    ['LPD 11','Taal, taalgebruik en taalsysteem – inzicht in taalgebruik (communicatiemodel, register, beleefdheidsconventies, humor)','Kern van het traject: alle stations (context, vooronderstellingen, maximes, beleefdheid, verborgen bedoeling, taalhandelingen).'],
+    ['LPD 6','Doelgericht deelnemen aan mondelinge en schriftelijke interactie','St. 3 (ideaal antwoord), st. 4 (beleefd herschrijven voor mentor/reiziger), st. 6 (klantinteractie ijssalon).'],
+    ['LPD 4','Doelgericht spreken en schrijven (minimumvereisten)','St. 4.3 en 6.3: korte doelgerichte formuleringen in een gepast register (u-vorm, formele klacht).'],
+    ['LPD 1','Onderwerp, hoofdgedachte en hoofdpunten bepalen','St. 7: leestest bij de column (hoofdgedachte, hoofdpunten).'],
+    ['LPD 2','Relevante informatie selecteren en kritisch omgaan met bronnen','St. 8: webspeurtocht met gerichte zoekvragen en een vraag over betrouwbaarheid.'],
+    ['LPD 10','Effect van taaluitingen en taalvariëteiten op identiteit en sociale omgang','St. 2 en 7: common ground in interculturele gesprekken; st. 4: u/je/ge-gij (Standaardnederlands vs. omgangstaal).'],
+    ['LPD 12','Inzicht in het taalsysteem','St. 4: modale werkwoorden, verkleinwoord, zinstype, intonatie als beleefdheidsmiddelen.'],
+    ['LPD 13','Woordenschat inzetten (incl. vaktaal)','St. 9: flitskaarten, koppeling en invuloefening met vakbegrippen; st. 7 vraag 8.'],
+    ['LPD 14','Doelgericht strategieën inzetten (transversaal)','Context gebruiken om bedoeling af te leiden (st. 1, 5), zoek- en leesstrategieën (st. 7, 8), zelfevaluatie met modelantwoorden.']
+  ];
+  $('#modal').innerHTML = `<div class="modal-box"><div class="drawer-head"><h3 style="margin:0">Voor de leerkracht · leerplankoppeling III-Ned-da</h3><button class="closebtn" data-act="closeall" aria-label="Sluiten">×</button></div>
+    <p style="font-size:.92rem">Koppeling met het leerplan Nederlands III-Ned-da (Katholiek Onderwijs Vlaanderen, D/2024/13.758/276).</p>
+    <table class="lpdtable"><thead><tr><th>LPD</th><th>Leerplandoel</th><th>Waar in de webapp</th></tr></thead><tbody>${L.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
+    <h4 style="margin-top:1rem">Niet gedekt in dit traject</h4>
+    <p style="font-size:.92rem;margin-top:0"><b>LPD 3</b> (samenvatten), <b>LPD 5</b> (creatief taalgebruik), <b>LPD 7+</b> (zelf argumenteren – persuasieve taalhandelingen worden enkel herkend), <b>LPD 8</b> en <b>LPD 9</b> (literatuur).</p>
+    <h4>Timing (± 2 lesuren)</h4>
+    <p style="font-size:.92rem;margin-top:0"><b>Lesuur 1:</b> start, stations 1–4 (± 55 min). <b>Lesuur 2:</b> stations 5–7, 9 en exit ticket (± 60 min). De webspeurtocht (station 8) kan ook als huistaak.</p>
+    <h4>Praktisch</h4>
+    <ul style="font-size:.92rem;margin-top:0"><li>Gesloten oefeningen worden automatisch verbeterd; schrijfopdrachten scoren leerlingen zelf na vergelijking met een modelantwoord (1 – ½ – 0).</li><li>Antwoorden worden bewaard in de browser (localStorage) van het toestel. Op een gedeeld toestel: laat leerlingen op het einde ‘Alles wissen’ kiezen.</li><li>De PDF-export loopt via het afdrukvenster van de browser (‘Opslaan als PDF’). Laat leerlingen het verslag indienen via jullie leerplatform.</li></ul>
+  </div>`;
+  $('#modal').classList.add('show');
+}
+function closeAll(){ $('#drawer').classList.remove('show'); $('#overlay').classList.remove('show'); $('#modal').classList.remove('show'); }
+
+/* =========================================================
+   EVENTS
+   ========================================================= */
+document.addEventListener('click', e=>{
+  const el = e.target.closest('[data-act]'); if(!el) return;
+  const act = el.dataset.act, id = el.dataset.ex;
+  switch(act){
+    case 'go': closeAll(); goTo(+el.dataset.to); break;
+    case 'drawer': openDrawer(); break;
+    case 'teacher': openTeacher(); break;
+    case 'closeall': if(e.target===el || el.classList.contains('closebtn')) closeAll(); break;
+    case 'export': exportPDF(); break;
+    case 'reset': if(confirm('Wil je echt al je antwoorden wissen? Dit kan je niet ongedaan maken.')){ try{localStorage.removeItem(KEY);}catch(_){} S={name:'',klas:'',cur:0,ex:{}}; render(); toast('Alles gewist.'); } break;
+    case 'flip': el.classList.toggle('flipped'); break;
+    case 'mc': { const x=st(id); if(x.done) return; x.a=x.a||{}; x.a[+el.dataset.q]=+el.dataset.o; save(); rerenderEx(id); break; }
+    case 'chip': { const x=st(id); if(x.done) return; const item=el.dataset.item;
+      const host = el.parentElement && el.parentElement.closest('[data-act="bin"]');
+      if(SEL && SEL.ex===id && SEL.item!==item && host && (host.dataset.bin || (x.place && x.place[SEL.item]))){ x.place=x.place||{}; if(host.dataset.bin) x.place[SEL.item]=host.dataset.bin; else delete x.place[SEL.item]; SEL=null; save(); rerenderEx(id); break; }
+      SEL = (SEL&&SEL.ex===id&&SEL.item===item) ? null : {ex:id,item}; rerenderEx(id); e.stopPropagation(); break; }
+    case 'bin': { const x=st(id); if(x.done || !SEL || SEL.ex!==id) return; x.place=x.place||{}; const b=el.dataset.bin; if(b) x.place[SEL.item]=b; else delete x.place[SEL.item]; SEL=null; save(); rerenderEx(id); break; }
+    case 'check': check(id); break;
+    case 'retry': retry(id); break;
+    case 'rk': { const x=st(id); const i=+el.dataset.i, d=+el.dataset.d, j=i+d; if(j<0||j>=x.order.length) return; [x.order[i],x.order[j]]=[x.order[j],x.order[i]]; save(); rerenderEx(id); break; }
+    case 'bank': { const sel = lastGap && lastGap.dataset.ex===id && document.body.contains(lastGap) ? lastGap : [...document.querySelectorAll(`#ex-${id} .gap[data-act="gap"]`)].find(g=>!g.value); if(!sel){ exMsg(id,'Klik eerst in een vakje.'); return; } sel.value = el.dataset.w; const x=st(id); x.a=x.a||{}; x.a[+sel.dataset.i]=sel.value; save(); const next=[...document.querySelectorAll(`#ex-${id} .gap[data-act="gap"]`)].find(g=>!g.value); if(next){ next.focus(); lastGap=next; } exMsg(id,''); break; }
+    case 'reveal': { const ex=EX[id], x=st(id); const t=x.t||{}; if(ex.fields.some((f,i)=>!t[i] || t[i].trim().length<3)) return exMsg(id,'Schrijf eerst bij elke vraag je eigen antwoord.'); x.revealed=true; x.self={}; save(); rerenderEx(id); break; }
+    case 'self': { const ex=EX[id], x=st(id); if(x.done) return; x.self[+el.dataset.f]=+el.dataset.v; if(ex.fields.every((_,i)=>x.self[i]!==undefined)){ x.done=true; x.score=ex.fields.reduce((s,_,i)=>s+x.self[i],0); toast('Opdracht afgewerkt ✓'); } save(); rerenderEx(id); break; }
+  }
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeAll(); if((e.key==='Enter'||e.key===' ') && e.target.classList.contains('scorerow')){ e.preventDefault(); e.target.click(); } });
+document.addEventListener('input', e=>{
+  const el=e.target; const act=el.dataset && el.dataset.act; if(!act) return;
+  if(act==='field'){ S[el.dataset.k]=el.value; save(); }
+  if(act==='open'){ const x=st(el.dataset.ex); x.t=x.t||{}; x.t[+el.dataset.f]=el.value; save(); }
+  if(act==='gap'){ const x=st(el.dataset.ex); x.a=x.a||{}; x.a[+el.dataset.i]=el.value; save(); }
+});
+document.addEventListener('focusin', e=>{ if(e.target.classList && e.target.classList.contains('gap') && e.target.dataset.act==='gap') lastGap=e.target; });
+document.addEventListener('change', e=>{ const el=e.target; if(el.dataset && el.dataset.act==='sel'){ const x=st(el.dataset.ex); x.a=x.a||{}; x.a[+el.dataset.i]=el.value; save(); } });
+/* slepen (desktop) */
+document.addEventListener('dragstart', e=>{ const c=e.target.closest && e.target.closest('.chip[data-item]'); if(!c) return; SEL={ex:c.dataset.ex,item:c.dataset.item}; e.dataTransfer.setData('text/plain', c.dataset.item); e.dataTransfer.effectAllowed='move'; });
+document.addEventListener('dragover', e=>{ const b=e.target.closest && e.target.closest('[data-act="bin"]'); if(b && SEL && b.dataset.ex===SEL.ex){ e.preventDefault(); b.classList.add('over'); } });
+document.addEventListener('dragleave', e=>{ const b=e.target.closest && e.target.closest('[data-act="bin"]'); if(b) b.classList.remove('over'); });
+document.addEventListener('drop', e=>{ const b=e.target.closest && e.target.closest('[data-act="bin"]'); if(!b || !SEL) return; e.preventDefault(); const id=b.dataset.ex; if(id!==SEL.ex) return; const x=st(id); if(x.done) return; x.place=x.place||{}; if(b.dataset.bin) x.place[SEL.item]=b.dataset.bin; else delete x.place[SEL.item]; SEL=null; save(); rerenderEx(id); });
+window.addEventListener('beforeprint', ()=>{ if(PAGES[S.cur]!=='report'){ S.cur=PAGES.length-1; render(); } });
+
+render();
+</script>
+</body>
+</html>

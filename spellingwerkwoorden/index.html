@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>'t Kofschip: werkwoordspelling</title>
+<meta name="description" content="Oefen de werkwoordspelling: regels, oefeningen en een exit ticket.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f2a43; --ink-2:#1d3f60; --sea:#e3eeeb; --grid:rgba(15,42,67,.055); --sail:#fff; --line:#a9c3bf; --mist:#f1f7f5;
+  --stam:#086f6b; --stam-bg:#cdece8; --uit:#b3420a; --uit-bg:#ffdcc4; --buoy:#ef6a1a; --sun:#ffc83d;
+  --ok:#176b3a; --ok-bg:#dcf2e3; --no:#a8122a; --no-bg:#fde1e5; --muted:#44596b;
+  --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);font-size:1.0625rem;line-height:1.6;color:var(--ink);background-color:var(--sea);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,5.2vw,3.1rem);font-weight:800}
+h2{font-size:clamp(1.35rem,3vw,1.7rem);font-weight:800;margin-top:2.6rem}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:.6rem 0}
+a{color:var(--ink);text-underline-offset:.18em}
+a:hover{color:var(--stam)}
+:focus-visible{outline:3px solid var(--buoy);outline-offset:2px;border-radius:6px}
+[tabindex="-1"]:focus-visible{outline:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
+.top-in{max-width:900px;margin:0 auto;padding:.55rem 1.1rem;display:flex;align-items:center;gap:.8rem}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:.5rem;color:#fff;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.15rem;margin-right:auto}
+.brand:hover{color:var(--sun)}
+.brand svg{width:30px;height:26px}
+.top nav{display:flex;gap:.35rem;align-items:center}
+.top nav a{color:#fff;text-decoration:none;padding:.3rem .7rem;border-radius:8px;font-weight:600;font-size:.95rem}
+.top nav a:hover,.top nav a[aria-current]{background:var(--ink-2);color:#fff}
+.pill{background:var(--sun);color:var(--ink);border-radius:999px;padding:.12rem .6rem;font-weight:700;font-size:.85rem;white-space:nowrap}
+
+main{max-width:900px;margin:0 auto;padding:1.6rem 1.1rem 4rem;outline:none}
+.lede{font-size:1.15rem;max-width:62ch}
+.crumb{margin-bottom:.9rem}
+.crumb a{font-weight:600;font-size:.95rem;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
+.crumb a::before{content:"";width:.5em;height:.5em;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg)}
+.crumb a:hover{text-decoration:underline}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:10px;padding:.6rem 1.15rem;font-weight:700;text-decoration:none;box-shadow:0 3px 0 var(--buoy);transition:transform .08s,box-shadow .08s}
+.btn:hover{color:#fff;background:var(--ink-2)}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--buoy)}
+.btn.quiet{background:var(--sail);color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.btn.quiet:hover{background:var(--mist);color:var(--ink)}
+.btnrow{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.1rem}
+.panel{background:var(--sail);border:1.5px solid var(--ink);border-radius:16px;padding:1.2rem 1.3rem}
+.panel + .panel{margin-top:1rem}
+
+/* werkwoordsvormen */
+.vf{font-family:var(--mono);font-weight:700;white-space:nowrap;display:inline-flex;border-radius:7px;overflow:hidden;vertical-align:baseline;line-height:1.35}
+.vf b{font-weight:700;padding:.02em .32em}
+.vf .st{background:var(--stam-bg);color:var(--stam)}
+.vf .ui{background:var(--uit-bg);color:var(--uit)}
+.vfs{display:flex;flex-wrap:wrap;gap:.45rem .9rem;align-items:baseline;margin:.6rem 0}
+.vfs .who{color:var(--muted);margin-right:.3rem}
+.legend{display:flex;gap:1rem;font-size:.92rem;color:var(--muted);margin:.4rem 0 0}
+.legend i{display:inline-block;width:.85em;height:.85em;border-radius:3px;margin-right:.35em;vertical-align:-.08em}
+.ex{font-style:italic}
+mark{background:var(--sun);color:var(--ink);padding:0 .15em;border-radius:3px}
+
+/* start */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:1.5rem;align-items:center}
+.hero h1{font-size:clamp(2.3rem,6.4vw,4rem)}
+.hero h1 span{display:block}
+.goals{padding-left:1.1rem;margin:.9rem 0 0;max-width:52ch}
+.goals li{margin:.25rem 0}
+.ship{width:100%;max-width:380px;justify-self:center}
+.ship .bob{animation:bob 5s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(5px) rotate(1.2deg)}}
+.note{background:var(--sun);border-radius:12px;padding:.7rem 1rem;margin-top:1.4rem;font-weight:600}
+.note a{font-weight:700}
+
+.route{list-style:none;margin:1.2rem 0 0;padding:0;position:relative}
+.route::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;border-left:3px dashed var(--ink);opacity:.45}
+.route li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:.9rem;align-items:stretch;margin:.55rem 0}
+.route .buoy{width:44px;height:44px;border-radius:50%;background:var(--sail);border:2.5px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;align-self:center;z-index:1}
+.route li.is-done .buoy{background:var(--stam);border-color:var(--stam);color:#fff}
+.route li.is-next .buoy{background:var(--buoy);border-color:var(--ink);color:#fff}
+.route a.stop{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1rem;background:var(--sail);border:1.5px solid var(--ink);border-radius:14px;padding:.7rem 1rem;text-decoration:none;color:var(--ink)}
+.route a.stop:hover{background:var(--mist);transform:translateX(3px)}
+.route .stop strong{font-family:var(--display);font-size:1.12rem;font-weight:800;flex:1 1 15rem}
+.route .stop span.d{flex:1 1 100%;color:var(--muted);font-size:.97rem}
+.tag{display:inline-block;font-size:.82rem;font-weight:700;border-radius:999px;padding:.1rem .6rem;background:var(--mist);border:1.5px solid var(--line);white-space:nowrap}
+.tag.done{background:var(--stam-bg);border-color:var(--stam);color:var(--stam)}
+.tag.adv{background:var(--uit-bg);border-color:var(--buoy);color:var(--uit)}
+.foot{margin-top:2.5rem;padding-top:1rem;border-top:1.5px solid var(--line);font-size:.95rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
+
+/* regelkaarten */
+.rule{background:var(--sail);border:1.5px solid var(--ink);border-radius:16px;padding:1.1rem 1.3rem;margin-top:1rem}
+.rule h3{font-size:1.25rem;font-weight:800}
+.rule ul,.rule ol{padding-left:1.2rem;margin:.5rem 0}
+.rule li{margin:.3rem 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.7rem 0}
+.pair > div{background:var(--mist);border-radius:10px;padding:.6rem .8rem}
+.pair small{display:block;color:var(--muted);font-size:.86rem}
+.tip{display:grid;grid-template-columns:58px 1fr;gap:.9rem;align-items:center;background:var(--sun);border-radius:14px;padding:.8rem 1rem;margin-top:1rem}
+.tip svg{width:58px;height:50px}
+.tip strong{font-family:var(--display)}
+.tip p{margin:.15rem 0 0}
+table{border-collapse:collapse;width:100%;margin:.7rem 0;font-size:.98rem}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-weight:800}
+.tw{overflow-x:auto}
+.src{display:inline-block;margin-top:1.2rem;font-weight:700}
+
+/* machines */
+.machine{background:var(--ink);color:#fff;border-radius:16px;padding:1.1rem 1.3rem;margin-top:1rem}
+.machine h3{color:#fff;font-size:1.25rem;font-weight:800}
+.machine p{color:#d6e4ee}
+.machine .out p{color:var(--ink)}
+.picks{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0}
+.picks button{background:transparent;border:1.5px solid #6f8ba3;color:#fff;border-radius:999px;padding:.2rem .75rem;font-family:var(--mono)}
+.picks button:hover{border-color:#fff}
+.picks button[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:var(--ink);font-weight:700}
+.machine .out{background:var(--sail);color:var(--ink);border-radius:12px;padding:.8rem 1rem}
+.machine table{margin:0}
+.machine td:first-child{color:var(--muted);width:42%}
+.flags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 .8rem}
+.flag{width:3rem;height:2.5rem;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.1rem;border-radius:5px 12px 12px 5px;background:var(--ink-2);border:1.5px solid #6f8ba3;color:#d6e4ee;transition:transform .2s,background .2s}
+.flag.on{background:var(--sun);border-color:var(--sun);color:var(--ink);transform:translateY(-5px) rotate(-4deg)}
+.splash{font-weight:700}
+
+/* quiz */
+.meter{height:10px;background:var(--sail);border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--stam);transition:width .3s}
+.count{color:var(--muted);font-weight:600;font-size:.95rem;margin:.6rem 0 .2rem}
+.quiz .q,.sortex .q{font-size:1.3rem;font-weight:600;line-height:1.4;margin:.2rem 0 1rem;max-width:60ch}
+.blank{display:inline-block;min-width:4.2em;border-bottom:3px solid var(--buoy);height:1.05em;vertical-align:baseline;margin:0 .1em}
+.opts{display:grid;gap:.55rem;max-width:560px}
+.opt{text-align:left;background:var(--sail);border:1.5px solid var(--ink);border-radius:12px;padding:.65rem 1rem;font-family:var(--mono);font-weight:700;font-size:1.05rem}
+.opt.long{font-family:var(--body);font-weight:600;font-size:1rem}
+.opt:hover:not(:disabled){background:var(--mist);transform:translateX(3px)}
+.opt:disabled{cursor:default;opacity:.62}
+.opt.is-right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);opacity:1}
+.opt.is-wrong{background:var(--no-bg);border-color:var(--no);color:var(--no);opacity:1}
+.opt.is-right::after{content:"  juist";font-family:var(--body);font-size:.85rem}
+.opt.is-wrong::after{content:"  jouw keuze";font-family:var(--body);font-size:.85rem}
+.fb{margin-top:1rem;min-height:1px}
+.verdict{border-radius:12px;padding:.7rem 1rem;margin:0 0 .9rem;max-width:62ch}
+.verdict.ok{background:var(--ok-bg);color:var(--ok)}
+.verdict.no{background:var(--no-bg);color:var(--no)}
+.verdict.hint{background:var(--uit-bg);color:var(--uit)}
+.pagelink{display:inline-block;margin:0 0 1rem;font-weight:700}
+
+/* invullen */
+.gaplist{list-style:none;margin:.4rem 0 0;padding:0;counter-reset:z}
+.gapitem{background:var(--sail);border:1.5px solid var(--ink);border-radius:14px;padding:.75rem 1rem;margin:.6rem 0;counter-increment:z}
+.sent{margin:0;line-height:2.25;font-size:1.08rem}
+.gapitem:not(.is-text) .sent::before{content:counter(z) ". ";font-family:var(--display);font-weight:800}
+.gap{white-space:nowrap}
+.gap input,.fixrow input,.sortex input{font-family:var(--mono);font-weight:700;font-size:1.02rem;color:var(--ink);background:var(--mist);border:0;border-bottom:3px solid var(--ink);border-radius:6px 6px 0 0;padding:.12rem .45rem;max-width:74vw}
+.gap input:focus,.fixrow input:focus,.sortex input:focus{background:#fff8dd;outline:none;border-bottom-color:var(--buoy)}
+.gap input.is-right{background:var(--ok-bg);border-bottom-color:var(--ok);color:var(--ok)}
+.gap input.is-wrong{background:var(--no-bg);border-bottom-color:var(--no);color:var(--no);text-decoration:line-through}
+.gap input.is-retry{background:var(--uit-bg);border-bottom-color:var(--buoy)}
+.inf{color:var(--muted);font-size:.9rem;margin-left:.3rem;white-space:normal}
+.gapfb{list-style:none;margin:0;padding:0}
+.gapfb li{border-radius:10px;padding:.4rem .7rem;margin:.4rem 0 0;font-size:.97rem}
+.gapfb li.ok{background:var(--ok-bg);color:var(--ok)}
+.gapfb li.no{background:var(--no-bg);color:var(--no)}
+.gapfb li.hint{background:var(--uit-bg);color:var(--uit)}
+.gapfb b,.verdict b{font-family:var(--mono)}
+.formmsg{font-weight:700;color:var(--no);min-height:1.4em;margin:.6rem 0}
+
+/* sorteren */
+.sortex .step{margin-top:1rem}
+.sortex .choice{display:flex;flex-wrap:wrap;gap:.6rem}
+.sortex .choice button{background:var(--sail);border:1.5px solid var(--ink);border-radius:12px;padding:.6rem 1rem;font-weight:700}
+.sortex .choice button:hover:not(:disabled){background:var(--mist)}
+.sortex .choice button.is-right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.sortex .choice button.is-wrong{background:var(--no-bg);border-color:var(--no);color:var(--no)}
+.fixrow{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.5rem 0}
+
+/* fouten zoeken */
+.errtext{background:var(--sail);border:1.5px solid var(--ink);border-radius:16px;padding:1.1rem 1.3rem;font-size:1.12rem;line-height:2.1}
+.errtext h3{margin-bottom:.4rem}
+.w{background:none;border:0;padding:.05em .14em;margin:0 -.14em;border-radius:5px;font:inherit;border-bottom:2px solid transparent}
+.w:hover:not(:disabled){background:#fff3c4;border-bottom-color:var(--sun)}
+.w.is-sel{background:var(--uit-bg);border-bottom-color:var(--buoy)}
+.w.is-fixed{background:var(--ok-bg);color:var(--ok);font-weight:700;cursor:default}
+.w.is-shown{background:var(--no-bg);color:var(--no);font-weight:700;cursor:default}
+.w.is-miss{animation:shake .3s}
+.w.is-tip{background:#fff3c4}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.errbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin:.9rem 0}
+.fixpanel{background:var(--mist);border:1.5px dashed var(--ink);border-radius:14px;padding:.8rem 1rem;margin-top:.8rem}
+
+/* koppelen */
+.mrows{list-style:none;margin:.6rem 0;padding:0}
+.mrows li{background:var(--sail);border:1.5px solid var(--ink);border-radius:14px;padding:.7rem 1rem;margin:.55rem 0;display:grid;gap:.5rem}
+.mrows li.is-locked{border-color:var(--ok);background:var(--ok-bg)}
+.msent{margin:0;font-size:1.06rem}
+.msent b{font-family:var(--mono);background:var(--sun);padding:0 .25em;border-radius:4px}
+.slot{justify-self:start;min-width:11rem;text-align:left;background:var(--mist);border:2px dashed var(--ink);border-radius:10px;padding:.4rem .8rem;color:var(--muted)}
+.slot.filled{background:var(--stam-bg);border-style:solid;border-color:var(--stam);color:var(--stam);font-weight:700}
+.slot.was-wrong{border-color:var(--no)}
+.slot:disabled{cursor:default;background:var(--sail);border-color:var(--ok);color:var(--ok)}
+.forms .slot.filled,.forms .chip,.forms .slot:disabled{font-family:var(--mono)}
+.pool{display:flex;flex-wrap:wrap;gap:.5rem;background:var(--ink);border-radius:14px;padding:.8rem;min-height:3.6rem;position:sticky;bottom:.6rem}
+.pool p{color:#d6e4ee;margin:0;align-self:center}
+.chip{background:var(--sail);border:2px solid var(--sail);border-radius:10px;padding:.35rem .8rem;font-weight:700;text-align:left}
+.chip[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);transform:translateY(-3px)}
+.mwhy{font-size:.95rem;color:var(--ok);margin:0}
+
+/* kompas */
+.trail{list-style:none;margin:1rem 0;padding:0}
+.trail li{display:flex;flex-wrap:wrap;gap:.3rem .7rem;padding:.35rem 0 .35rem 1.2rem;border-left:3px dashed var(--ink);margin-left:.5rem;color:var(--muted)}
+.trail li b{color:var(--ink)}
+.kq{background:var(--sail);border:1.5px solid var(--ink);border-radius:16px;padding:1.2rem 1.3rem}
+.kq h2{margin-top:0}
+.kq .help{color:var(--muted);max-width:60ch}
+.kres{background:var(--ink);color:#fff;border-radius:16px;padding:1.2rem 1.3rem}
+.kres h2{margin-top:0;color:var(--sun)}
+.kres p{max-width:60ch}
+.kres .btn{box-shadow:0 3px 0 var(--buoy);background:var(--sail);color:var(--ink);border-color:var(--sail)}
+.kres .btn.quiet{background:transparent;color:#fff;border-color:#6f8ba3;box-shadow:none}
+
+/* resultaat */
+.result{background:var(--sail);border:1.5px solid var(--ink);border-radius:18px;padding:1.4rem 1.5rem;margin-top:.5rem;position:relative}
+.result .score{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,9vw,4.2rem);line-height:1}
+.result .score small{font-size:.45em;color:var(--muted);font-weight:600}
+.stamp{position:absolute;right:1.2rem;top:1rem;width:92px;height:92px;border:4px double var(--stam);color:var(--stam);border-radius:50%;display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:800;font-size:.86rem;line-height:1.1;transform:rotate(-12deg);animation:stamp .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{from{transform:rotate(-12deg) scale(2.2);opacity:0}}
+.bars{display:grid;gap:.5rem;margin:1rem 0;max-width:520px}
+.bars div{display:grid;grid-template-columns:1fr auto;gap:.2rem .8rem;font-size:.96rem;align-items:center}
+.bars .meter{grid-column:1/-1;height:8px}
+.conf{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.conf button{background:var(--sail);border:1.5px solid var(--ink);border-radius:12px;padding:.6rem 1rem;font-weight:700}
+.conf button:hover{background:var(--mist)}
+
+/* oefendek */
+.deck{list-style:none;margin:1rem 0;padding:0;display:grid;gap:.6rem}
+.deck a{display:grid;grid-template-columns:2.6rem 1fr auto;gap:.3rem 1rem;align-items:center;background:var(--sail);border:1.5px solid var(--ink);border-radius:14px;padding:.75rem 1rem;text-decoration:none;color:var(--ink)}
+.deck a:hover{background:var(--mist);transform:translateX(3px)}
+.deck .lt{grid-row:span 2;width:2.6rem;height:2.6rem;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.2rem}
+.deck .is-done .lt{background:var(--stam)}
+.deck strong{font-family:var(--display);font-weight:800;font-size:1.1rem}
+.deck .m{grid-column:2;color:var(--muted);font-size:.93rem}
+.deck .tag{grid-row:1/3;grid-column:3}
+.links{list-style:none;padding:0;margin:.8rem 0;display:grid;gap:.5rem}
+.links a{display:block;background:var(--sail);border:1.5px solid var(--ink);border-radius:12px;padding:.65rem 1rem;font-weight:700;text-decoration:none}
+.links a:hover{background:var(--mist)}
+.links small{display:block;font-weight:400;color:var(--muted)}
+.field{display:grid;gap:.25rem;max-width:22rem;margin:.8rem 0}
+.field input{font:inherit;padding:.5rem .7rem;border:1.5px solid var(--ink);border-radius:10px;background:var(--sail);color:var(--ink)}
+textarea.copy{width:100%;min-height:12rem;font-family:var(--mono);font-size:.9rem;border:1.5px solid var(--ink);border-radius:10px;padding:.7rem;margin-top:.8rem}
+details{background:var(--sail);border:1.5px solid var(--ink);border-radius:14px;padding:.7rem 1rem;margin-top:.8rem}
+summary{font-weight:700;cursor:pointer}
+
+@media (max-width:680px){
+  .hero{grid-template-columns:1fr}
+  .ship{max-width:250px;order:-1}
+  .pair{grid-template-columns:1fr}
+  .top nav a{padding:.3rem .45rem}
+  .top-in{gap:.4rem;padding:.55rem .8rem}
+  .brand{font-size:1.05rem}
+  .stamp{position:static;margin-bottom:.6rem;width:80px;height:80px;font-size:.78rem}
+  .deck a{grid-template-columns:2.6rem 1fr}
+  .deck .tag{grid-row:auto;grid-column:2;justify-self:start}
+  .pool{position:static}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+  body{background:#fff}.top,.crumb,.btnrow,.foot,.noprint{display:none!important}
+  main{padding:0}.result,.panel{border-color:#000}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="sheep" viewBox="0 0 64 56">
+    <g stroke="#0f2a43" stroke-width="3.2" stroke-linecap="round"><path d="M24 42v11M40 42v11"/></g>
+    <g fill="#0f2a43"><circle cx="20" cy="30" r="12.4"/><circle cx="31" cy="23" r="13.4"/><circle cx="43" cy="31" r="12.4"/><circle cx="31" cy="36" r="12.4"/></g>
+    <g fill="#fff"><circle cx="20" cy="30" r="10.2"/><circle cx="31" cy="23" r="11.2"/><circle cx="43" cy="31" r="10.2"/><circle cx="31" cy="36" r="10.2"/></g>
+    <ellipse cx="45.5" cy="15.5" rx="6" ry="3" fill="#0f2a43" transform="rotate(-28 45.5 15.5)"/>
+    <ellipse cx="53" cy="24" rx="8.5" ry="10" fill="#0f2a43"/>
+    <circle cx="51" cy="13.5" r="5.2" fill="#fff" stroke="#0f2a43" stroke-width="2"/>
+    <circle cx="50.5" cy="22.5" r="1.7" fill="#fff"/><circle cx="56" cy="22.5" r="1.7" fill="#fff"/>
+  </symbol>
+  <symbol id="boat" viewBox="0 0 60 52">
+    <path d="M6 34h48l-7 12H13z" fill="#fff"/><path d="M30 4v28" stroke="#fff" stroke-width="3"/><path d="M27 7v23H10z" fill="#ffc83d"/><path d="M33 12v18h14z" fill="#ef6a1a"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#"><svg aria-hidden="true"><use href="#boat"/></svg>'t Kofschip</a>
+    <nav aria-label="Hoofdnavigatie">
+      <a href="#" data-nav="">Route</a>
+      <a href="#logboek" data-nav="logboek">Logboek</a>
+      <span class="pill" id="pill" title="Afgewerkte stops">0 van 10</span>
+    </nav>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<noscript><p style="padding:1rem">Deze oefenomgeving heeft JavaScript nodig. Zet JavaScript aan in je browser.</p></noscript>
+
+<script>
+/* ===== Inhoud: regels, vragen en oefeningen ===== */
+const URLS = {
+  1: "https://www.vlaanderen.be/team-taaladvies/spellingregels/werkwoorden-vervoegen/werkwoorden-vervoegen-1-spelling-van-de-stam-en-de-tegenwoordige-tijd-ott",
+  2: "https://www.vlaanderen.be/team-taaladvies/spellingregels/werkwoorden-vervoegen/werkwoorden-vervoegen-2-spelling-van-de-verleden-tijd-ovt",
+  3: "https://www.vlaanderen.be/team-taaladvies/spellingregels/werkwoorden-vervoegen/werkwoorden-vervoegen-3-spelling-van-het-voltooid-deelwoord",
+  4: "https://www.vlaanderen.be/team-taaladvies/spellingregels/werkwoorden-vervoegen/werkwoorden-vervoegen-4-spelling-van-de-gebiedende-wijs-imperatief",
+  5: "https://www.vlaanderen.be/team-taaladvies/spellingregels/werkwoorden-vervoegen/werkwoorden-vervoegen-5-spelling-van-engelse-werkwoorden",
+  tests: "https://www.vlaanderen.be/team-taaladvies/spellingtests"
+};
+
+const HAVEN_NAMEN = {
+  1: "Stam en tegenwoordige tijd",
+  2: "Verleden tijd",
+  3: "Voltooid deelwoord",
+  4: "Gebiedende wijs",
+  5: "Engelse werkwoorden"
+};
+
+const HINTS = {
+  ott: "Zoek eerst het onderwerp. Staat jij of je achter de persoonsvorm? Of betekent je hier jouw?",
+  ovt: "Regelmatig werkwoord: stam + te(n) of de(n). Eindigt de stam zelf al op t of d, dan krijg je tt of dd.",
+  sterk: "Dit werkwoord is onregelmatig: de klinker verandert en er komt geen -⁠te of -⁠de bij.",
+  vd: "Maak eerst de verleden tijd. Eindigt die op -⁠te(n), dan krijgt het deelwoord een t; op -⁠de(n), dan een d.",
+  vdsterk: "Dit deelwoord is onregelmatig: de klinker verandert en het eindigt op -⁠en.",
+  vdbn: "Maak eerst het voltooid deelwoord, voeg dan -⁠e toe en schrijf het zoals een gewoon bijvoeglijk naamwoord (groot wordt grote).",
+  eng: "Neem de Engelse stam (met de eind-e als die er staat) en vervoeg zoals een regelmatig Nederlands werkwoord.",
+  imp: "Staat er geen onderwerp, dan gebruik je de ik-vorm. Is u het onderwerp, dan krijg je stam + t.",
+  inf: "Na een hulpwerkwoord zoals kunnen staat het hele werkwoord."
+};
+
+/* ---------- Instaptoets ---------- */
+const INSTAP = [
+  { d: 1, q: "Mijn zus ___ volgend jaar dokter.", o: ["wordt", "word", "wort"], a: 0, why: "Het onderwerp is mijn zus (derde persoon): stam word + t." },
+  { d: 1, q: "___ je morgen mee naar de training?", o: ["Rijd", "Rijdt"], a: 0, why: "Je betekent hier jij en staat achter de persoonsvorm: alleen de stam." },
+  { d: 1, q: "Hoe ___ je broer dat nieuwe spel?", o: ["vindt", "vind"], a: 0, why: "Je betekent hier jouw. Het onderwerp is je broer (derde persoon): stam vind + t." },
+  { d: 1, q: "Ik ___ altijd te laat op berichten.", o: ["antwoord", "antwoordt"], a: 0, why: "Bij ik schrijf je alleen de stam." },
+  { d: 1, q: "Jij ___ te veel tijd aan je gsm.", o: ["besteedt", "besteed", "besteet"], a: 0, why: "Jij staat voor de persoonsvorm: stam besteed + t." },
+  { d: 2, q: "Gisteren ___ we een uur op de bus.", o: ["wachtten", "wachten", "wachtte"], a: 0, why: "Verleden tijd, meervoud: stam wacht + ten. Wachten met één t is tegenwoordige tijd." },
+  { d: 2, q: "Zij ___ vorige zomer naar Leuven.", o: ["verhuisde", "verhuiste", "verhuisdde"], a: 0, why: "In verhuizen hoor je een z voor -⁠en. Die zit niet in 't kofschip: -⁠de. Je schrijft wel een s." },
+  { d: 2, q: "De leraar ___ de vraag heel geduldig.", o: ["beantwoordde", "beantwoorde", "beantwoordte"], a: 0, why: "Stam beantwoord + de: twee keer d." },
+  { d: 3, q: "Het ongeval is gisteren ___.", o: ["gebeurd", "gebeurt", "gebeurdt"], a: 0, why: "Na is staat een voltooid deelwoord. Gebeurde, dus gebeurd." },
+  { d: 3, q: "Elke week ___ er wel iets grappigs in de klas.", o: ["gebeurt", "gebeurd"], a: 0, why: "Hier is het de persoonsvorm in de tegenwoordige tijd: stam gebeur + t." },
+  { d: 3, q: "De ___ foto hangt in de gang.", o: ["vergrote", "vergrootte", "vergroote"], a: 0, why: "Deelwoord vergroot + e. Je schrijft het zoals groot, grote: vergrote. Vergrootte is de verleden tijd." },
+  { d: 3, q: "Heb je al op haar bericht ___?", o: ["geantwoord", "geantwoordt", "geantwoorden"], a: 0, why: "Antwoordde, dus een d. De stam eindigt al op d: er komt niets bij." },
+  { d: 4, q: "___ vandaag nog lid van de club!", o: ["Word", "Wordt"], a: 0, why: "Gebiedende wijs zonder onderwerp: de ik-vorm." },
+  { d: 5, q: "Mijn broer ___ elk weekend op het circuit.", o: ["racet", "raced", "racedt"], a: 0, why: "Engelse stam race + t, zoals hij werkt." },
+  { d: 5, q: "Heb je het document al ___?", o: ["gesaved", "gesavet", "gesaafd"], a: 0, why: "Stam save. Je hoort een v voor de eind-e en die zit niet in 't kofschip: d." }
+];
+
+/* ---------- Mini-checks per haven ---------- */
+const CHECKS = {
+  1: [
+    { q: "___ je vaak ziek in de winter?", o: ["Word", "Wordt"], a: 0, why: "Je (= jij) staat achter de persoonsvorm: geen t." },
+    { q: "Morgen ___ je man geopereerd.", o: ["wordt", "word"], a: 0, why: "Niet je maar je man is het onderwerp: stam + t." },
+    { q: "Zij ___ haar hond elke avond uit.", o: ["laat", "laatt", "laadt"], a: 0, why: "De stam laat eindigt al op t: er komt geen extra t bij." }
+  ],
+  2: [
+    { q: "Ik ___ gisteren de hele keuken.", o: ["poetste", "poetsde"], a: 0, why: "De s van poets zit in 't kofschip: -⁠te." },
+    { q: "De kinderen ___ van schrik.", o: ["bloosden", "bloosten", "blozden"], a: 0, why: "In blozen hoor je een z voor -⁠en: -⁠den. Je schrijft wel een s." },
+    { q: "Zij ___ meteen op mijn mail.", o: ["antwoordde", "antwoorde", "antwoordte"], a: 0, why: "Stam antwoord + de: twee keer d." }
+  ],
+  3: [
+    { q: "Wij zijn vorig jaar ___.", o: ["verhuisd", "verhuist"], a: 0, why: "Voltooid deelwoord na zijn. Verhuisde, dus verhuisd." },
+    { q: "Hij heeft de foto ___.", o: ["vergroot", "vergrootd", "vergroott"], a: 0, why: "Vergrootte, dus een t. De stam eindigt al op t: er komt niets bij." },
+    { q: "De ___ straat is nu veel veiliger.", o: ["verbrede", "verbreedde", "verbreede"], a: 0, why: "Deelwoord verbreed + e, geschreven zoals brede: verbrede." }
+  ],
+  4: [
+    { q: "___ u aan bij de balie.", o: ["Meld", "Meldt"], a: 0, why: "Er staat geen onderwerp (u is hier geen onderwerp): de ik-vorm." },
+    { q: "___ u zich aan bij de balie.", o: ["Meldt", "Meld"], a: 0, why: "Door zich weet je dat u het onderwerp is: stam + t." },
+    { q: "___ voorzichtig op de fiets!", o: ["Wees", "Ben", "Weest"], a: 0, why: "De gebiedende wijs van zijn is wees." }
+  ],
+  5: [
+    { q: "Ik ___ in elke match.", o: ["scoor", "score", "scor"], a: 0, why: "Lange oo in de Engelse stam score: dubbele o en geen eind-e." },
+    { q: "Hij heeft de software ___.", o: ["geüpgraded", "geüpgradet", "geupgraded"], a: 0, why: "Stam upgrade, d voor de eind-e: deelwoord op d. Na ge- krijgt de u een trema." },
+    { q: "Mijn buurman ___ elke zomeravond.", o: ["barbecuet", "barbecued", "barbecuut"], a: 0, why: "Stam barbecue + t, zoals hij werkt." }
+  ]
+};
+
+/* ---------- Oefendek ---------- */
+/* g: [antwoord(en), infinitief, hint, uitleg] */
+const OEF_A = [
+  { label: "Reeks 1", items: [
+    { s: "{0} jij niet als je moeder iets vraagt?", g: [["antwoord", "antwoorden", "ott", "Jij staat achter de persoonsvorm: alleen de stam."]] },
+    { s: "Je {0} je het best bij de adjunct-directeur.", g: [["meldt", "melden", "ott", "De eerste je is het onderwerp en staat vooraan: stam meld + t."]] },
+    { s: "{0} je me in in de club?", g: [["wijd", "wijden", "ott", "Je (= jij) staat achter de persoonsvorm: alleen de stam."]] },
+    { s: "'Ik {0} je met rapen!', brulde de reus.", g: [["voed", "voeden", "ott", "Het onderwerp is ik: alleen de stam. De je erachter is geen onderwerp."]] },
+    { s: "Je {0} je morgen maar eens bij de secretaris-generaal.", g: [["verantwoordt", "verantwoorden", "ott", "Het onderwerp je staat vooraan: stam verantwoord + t."]] },
+    { s: "Wat {0} je je wel?", g: [["verbeeld", "verbeelden", "ott", "Je (= jij) staat achter de persoonsvorm: alleen de stam."]] },
+    { s: "Het licht {0} je daar altijd.", g: [["verblindt", "verblinden", "ott", "Het onderwerp is het licht (derde persoon): stam verblind + t."]] },
+    { s: "Je {0} je dictee toch niet, hoop ik.", g: [["verbrodt", "verbrodden", "ott", "Het onderwerp je staat vooraan: stam verbrod + t."]] },
+    { s: "Dat {0} je reputatie.", g: [["schaadt", "schaden", "ott", "Het onderwerp is dat (derde persoon): stam schaad + t. Je betekent hier jouw."]] },
+    { s: "Je {0} veel te hard met die fles.", g: [["schudt", "schudden", "ott", "Het onderwerp je staat vooraan: stam schud + t."]] }
+  ] },
+  { label: "Reeks 2", items: [
+    { s: "Jij {0} nog eens een beroemd acteur.", g: [["wordt", "worden", "ott", "Jij staat voor de persoonsvorm: stam word + t."]] },
+    { s: "Zij {0} je nooit, wat je ook {1}.", g: [["verraadt", "verraden", "ott", "Het onderwerp is zij: stam verraad + t."], ["verknoeit", "verknoeien", "ott", "In de bijzin staat het onderwerp je voor de persoonsvorm: stam verknoei + t."]] },
+    { s: "{0} je mij tot aan het station?", g: [["begeleid", "begeleiden", "ott", "Je (= jij) staat achter de persoonsvorm: alleen de stam."]] },
+    { s: "Hij {0} je omdat zij je positief {1}.", g: [["benijdt", "benijden", "ott", "Het onderwerp is hij: stam benijd + t."], ["beïnvloedt", "beïnvloeden", "ott", "Het onderwerp is zij: stam beïnvloed + t. Het trema blijft staan."]] },
+    { s: "De dokter {0} je alleszins om nog wormen te eten.", g: [["ontraadt", "ontraden", "ott", "Het onderwerp is de dokter: stam ontraad + t."]] },
+    { s: "{0} je je tot de bevoegde instanties?", g: [["wend", "wenden", "ott", "Je (= jij) staat achter de persoonsvorm: alleen de stam."]] },
+    { s: "{0} je vader dat je zou slagen?", g: [["bidt", "bidden", "ott", "Je betekent jouw. Het onderwerp is je vader (derde persoon): stam bid + t."]] },
+    { s: "Waarom {0} je je nieuwe fiets ongesloten op de stoep staan?", g: [["laat", "laten", "ott", "Je (= jij) staat achter de persoonsvorm: alleen de stam, en die eindigt al op t."]] },
+    { s: "Jij {0} dat je straks een afspraak {1}.", g: [["vergeet", "vergeten", "ott", "De stam vergeet eindigt al op t: er komt geen extra t bij."], ["hebt", "hebben", "ott", "Hebben is een bijzonder werkwoord: jij hebt."]] },
+    { s: "Dat je een afspraakje met zijn zus hebt, {0} je vriend vast niet!", g: [["weet", "weten", "ott", "Het onderwerp is je vriend (je = jouw). De stam weet eindigt al op t."]] }
+  ] }
+];
+
+const OEF_B = [
+  { q: "Aan de grens wordt de controle ___.", o: ["verscherpt", "geverscherpt"], a: 0, why: "Werkwoorden met het voorvoegsel ver- krijgen geen ge-. Verscherpte, dus een t." },
+  { q: "Je kunt hier niet zomaar onderuit; deze situatie is immers bij wet ___.", o: ["bepaald", "bepaalt", "bepaaldt"], a: 0, why: "Na is staat een voltooid deelwoord. Bepaalde, dus bepaald. Een deelwoord eindigt nooit op dt." },
+  { q: "Hij wordt door al zijn vrienden ___.", o: ["benijd", "benijdt", "beneden"], a: 0, why: "Na wordt staat een voltooid deelwoord. De stam benijd eindigt al op d." },
+  { q: "Heeft er al iemand op je oproep ___?", o: ["geantwoord", "geantwoordt"], a: 0, why: "Voltooid deelwoord na heeft: geantwoord. Een deelwoord eindigt nooit op dt." },
+  { q: "Ik vraag me af wat hij hierop ___.", o: ["antwoordt", "antwoord"], a: 0, why: "Persoonsvorm in de bijzin met onderwerp hij: stam antwoord + t." },
+  { q: "Ik denk nooit na voor ik ___.", o: ["antwoord", "antwoordt"], a: 0, why: "Het onderwerp is ik: alleen de stam." },
+  { q: "De politie ___ wie de dief is.", o: ["vermoedt", "vermoed"], a: 0, why: "Persoonsvorm met onderwerp de politie: stam vermoed + t." },
+  { q: "Ik geloof dat iedereen hen ___.", o: ["benijdt", "benijd"], a: 0, why: "Persoonsvorm in de bijzin. Het onderwerp is iedereen (derde persoon): stam + t." },
+  { q: "___ jij die supersterren ook?", o: ["Benijd", "Benijdt"], a: 0, why: "Jij staat achter de persoonsvorm: alleen de stam." },
+  { q: "Dat heb ik al lang ___.", o: ["vermoed", "vermoedt"], a: 0, why: "Voltooid deelwoord na heb. De stam vermoed eindigt al op d." }
+];
+
+/* [zin, infinitief, soort, antwoord, uitleg] */
+const OEF_C = [
+  ["In 1990 werden de BRD en DDR {0}.", "herenigen", "vd", "herenigd", "Na werden staat een voltooid deelwoord. Herenigde, dus een d."],
+  ["De firma heeft zijn contract {0}.", "hernieuwen", "vd", "hernieuwd", "Na heeft staat een voltooid deelwoord. Hernieuwde, dus een d."],
+  ["Deze jongen {0} voortdurend van gedacht.", "veranderen", "pv", "verandert", "Persoonsvorm bij deze jongen: stam verander + t."],
+  ["Hij {0} zijn telefoon in zijn tas.", "bewaren", "pv", "bewaart", "Persoonsvorm bij hij: stam bewaar + t."],
+  ["Hij heeft zijn telefoon in zijn tas {0}.", "bewaren", "vd", "bewaard", "Na heeft staat een voltooid deelwoord. Bewaarde, dus een d."],
+  ["Wanneer zijn jullie voor de laatste keer {0}?", "verhuizen", "vd", "verhuisd", "Na zijn staat een voltooid deelwoord. Verhuisde (z in de infinitief), dus een d."],
+  ["Ik heb hem nooit {0}.", "geloven", "vd", "geloofd", "Na heb staat een voltooid deelwoord. Geloofde (v in de infinitief), dus een d."],
+  ["De dief {0} elke betrokkenheid.", "ontkennen", "pv", "ontkent", "Persoonsvorm bij de dief: stam ontken + t."],
+  ["We hebben samen de omgeving {0}.", "verkennen", "vd", "verkend", "Na hebben staat een voltooid deelwoord. Verkende, dus een d."],
+  ["Op het popfestival werd ze door een journalist {0}.", "benaderen", "vd", "benaderd", "Na werd staat een voltooid deelwoord. Benaderde, dus een d."],
+  ["De timmerman {0} de toegang tot het huis.", "verbreden", "pv", "verbreedt", "Persoonsvorm bij de timmerman: stam verbreed + t."],
+  ["Mijn buurman {0} zich over het voorval.", "beklagen", "pv", "beklaagt", "Persoonsvorm bij mijn buurman: stam beklaag + t."],
+  ["Ik weet niet wat hij daarmee {0} heeft.", "bedoelen", "vd", "bedoeld", "Heeft is de persoonsvorm; bedoeld is het voltooid deelwoord. Bedoelde, dus een d."],
+  ["Ze heeft die onderscheiding {0}.", "verdienen", "vd", "verdiend", "Na heeft staat een voltooid deelwoord. Verdiende, dus een d."],
+  ["Wie {0} de brief?", "beantwoorden", "pv", "beantwoordt", "Persoonsvorm bij wie (derde persoon): stam beantwoord + t."],
+  ["Ze {0} op haar vrienden.", "vertrouwen", "pv", "vertrouwt", "Persoonsvorm bij ze (enkelvoud): stam vertrouw + t."]
+];
+
+const OEF_D = [
+  { label: "Reeks 1: na hebben, zijn of worden", items: [
+    { s: "De ontsnapte gevangene had de tralies van zijn cel {0}.", g: [["doorgevijld", "doorvijlen", "vd", "Vijlde, dus een d: de l zit niet in 't kofschip."]] },
+    { s: "Zijn klachten hebben mij zwaar {0}.", g: [["gegriefd", "grieven", "vd", "In grieven hoor je een v voor -⁠en: griefde, dus gegriefd."]] },
+    { s: "De betrokkene heeft {0} dat zijn recht van antwoord onmiddellijk wordt gepubliceerd.", g: [["geëist", "eisen", "vd", "Eiste, dus een t. Na ge- krijgt de e een trema."]] },
+    { s: "Het wordt hem {0} dat hij nooit op tijd komt.", g: [["verweten", "verwijten", "vdsterk", "Onregelmatig: verwijten, verweet, verweten."]] },
+    { s: "Perziken worden meer ingevoerd dan {0}.", g: [["geëxporteerd", "exporteren", "vd", "Exporteerde, dus een d. Na ge- krijgt de e een trema."]] },
+    { s: "De wedstrijd werd een halfuur {0}.", g: [["geschorst", "schorsen", "vd", "Schorste, dus een t: de s zit in 't kofschip."]] }
+  ] },
+  { label: "Reeks 2: na hebben, zijn of worden", items: [
+    { s: "Mijn vader heeft de hele wereld {0} en veel avonturen beleefd.", g: [["rondgezworven", "rondzwerven", "vdsterk", "Onregelmatig: zwerven, zwierf, gezworven."]] },
+    { s: "De club is voor de gevolgen {0}.", g: [["teruggedeinsd", "terugdeinzen", "vd", "In deinzen hoor je een z voor -⁠en: deinsde, dus gedeinsd. Je schrijft wel een s."]] },
+    { s: "De lange verblijven in de tropen hebben zijn gezondheid {0}.", g: [["ondermijnd", "ondermijnen", "vd", "Ondermijnde, dus een d. Er komt geen ge- bij."]] },
+    { s: "De recherche heeft de zaak {0}.", g: [["uitgeplozen", "uitpluizen", "vdsterk", "Onregelmatig: uitpluizen, ploos uit, uitgeplozen."]] },
+    { s: "Alle klachten zijn {0}.", g: [["ingetrokken", "intrekken", "vdsterk", "Onregelmatig: intrekken, trok in, ingetrokken."]] },
+    { s: "Uiteindelijk werd de dader {0}.", g: [["gearresteerd", "arresteren", "vd", "Arresteerde, dus een d."]] }
+  ] },
+  { label: "Reeks 3: het deelwoord als bijvoeglijk naamwoord", items: [
+    { s: "Langs de {0} weg werden goed afgeschermde fietspaden aangelegd.", g: [["verbrede", "verbreden", "vdbn", "Verbreed + e, geschreven zoals breed, brede: verbrede."]] },
+    { s: "De {0} schade wordt op een half miljoen geschat.", g: [["aangerichte", "aanrichten", "vdbn", "Aangericht + e, zoals dicht, dichte."]] },
+    { s: "Ik houd niet van {0} lijsten.", g: [["vergulde", "vergulden", "vdbn", "Verguld + e. Verguldde met dubbele d is de verleden tijd."]] },
+    { s: "De {0} dief had de {1} juwelen in zijn schuur verstopt.", g: [["gearresteerde", "arresteren", "vdbn", "Gearresteerd + e."], ["ontvreemde", "ontvreemden", "vdbn", "Ontvreemd + e, zoals vreemd, vreemde."]] },
+    { s: "De {0} prijzen waren prachtig {1} boeken met foto's op alle pagina's.", g: [["verlote", "verloten", "vdbn", "Verloot + e: één o en één t, zoals groot, grote."], ["geïllustreerde", "illustreren", "vdbn", "Geïllustreerd + e. Na ge- krijgt de i een trema."]] }
+  ] },
+  { label: "Reeks 4: het deelwoord als bijvoeglijk naamwoord", items: [
+    { s: "De {0} drone lag in de tuin van de buren.", g: [["neergestorte", "neerstorten", "vdbn", "Neergestort + e. Stortte met dubbele t is de verleden tijd."]] },
+    { s: "De door de studenten {0} klacht werd niet aanvaard.", g: [["geuite", "uiten", "vdbn", "Geuit + e. Hier is geen trema nodig."]] },
+    { s: "Een groot deel van de {0} miljoenen zal door de belastingen worden opgeëist.", g: [["geërfde", "erven", "vdbn", "Erfde, dus geërfd; + e wordt geërfde. Na ge- krijgt de e een trema."]] },
+    { s: "Het door de getuige {0} verhaal bleek {1} te zijn.", g: [["opgediste", "opdissen", "vdbn", "Opgedist + e."], ["gefantaseerd", "fantaseren", "vd", "Fantaseerde, dus een d."]] },
+    { s: "De onlangs {0} weg is weer verzakt.", g: [["bestrate", "bestraten", "vdbn", "Bestraat + e: één a en één t, zoals laat, late."]] }
+  ] }
+];
+
+const OEF_E = [
+  { label: "Reeks 1", items: [
+    { s: "{0} hij die opdracht zonder protest?", g: [["aanvaardde", "aanvaarden", "ovt", "Stam aanvaard + de: twee keer d."]] },
+    { s: "Het arme kind {0} zich aan die doornstruik.", g: [["schramde", "schrammen", "ovt", "Stam schram + de: de m zit niet in 't kofschip."]] },
+    { s: "Alle kinderen {0} hun tekeningen op tijd.", g: [["verzonden", "verzenden", "sterk", "Onregelmatig: verzenden, verzond. Meervoud: verzonden."]] },
+    { s: "De spelers {0} niet toen de scheidsrechter hun iets vroeg.", g: [["antwoordden", "antwoorden", "ovt", "Stam antwoord + den (meervoud): twee keer d."]] },
+    { s: "De zon brandde zodra hij zijn schouders {0}.", g: [["ontblootte", "ontbloten", "ovt", "Stam ontbloot + te: twee keer t."]] },
+    { s: "Het kind {0} zich en dook in het zwembad.", g: [["ontkleedde", "ontkleden", "ovt", "Stam ontkleed + de: twee keer d."]] },
+    { s: "De studenten {0} maar wat in elkaar omdat ze de oplossing toch niet vonden.", g: [["flansten", "flansen", "ovt", "De s zit in 't kofschip: stam flans + ten."]] },
+    { s: "Achteraf {0} ze toch. (meervoud)", g: [["bloosden", "blozen", "ovt", "In blozen hoor je een z voor -⁠en: -⁠den. Je schrijft wel een s."]] },
+    { s: "Ik {0} de hal, want de kinderen spatten er met verf rond.", g: [["schrobde", "schrobben", "ovt", "Stam schrob + de: de b zit niet in 't kofschip."]] }
+  ] },
+  { label: "Reeks 2", items: [
+    { s: "De amazones {0} gitzwarte boerenknollen.", g: [["bereden", "berijden", "sterk", "Onregelmatig: berijden, bereed. Meervoud: bereden."]] },
+    { s: "De katten van mijn buurvrouw {0} vorige week haar kamerplanten.", g: [["verwoestten", "verwoesten", "ovt", "Stam verwoest + ten: twee keer t."]] },
+    { s: "De kranige oudjes vermoeiden zich omdat ze zich gisteren zo erg {0}.", g: [["haastten", "haasten", "ovt", "Stam haast + ten: twee keer t."]] },
+    { s: "De supporters {0} de regels toen ze zich op het veld stortten.", g: [["overtraden", "overtreden", "sterk", "Onregelmatig: overtreden, overtrad. Meervoud: overtraden."]] },
+    { s: "De zangeres {0} van woede omdat alle luisteraars wegrenden.", g: [["stampvoette", "stampvoeten", "ovt", "Stam stampvoet + te: twee keer t."]] },
+    { s: "De Italiaanse cineast {0} die film zelf.", g: [["producete", "producen", "eng", "Engelse stam produce. Je hoort een s voor de eind-e: + te."]] },
+    { s: "Hij {0} de film ook met eigen geld.", g: [["financierde", "financieren", "ovt", "Stam financier + de: de r zit niet in 't kofschip."]] },
+    { s: "De bruid {0} in de vijver toen de fotograaf haar achteruit dreef.", g: [["plonsde", "plonzen", "ovt", "In plonzen hoor je een z voor -⁠en: -⁠de. Je schrijft wel een s."]] },
+    { s: "Doordat de spreker zo lang {0} over het fileprobleem, ging ik voortijdig weg.", g: [["uitweidde", "uitweiden", "ovt", "Stam weid + de: twee keer d. In de bijzin schrijf je het aaneen."]] }
+  ] },
+  { label: "Reeks 3", items: [
+    { s: "Bovendien {0} ik mijn trein.", g: [["miste", "missen", "ovt", "Stam mis + te: één s."]] },
+    { s: "Eerst {0} we in de berghut, daarna skieden we de helling af.", g: [["barbecueden", "barbecueën", "ovt", "Stam barbecue eindigt op een klinker: + den."]] },
+    { s: "Enkele jongens uit de klas {0} ook naar beneden.", g: [["sleeden", "sleeën", "ovt", "Stam slee eindigt op een klinker: + den."]] },
+    { s: "Onze ploeg {0} de Lesse af.", g: [["kanode", "kanoën", "ovt", "Stam kano eindigt op een klinker: + de."]] },
+    { s: "De journaliste {0} de hele geschiedenis grondig uit.", g: [["ploos", "pluizen", "sterk", "Uitpluizen (onderzoeken) is onregelmatig: ploos uit."]] },
+    { s: "Ze geloofde niet dat de trui vanzelf {0}.", g: [["pluisde", "pluizen = pluisjes afgeven", "ovt", "In deze betekenis is pluizen regelmatig. Je hoort een z voor -⁠en: -⁠de, met een s geschreven."]] },
+    { s: "De gerenommeerde auteur wilde niet dat de uitgever zijn manuscript {0} of inkortte.", g: [["aanpaste", "aanpassen", "ovt", "Stam pas + te: één s. In de bijzin schrijf je het aaneen."]] },
+    { s: "Hij {0} na vijftig jaar voor haar charmes.", g: [["zwichtte", "zwichten", "ovt", "Stam zwicht + te: twee keer t."]] },
+    { s: "Ze {0} zich neer in het malse gras. (meervoud)", g: [["vleiden", "vleien", "ovt", "Stam vlei + den."]] }
+  ] }
+];
+
+const OEF_F = {
+  titel: "Bouwperikelen",
+  tekst: "Wanneer wordt de superette heropent? Ze hebben ze volledig verbouwt. Er zijn heel wat problemen geweest. De eigenaar heeft me dit verteld. Hij erkend dat hij zich misrekent heeft. Dat gebeurt wel eens meer bij dergelijke grote projecten. Tijdens de verbouwing is de superette tijdelijk verhuist naar een aanpalend gebouw. De eigenaar herinnert zich het geval van een collega aan wie de bouwfirma belooft had dat de verbouwing maar twee maanden zou duren. Die collega heeft zich dat heel erg beklaagt.",
+  fouten: {
+    heropent: ["heropend", "Na wordt staat een voltooid deelwoord. Heropende, dus een d."],
+    verbouwt: ["verbouwd", "Na hebben staat een voltooid deelwoord. Verbouwde, dus een d."],
+    erkend: ["erkent", "Dit is de persoonsvorm bij hij: stam erken + t."],
+    misrekent: ["misrekend", "Heeft is de persoonsvorm; misrekend is het voltooid deelwoord. Misrekende, dus een d."],
+    verhuist: ["verhuisd", "Na is staat een voltooid deelwoord. Verhuisde (z in de infinitief), dus een d."],
+    belooft: ["beloofd", "Had is de persoonsvorm; beloofd is het voltooid deelwoord. Beloofde (v in de infinitief), dus een d."],
+    beklaagt: ["beklaagd", "Na heeft staat een voltooid deelwoord. Beklaagde, dus een d."]
+  }
+};
+
+const OEF_G = [
+  { q: "___ je mond eens!", o: ["Houd (of Hou)", "Houdt"], a: 0, why: "Gebiedende wijs zonder onderwerp: de ik-vorm. Bij houden mag de d wegvallen." },
+  { q: "___ u zich tot het secretariaat.", o: ["Wendt", "Wend"], a: 0, why: "Door zich weet je dat u het onderwerp is: stam wend + t." },
+  { q: "___ u tot het secretariaat.", o: ["Wend", "Wendt"], a: 0, why: "Er staat geen zich: u is geen onderwerp. Je gebruikt de ik-vorm." },
+  { q: "___ jij maar naar huis.", o: ["Ga", "Gaat"], a: 0, why: "Het onderwerp jij staat achter de persoonsvorm: geen t." },
+  { q: "___ de bloem boven de kom.", o: ["Zeef", "Zeeft", "Zeev"], a: 0, why: "Gebiedende wijs: de ik-vorm. De v van zeven schrijf je aan het einde als f." },
+  { q: "___ aan of uw kind meekomt.", o: ["Duid", "Duidt"], a: 0, why: "Gebiedende wijs zonder onderwerp: de ik-vorm." },
+  { q: "___ u maar aan of uw kind meekomt.", o: ["Duidt", "Duid"], a: 0, why: "Hier is u het onderwerp: stam duid + t." },
+  { q: "___ je ploeg naar het veld.", o: ["Leid", "Leidt", "Lijd"], a: 0, why: "Gebiedende wijs zonder onderwerp: de ik-vorm van leiden. Je ploeg is geen onderwerp." }
+];
+
+const OEF_H = [
+  { intro: "Deleten en saven: zet elke vorm bij de juiste zin.", rows: [
+    { s: "Hij ___ elke avond zijn zoekgeschiedenis, zodat niemand ze kan zien.", a: "deletet", why: "Tegenwoordige tijd bij hij: stam delete + t." },
+    { s: "Gisteren ___ ze per ongeluk de hele map: alles was weg.", a: "deletete", why: "Verleden tijd: stam delete + te (de t zit in 't kofschip)." },
+    { s: "Help, alles is weg! Wie heeft mijn bestand ___?", a: "gedeletet", why: "Voltooid deelwoord: deletete, dus een t." },
+    { s: "Zij ___ haar werk om de vijf minuten, zodat ze niets verliest.", a: "savet", why: "Tegenwoordige tijd bij zij: stam save + t." },
+    { s: "Vorige week ___ ik mijn taak net op tijd in de juiste map.", a: "savede", why: "Verleden tijd: stam save + de (je hoort een v)." },
+    { s: "Heb je je tekst al ___, zodat je niets kwijtraakt?", a: "gesaved", why: "Voltooid deelwoord: savede, dus een d." }
+  ] },
+  { intro: "Racen en timen: zet elke vorm bij de juiste zin.", rows: [
+    { s: "Elke zondag ___ zijn zoon op het circuit van Zolder.", a: "racet", why: "Tegenwoordige tijd: stam race + t." },
+    { s: "Vorig jaar ___ hij voor het eerst in Francorchamps.", a: "racete", why: "Verleden tijd: je hoort een s voor de eind-e, dus + te." },
+    { s: "Zo snel heeft hij op het circuit nog nooit ___.", a: "geracet", why: "Voltooid deelwoord: racete, dus een t." },
+    { s: "Zijn vader ___ tegenwoordig elke ronde met een stopwatch.", a: "timet", why: "Tegenwoordige tijd: stam time + t." },
+    { s: "Gisteren ___ de coach hoe lang ze over de terugweg deden.", a: "timede", why: "Verleden tijd: de m zit niet in 't kofschip, dus + de." },
+    { s: "Heb je met de stopwatch ___ hoe lang het opwarmen duurde?", a: "getimed", why: "Voltooid deelwoord: timede, dus een d." }
+  ] }
+];
+
+const OEF_I = [
+  { label: "Reeks 1: zinnen", items: [
+    { s: "Toen de voorzitster van de handwerkclub na jaren de fakkel doorgaf, {0} de clubleden een prachtig werkstuk als afscheidscadeau.", g: [["quiltten", "quilten", "eng", "Verleden tijd, meervoud: stam quilt + ten."]] },
+    { s: "Jij {0} ongelooflijk knap, maar ik vrees dat je de wandelaars in gevaar brengt.", g: [["skateboardt", "skateboarden", "eng", "Jij staat voor de persoonsvorm: stam skateboard + t."]] },
+    { s: "{0} nu eens precies hoe lang we over de terugweg doen.", g: [["time", "timen", "eng", "Gebiedende wijs: de ik-vorm. Dat is de Engelse stam met eind-e."]] },
+    { s: "Vroeger {0} fabrikanten alleen hun duurdere foto-objectieven.", g: [["coatten", "coaten", "eng", "Verleden tijd, meervoud: stam coat + ten."]] },
+    { s: "Voor ik {0}, speelde ik tennis.", g: [["squashte", "squashen", "eng", "Verleden tijd: na de sj-klank komt -⁠te."]] },
+    { s: "Het oude meubilair werd gewoon op straat {0}.", g: [["gedumpt", "dumpen", "eng", "Dumpte, dus een t: de p zit in 't kofschip."]] },
+    { s: "Mijn buurman {0} elke dag lamskoteletjes, terwijl zijn vrouw braadworsten {1}.", g: [["barbecuet", "barbecueën", "eng", "Stam barbecue + t."], ["grilt", "grillen", "eng", "De stam is gril met één l (Engels: grill) + t."]] },
+    { s: "Hij heeft zijn virusscan {0} en daarna heeft hij zijn vrienden {1} dat zijn computer weer virusvrij is.", g: [["geüpgraded", "upgraden", "eng", "Stam upgrade, d voor de eind-e: een d. Na ge- krijgt de u een trema."], ["ge-e-maild", "e-mailen", "eng", "E-mailde, dus een d. Het streepje van e-mail blijft: ge-e-maild."]] },
+    { s: "Nu en dan kom je eens een leerling tegen die een {0} bestand dat nog moet {1} worden, eerst {2}.", g: [["gesaved", "saven", "eng", "Savede, dus gesaved. Voor een het-woord met een komt er geen -⁠e bij."], ["geprint", "printen", "eng", "Printte, dus een t. De stam eindigt al op t."], ["deletet", "deleten", "eng", "Persoonsvorm in de bijzin (die leerling): stam delete + t."]] },
+    { s: "Zijn zoon {0} met een {1} wagen een wedstrijd op het circuit van Zolder en {2} als eerste.", g: [["racet", "racen", "eng", "Stam race + t."], ["geleaste|geleasede", "leasen", "eng", "De s van lease kan stemloos of stemhebbend klinken: geleaste en geleasede zijn allebei juist."], ["finishte", "finishen", "eng", "Verleden tijd: na de sj-klank komt -⁠te."]] },
+    { s: "Een leerling die beweert dat hij graag fysica doet, werd volgens mij {0}.", g: [["gebrainwasht", "brainwashen", "eng", "Brainwashte, dus een t."]] }
+  ] },
+  { label: "Reeks 2: tekst, deel 1", items: [
+    { s: "Tien jaar geleden was iemand die {0} of {1} nog een uitzonderlijke waaghals. Nu moet je minimum drie gevaarlijke of ongewone sporten beoefenen of je wordt voor watje versleten. De jeugd {2}, {3} of {4} tegenwoordig dat het een lieve lust is, en ook andere evenementen worden er niet veiliger op. Wie naar een optreden gaat, is geen echte fan als hij die avond niet een paar keer {5} of {6}.", g: [
+      ["snowboardde", "snowboarden", "eng", "Verleden tijd: stam snowboard + de."],
+      ["skeelerde", "skeeleren", "eng", "Verleden tijd: stam skeeler + de."],
+      ["paintballt", "paintballen", "eng", "Stam paintball + t. De dubbele l blijft, zoals in baseball."],
+      ["wakeboardt", "wakeboarden", "eng", "Stam wakeboard + t."],
+      ["skatet", "skaten", "eng", "Stam skate + t."],
+      ["stagedivet", "stagediven", "eng", "Stam stagedive + t."],
+      ["crowdsurft", "crowdsurfen", "eng", "Stam crowdsurf + t."]
+    ] }
+  ] },
+  { label: "Reeks 3: tekst, deel 2", items: [
+    { s: "Vroeger was het op een fuif gewoon not done dat je van het ene muziekgenre naar het andere {0}. Nu is een fuif pas geslaagd als je {1} en even later {2} op een metalnummer. Om nog maar te zwijgen van de {3} wenkbrauwen en de {4} hanenkammen die op de fuif bijna tot de verplichte outfit behoren.", g: [
+      ["switchte", "switchen", "eng", "Verleden tijd: stam switch + te."],
+      ["streetdancet", "streetdancen", "eng", "Stam streetdance + t."],
+      ["headbangt", "headbangen", "eng", "Stam headbang + t."],
+      ["gepiercete", "piercen", "eng", "Deelwoord gepiercet (je hoort een s) + e."],
+      ["geföhnde", "föhnen", "vdbn", "Föhnde, dus geföhnd; + e wordt geföhnde."]
+    ] },
+    { s: "Wie een rijbewijs heeft, rijdt niet meer gewoon met de auto, maar {0} op het circuit en {1} daar ook weleens. Grenzen verleggen hoort bij de jeugd, maar vroeger was het al cool als je {2}. Nu ben je blijkbaar alleen hip als je elke dag vlogt, of tenminste een druk leven {3}!", g: [
+      ["racet", "racen", "eng", "Stam race + t."],
+      ["crasht", "crashen", "eng", "Stam crash + t."],
+      ["gamede", "gamen", "eng", "Verleden tijd: stam game + de (de m zit niet in 't kofschip)."],
+      ["faket", "faken", "eng", "Het onderwerp je staat voor de persoonsvorm: stam fake + t."]
+    ] }
+  ] }
+];
+
+const OEF_J = [
+  { intro: "Waarom schrijf je het zo? Zet de juiste regel bij elke zin.", rows: [
+    { s: "Hij <b>wordt</b> later piloot.", a: "Tegenwoordige tijd bij hij: stam + t", why: "Stam word + t." },
+    { s: "<b>Word</b> je daar niet moe van?", a: "Je of jij achter de persoonsvorm: alleen de stam", why: "Je betekent hier jij en staat achter de persoonsvorm." },
+    { s: "Morgen <b>wordt</b> je broer achttien.", a: "Je betekent jouw: het onderwerp is derde persoon", why: "Het onderwerp is je broer, dus stam + t." },
+    { s: "Ze <b>antwoordde</b> meteen.", a: "Verleden tijd: stam op d + de", why: "Antwoord + de." },
+    { s: "Het is gisteren <b>gebeurd</b>.", a: "Voltooid deelwoord: verleden tijd op -⁠de, dus d", why: "Gebeurde, dus gebeurd." },
+    { s: "<b>Word</b> lid van onze club!", a: "Gebiedende wijs: de ik-vorm", why: "Er is geen onderwerp." }
+  ] },
+  { intro: "Nog zes. Zet de juiste regel bij elke zin.", rows: [
+    { s: "De <b>verbrede</b> straat ligt er mooi bij.", a: "Deelwoord als bijvoeglijk naamwoord: + e, zoals brede", why: "Verbreed + e, geschreven zoals brede." },
+    { s: "Wij <b>wachtten</b> een uur op de bus.", a: "Verleden tijd meervoud: stam op t + ten", why: "Wacht + ten." },
+    { s: "Hij heeft het bestand <b>gedeletet</b>.", a: "Engelse stam op -⁠e, met t uit 't kofschip: + t", why: "Delete + t." },
+    { s: "<b>Meldt</b> u zich aan bij de balie.", a: "Aansporing met u als onderwerp: stam + t", why: "Door zich weet je dat u het onderwerp is." },
+    { s: "Zij <b>verhuisde</b> naar Gent.", a: "Z in de infinitief: -⁠de, maar je schrijft een s", why: "Verhuizen: de z telt." },
+    { s: "Jullie <b>worden</b> verwacht.", a: "Tegenwoordige tijd meervoud: de infinitief", why: "Meervoud is altijd gelijk aan de infinitief." }
+  ] }
+];
+
+const OEF_K = [
+  { label: "Reeks 1", items: [
+    { s: "Er werd {0} dat de {1} hond {2} was.", g: [["gevreesd", "vrezen", "vd", "In vrezen hoor je een z voor -⁠en: vreesde, dus gevreesd."], ["vermiste", "vermissen", "vdbn", "Deelwoord vermist + e."], ["verdwaald", "verdwalen", "vd", "Verdwaalde, dus een d."]] },
+    { s: "{0} jij je maar wat strikter aan de afspraken.", g: [["houd|hou", "houden", "ott", "Jij staat achter de persoonsvorm: alleen de stam. Hou mag ook."]] },
+    { s: "In de {0} etalage kunnen we nu veel meer waren {1}.", g: [["vergrote", "vergroten", "vdbn", "Vergroot + e, geschreven zoals grote."], ["uitstallen", "uitstallen", "inf", "Na kunnen staat de infinitief."]] },
+    { s: "{0} je eens in dat je al die avonturen zelf {1}!", g: [["beeld", "beelden", "imp", "Gebiedende wijs zonder onderwerp: de ik-vorm."], ["beleeft", "beleven", "ott", "In de bijzin staat het onderwerp je voor de persoonsvorm: stam beleef + t."]] },
+    { s: "Hij {0} me nog te komen spelen als ik nog één keer zijn muur {1}.", g: [["verbiedt", "verbieden", "ott", "Het onderwerp is hij: stam verbied + t."], ["beklad", "bekladden", "ott", "Het onderwerp is ik: alleen de stam beklad."]] },
+    { s: "Nadat we een partijtje {0} hadden, {1} ons een aangename verrassing.", g: [["gedominood", "dominoën", "vd", "Stam domino eindigt op een klinker: dominode, dus gedominood."], ["wachtte", "wachten", "ovt", "Het onderwerp is een aangename verrassing (enkelvoud): stam wacht + te."]] },
+    { s: "Die studente heeft toch wel {0}, toen de jury haar een prijs {1}.", g: [["gebloosd", "blozen", "vd", "Bloosde (z in de infinitief), dus gebloosd."], ["aanbood", "aanbieden", "sterk", "Onregelmatig: aanbieden, bood aan. In de bijzin: aanbood."]] },
+    { s: "{0} u toch eens wie hem heeft {1}!", g: [["raadt", "raden", "imp", "Aansporing met u als onderwerp: stam raad + t."], ["verraden", "verraden", "vdsterk", "Onregelmatig deelwoord: verraden."]] }
+  ] },
+  { label: "Reeks 2", items: [
+    { s: "{0} u nog altijd op in die afschuwelijke zaal?", g: [["treedt", "treden", "ott", "Bij u krijg je altijd stam + t, ook als u achter de persoonsvorm staat."]] },
+    { s: "Wie het kleine {0}, is het grote niet waard.", g: [["versmaadt", "versmaden", "ott", "Het onderwerp is wie (derde persoon): stam versmaad + t."]] },
+    { s: "De hoofdpersoon in deze roman {0} ook {1} door zijn milieu.", g: [["wordt", "worden", "ott", "Het onderwerp is de hoofdpersoon: stam word + t."], ["getypeerd", "typeren", "vd", "Typeerde, dus een d."]] },
+    { s: "Hij {0} zijn standpunt nog toen hij de {1} foto's {2}.", g: [["verhardde", "verharden, verleden tijd", "ovt", "Stam verhard + de: twee keer d."], ["vergrote", "vergroten", "vdbn", "Vergroot + e, geschreven zoals grote."], ["zag", "zien, verleden tijd", "sterk", "Onregelmatig: zien, zag."]] },
+    { s: "Als je je nog meer dergelijke uitspraken {0}, {1} je de limiet.", g: [["veroorlooft", "veroorloven", "ott", "Het onderwerp je staat voor de persoonsvorm: stam veroorloof + t."], ["overschrijd", "overschrijden", "ott", "Je (= jij) staat achter de persoonsvorm: alleen de stam."]] },
+    { s: "Met die machine {0} {1} melk {2}.", g: [["wordt", "worden", "ott", "Het onderwerp is melk (enkelvoud): stam word + t."], ["gepasteuriseerde", "pasteuriseren", "vdbn", "Deelwoord gepasteuriseerd + e."], ["vervaardigd", "vervaardigen", "vd", "Vervaardigde, dus een d."]] },
+    { s: "Door die aanpak heeft hij {0} perspectieven {1}.", g: [["onvermoede", "[on]vermoeden", "vdbn", "Deelwoord vermoed + e, met on- ervoor: onvermoede."], ["gecreëerd", "creëren", "vd", "Creëerde, dus een d. Het trema van creëren blijft."]] }
+  ] }
+];
+
+/* ---------- Exit ticket ---------- */
+const EXIT = [
+  { d: 1, q: "Waarom schrijf je word zonder t in: Word je daar niet zenuwachtig van?", o: ["Omdat je (= jij) achter de persoonsvorm staat.", "Omdat het een voltooid deelwoord is.", "Omdat de stam al op een d eindigt."], a: 0, why: "Staat je of jij achter de persoonsvorm, dan schrijf je alleen de stam." },
+  { d: 1, q: "De trainer ___ je vanavond wel.", o: ["vindt", "vind"], a: 0, why: "Het onderwerp is de trainer, niet je: stam vind + t." },
+  { d: 2, q: "De supporters ___ zich gisteren naar het stadion.", o: ["haastten", "haasten", "haastden"], a: 0, why: "Verleden tijd, meervoud: stam haast + ten." },
+  { d: 3, q: "Zij heeft mij nooit ___.", o: ["geloofd", "gelooft", "geloofdt"], a: 0, why: "Voltooid deelwoord na heeft. In geloven hoor je een v: geloofde, dus geloofd." },
+  { d: 3, q: "De met graffiti ___ muur wordt morgen schoongemaakt.", o: ["bekladde", "beklade", "beklatte"], a: 0, why: "Deelwoord beklad + e, geschreven zoals glad, gladde: bekladde." },
+  { d: 4, q: "Welke zin is juist?", o: ["Meld u aan en word lid!", "Meldt u aan en wordt lid!", "Meld u zich aan en word lid!"], a: 0, why: "Zonder onderwerp gebruik je de ik-vorm: meld en word. Met zich erbij is u het onderwerp en schrijf je meldt." },
+  { d: 5, q: "Ze heeft de foto's per ongeluk ___.", o: ["gedeletet", "gedeleted", "gedeleet"], a: 0, why: "Stam delete. De t voor de eind-e zit in 't kofschip: + t." },
+  { d: 3, q: "Waarom eindigt verhuisd op een d, ook al schrijf je de stam met een s?", o: ["Omdat je in verhuizen een z hoort, en die zit niet in 't kofschip.", "Omdat alle voltooide deelwoorden op een d eindigen.", "Omdat de s in 't kofschip zit."], a: 0, why: "Je kijkt naar de klank voor -⁠en in de infinitief: verhuiz-en." }
+];
+
+/* ---------- Zoekopdracht ---------- */
+const ZOEK = [
+  { h: 5, q: "Zoek op de pagina over Engelse werkwoorden: hoe schrijf je het voltooid deelwoord van leasen?", o: ["Geleaset en geleased zijn allebei juist.", "Alleen geleaset is juist.", "Alleen geleased is juist."], a: 0, why: "De eindmedeklinker kan stemloos of stemhebbend klinken, dus beide vormen zijn juist (regel 3)." },
+  { h: 1, q: "Zoek op de pagina over de tegenwoordige tijd: mag je ik hou schrijven zonder d?", o: ["Ja, ik houd en ik hou zijn allebei juist.", "Nee, alleen ik houd is juist.", "Alleen in de gebiedende wijs."], a: 0, why: "Bij glijden, houden, rijden en snijden mag de d in de ik-vorm wegvallen (regel 1)." },
+  { h: 4, q: "Zoek op de pagina over de gebiedende wijs: in welke vaste combinatie staat nog een gebiedende wijs op -⁠t?", o: ["Bezint eer ge begint.", "Houdt u zich aan de regels.", "Wees voorzichtig."], a: 0, why: "De gebiedende wijs op -⁠t komt alleen nog voor in vaste combinaties zoals komt allen tezamen en bezint eer ge begint (regel 1)." },
+  { h: 2, q: "Zoek op de pagina over de verleden tijd: welke klank telt mee naast de medeklinkers van 't kofschip?", o: ["De sj-klank, zoals in lunchen.", "De z-klank, zoals in verhuizen.", "De ng-klank, zoals in zingen."], a: 0, why: "Na de stemloze sj-klank komt ook -⁠te(n): ze lunchte (regel 1)." }
+];
+
+/* ---------- Kompas ---------- */
+const KOF_VRAAG = "Hoor je vlak voor -⁠en in de infinitief een medeklinker uit 't kofschip of 't sexy fokschaap?";
+const KOF_TIP = "Werk-en: een k, dus ja. Verhuiz-en: een z, dus nee. Ook de sj-klank van lunchen telt mee.";
+const KOMPAS = {
+  start: { q: "Is het werkwoord een persoonsvorm?", tip: "Zet de zin in een andere tijd of maak het onderwerp meervoud. Het werkwoord dat mee verandert, is de persoonsvorm.", o: [["Ja", "tijd"], ["Nee", "vd"]] },
+  tijd: { q: "Staat de persoonsvorm in de tegenwoordige tijd?", tip: "Tegenwoordige tijd: het gebeurt nu of altijd (hij werkt). Verleden tijd: het is voorbij (hij werkte).", o: [["Ja", "bevel"], ["Nee, in de verleden tijd", "regel1"]] },
+  bevel: { q: "Is het een bevel zonder onderwerp?", tip: "Bijvoorbeeld: Word lid! Kom binnen.", o: [["Ja", "R_imp"], ["Nee, er staat een onderwerp", "ond"]] },
+  ond: { q: "Wat is het onderwerp?", o: [["ik", "R_ik"], ["jij of je", "achter"], ["u, hij, zij, het, gij of een ander enkelvoud", "R_t"], ["een meervoud: wij, jullie, zij", "R_mv"]] },
+  achter: { q: "Staat jij of je achter de persoonsvorm?", tip: "Kijk of je hier jij betekent. Kun je je vervangen door jouw (je vader = jouw vader), dan is je geen onderwerp.", o: [["Ja, erachter", "R_inv"], ["Nee, ervoor", "R_t"]] },
+  regel1: { q: "Is het een regelmatig (zwak) werkwoord?", tip: "Regelmatig: de klinker blijft dezelfde (werken, werkte). Onregelmatig: de klinker verandert (vinden, vond).", o: [["Ja", "kof1"], ["Nee", "R_sterk"]] },
+  kof1: { q: KOF_VRAAG, tip: KOF_TIP, o: [["Ja", "R_te"], ["Nee", "R_de"]] },
+  vd: { q: "Is het een voltooid deelwoord?", tip: "Een voltooid deelwoord staat bij hebben, zijn of worden (heeft gewerkt, is verhuisd, wordt verwacht) of voor een zelfstandig naamwoord (de vergrote foto).", o: [["Ja", "regel2"], ["Nee", "R_inf"]] },
+  regel2: { q: "Is het een regelmatig (zwak) werkwoord?", tip: "Regelmatig: de klinker blijft dezelfde (werken, gewerkt). Onregelmatig: vaak een andere klinker en -⁠en (vinden, gevonden).", o: [["Ja", "kof2"], ["Nee", "R_en"]] },
+  kof2: { q: KOF_VRAAG, tip: KOF_TIP, o: [["Ja", "R_vt"], ["Nee", "R_vdd"]] },
+  R_imp: { r: "Gebruik de ik-vorm", vb: [["word", ""], ["meld", ""], ["wees", ""]], body: "Word lid! Meld u aan. Wees voorzichtig. Staat u er als onderwerp bij, dan krijg je stam + t: Meldt u zich aan.", h: 4 },
+  R_ik: { r: "Schrijf alleen de stam", vb: [["word", ""], ["antwoord", ""], ["verhuis", ""]], body: "Ik word, ik antwoord, ik verhuis. Er komt nooit een t bij.", h: 1 },
+  R_inv: { r: "Schrijf alleen de stam", vb: [["word", ""], ["vind", ""]], body: "Word je, vind jij, antwoord je. De t valt alleen weg bij je en jij, niet bij u of hij.", h: 1 },
+  R_t: { r: "Stam + t", vb: [["word", "t"], ["antwoord", "t"], ["verhuis", "t"]], body: "Jij wordt, hij antwoordt, u verhuist. Eindigt de stam al op t, dan komt er niets bij: zij laat.", h: 1 },
+  R_mv: { r: "Schrijf de infinitief", vb: [["word", "en"], ["werk", "en"]], body: "Wij worden, jullie werken, zij antwoorden.", h: 1 },
+  R_sterk: { r: "Gebruik de eigen verledentijdsvorm", vb: [["vond", ""], ["bad", ""], ["vond", "en"]], body: "Enkelvoud zonder uitgang: hij vond, zij bad, ik hield. Meervoud + en: wij vonden. De verleden tijd eindigt nooit op dt.", h: 2 },
+  R_te: { r: "Stam + te of ten", vb: [["werk", "te"], ["wacht", "te"], ["wacht", "ten"]], body: "Enkelvoud: stam + te. Meervoud: stam + ten. Eindigt de stam op t, dan krijg je tt: wachtte, wachtten.", h: 2 },
+  R_de: { r: "Stam + de of den", vb: [["wandel", "de"], ["verhuis", "de"], ["antwoord", "den"]], body: "Enkelvoud: stam + de. Meervoud: stam + den. Een v of z uit de infinitief schrijf je als f of s: leefde, verhuisde.", h: 2 },
+  R_inf: { r: "Het is een infinitief", vb: [["werk", "en"], ["word", "en"]], body: "Schrijf het hele werkwoord: hij wil werken, ze zal lid worden.", h: 1 },
+  R_en: { r: "Onregelmatig deelwoord", vb: [["gevond", "en"], ["gelop", "en"], ["gezocht", ""]], body: "Meestal eindigt het op -⁠en: gevonden, gelopen, verweten. Soms op t of d met een andere klinker: gezocht, gebracht.", h: 3 },
+  R_vt: { r: "Het deelwoord eindigt op t", vb: [["gewerk", "t"], ["gestap", "t"], ["gewacht", ""]], body: "Gewerkt, gestapt, gefaxt. Vooraan in een naamwoordgroep komt er een e bij: de vergrote foto, de bezette stad.", h: 3 },
+  R_vdd: { r: "Het deelwoord eindigt op d", vb: [["gewandel", "d"], ["verhuis", "d"], ["geantwoord", ""]], body: "Gewandeld, verhuisd, beleefd. Vooraan in een naamwoordgroep komt er een e bij: de verbrede weg, de verhuisde inboedel.", h: 3 }
+};
+
+/* ---------- Machines in de havens ---------- */
+const VERVOEG = [["werken", "werk"], ["worden", "word"], ["antwoorden", "antwoord"], ["vinden", "vind"], ["verhuizen", "verhuis"], ["beloven", "beloof"], ["laten", "laat"], ["wachten", "wacht"]];
+
+/* [infinitief, klank voor -⁠en, vlag-index of -1, stam, verleden tijd-uitgang, deelwoord, opmerking] */
+const KOFSCHIP = [
+  ["werken", "k", 1, "werk", "te", ["gewerk", "t"], ""],
+  ["wandelen", "l", -1, "wandel", "de", ["gewandel", "d"], ""],
+  ["verhuizen", "z", -1, "verhuis", "de", ["verhuis", "d"], "Je schrijft een s, maar de z uit de infinitief telt."],
+  ["beloven", "v", -1, "beloof", "de", ["beloof", "d"], "Je schrijft een f, maar de v uit de infinitief telt."],
+  ["wachten", "t", 0, "wacht", "te", ["gewacht", ""], "De stam eindigt al op t: tt in de verleden tijd, geen extra t in het deelwoord."],
+  ["antwoorden", "d", -1, "antwoord", "de", ["geantwoord", ""], "De stam eindigt al op d: dd in de verleden tijd, geen extra d in het deelwoord."],
+  ["blaffen", "f", 2, "blaf", "te", ["geblaf", "t"], ""],
+  ["poetsen", "s", 3, "poets", "te", ["gepoets", "t"], ""],
+  ["kuchen", "ch", 4, "kuch", "te", ["gekuch", "t"], ""],
+  ["stappen", "p", 5, "stap", "te", ["gestap", "t"], ""],
+  ["faxen", "x", 6, "fax", "te", ["gefax", "t"], "De x klinkt als ks en eindigt dus op een s-klank."],
+  ["lunchen", "sj", 4, "lunch", "te", ["gelunch", "t"], "Je schrijft ch, maar je hoort sj. Die klank is stemloos en telt dus mee."],
+  ["schrobben", "b", -1, "schrob", "de", ["geschrob", "d"], ""]
+];
+
+/* ===== Werking ===== */
+(function () {
+  "use strict";
+  const KEY = "kofschip-werkwoordspelling-v1";
+  let storageOK = true;
+  let S = {};
+  try {
+    localStorage.setItem(KEY + "-test", "1");
+    localStorage.removeItem(KEY + "-test");
+    S = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+  } catch (e) { storageOK = false; S = {}; }
+  S.ex = S.ex || {};
+  S.checks = S.checks || {};
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { storageOK = false; }
+    updateTop();
+  }
+
+  const app = document.getElementById("app");
+  const $ = (s, r) => (r || app).querySelector(s);
+  const $$ = (s, r) => Array.from((r || app).querySelectorAll(s));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const norm = s => String(s).trim().toLowerCase().replace(/[‘’`´]/g, "'").replace(/[‐-―]/g, "-").replace(/\s+/g, " ");
+  const strip = s => norm(s).normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const today = () => new Date().toLocaleDateString("nl-BE");
+  const blank = q => esc(q).replace(/___/g, '<span class="blank"></span><span class="sr">(invulplaats)</span>');
+  const vf = (st, ui) => `<span class="vf"><b class="st">${st}</b>${ui ? `<b class="ui">${ui}</b>` : ""}</span>`;
+  const sheepTip = (html) => `<aside class="tip"><svg aria-hidden="true"><use href="#sheep"/></svg><div><strong>Tip van het fokschaap</strong><p>${html}</p></div></aside>`;
+  const legend = `<p class="legend"><span><i style="background:var(--stam-bg);border:1.5px solid var(--stam)"></i>stam</span><span><i style="background:var(--uit-bg);border:1.5px solid var(--buoy)"></i>uitgang</span></p>`;
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const meter = (i, n) => `<div class="meter" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}"><span style="width:${Math.round(i / n * 100)}%"></span></div>`;
+  const head = (t, sub, back) => `<nav class="crumb" aria-label="Terug"><a href="#${back ? back[0] : ""}">${back ? back[1] : "Terug naar de route"}</a></nav><h1>${t}</h1>${sub ? `<p class="lede">${sub}</p>` : ""}`;
+
+  /* ---------- Stops en status ---------- */
+  const STOPS = [
+    { id: "instap", t: "Instaptoets", d: "15 vragen. Daarna krijg je een route op jouw maat." },
+    { id: "kompas", t: "Kompas", d: "Het beslisschema: van zin naar juiste uitgang." },
+    { id: "haven/1", t: "Haven 1: stam en tegenwoordige tijd", d: "ik word, jij wordt, word jij" },
+    { id: "haven/2", t: "Haven 2: verleden tijd", d: "'t kofschip: -⁠te(n) of -⁠de(n)" },
+    { id: "haven/3", t: "Haven 3: voltooid deelwoord", d: "gewerkt, verhuisd, de vergrote foto" },
+    { id: "haven/4", t: "Haven 4: gebiedende wijs", d: "Word lid! Meldt u zich aan." },
+    { id: "haven/5", t: "Haven 5: Engelse werkwoorden", d: "hij deletet, zij heeft gesaved" },
+    { id: "dek", t: "Oefendek", d: "Elf oefeningen, van invullen tot fouten zoeken." },
+    { id: "exit", t: "Exit ticket", d: "Acht vragen: heb je de kern beet?" },
+    { id: "verder", t: "Verder oefenen", d: "Zoek het op en test jezelf bij Team Taaladvies." }
+  ];
+  function exDone() { return EX.filter(e => S.ex[e.id]).length; }
+  function status(id) {
+    if (id === "instap") return S.instap ? { done: true, label: `${S.instap.s} op ${S.instap.t}` } : {};
+    if (id === "kompas") return S.kompas ? { done: true, label: "bekeken" } : {};
+    if (id.startsWith("haven/")) { const c = S.checks[id.slice(6)]; return c ? { done: true, label: `mini-check ${c.s} op ${c.t}` } : {}; }
+    if (id === "dek") { const n = exDone(); return n === EX.length ? { done: true, label: `${n} op ${EX.length} oefeningen` } : (n ? { label: `${n} op ${EX.length} oefeningen` } : {}); }
+    if (id === "exit") return S.exit ? { done: true, label: `${S.exit.s} op ${S.exit.t}` } : {};
+    if (id === "verder") return S.zoek ? { done: true, label: `zoekopdracht ${S.zoek.s} op ${S.zoek.t}` } : {};
+    return {};
+  }
+  function updateTop() {
+    const n = STOPS.filter(s => status(s.id).done).length;
+    document.getElementById("pill").textContent = `${n} van ${STOPS.length}`;
+    const cur = location.hash.replace(/^#\/?/, "").split("/")[0];
+    document.querySelectorAll(".top nav a").forEach(a => { if (a.dataset.nav === cur) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  }
+
+  /* ---------- Bouwstenen ---------- */
+  function mcQuiz(root, qs, onDone) {
+    let i = 0, score = 0; const dom = {}; const n = qs.length;
+    function show() {
+      const q = qs[i]; const ord = shuffle(q.o.map((_, k) => k));
+      const long = q.o.some(o => o.length > 24);
+      root.innerHTML = `<div class="quiz">${meter(i, n)}<p class="count">Vraag ${i + 1} van ${n}</p>
+        <p class="q" id="qtxt">${blank(q.q)}</p>
+        ${q.h ? `<a class="pagelink" href="${URLS[q.h]}" target="_blank" rel="noopener">Open de pagina bij Team Taaladvies (nieuw tabblad)</a>` : ""}
+        <div class="opts" role="group" aria-labelledby="qtxt">${ord.map(k => `<button type="button" class="opt${long ? " long" : ""}" data-k="${k}">${esc(q.o[k])}</button>`).join("")}</div>
+        <div class="fb" aria-live="polite"></div></div>`;
+      $$(".opt", root).forEach(b => b.addEventListener("click", () => pick(b, q)));
+    }
+    function pick(b, q) {
+      const k = +b.dataset.k, ok = k === q.a;
+      if (q.d) { dom[q.d] = dom[q.d] || [0, 0]; dom[q.d][1]++; if (ok) dom[q.d][0]++; }
+      if (ok) score++;
+      $$(".opt", root).forEach(x => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("is-right"); else if (x === b) x.classList.add("is-wrong"); });
+      const last = i === n - 1;
+      $(".fb", root).innerHTML = `<p class="verdict ${ok ? "ok" : "no"}"><strong>${ok ? "Juist." : "Niet juist."}</strong> ${esc(q.why)}</p><button type="button" class="btn next">${last ? "Bekijk je resultaat" : "Volgende vraag"}</button>`;
+      const nx = $(".next", root);
+      nx.addEventListener("click", () => { i++; if (i < n) show(); else onDone({ score, total: n, dom }); });
+      nx.focus();
+    }
+    show();
+  }
+
+  function gapEx(root, sets, onDone) {
+    let si = 0, score = 0;
+    const total = sets.reduce((a, s) => a + s.items.reduce((b, it) => b + it.g.length, 0), 0);
+    function show() {
+      const set = sets[si]; const gaps = [];
+      const items = set.items.map((it, ii) => {
+        const html = esc(it.s).replace(/\{(\d)\}/g, (m, k) => {
+          const g = it.g[+k]; const id = "g" + gaps.length;
+          gaps.push({ g, item: ii, first: it.s.startsWith("{" + k + "}"), tries: 0, done: false, id });
+          const w = Math.max(9, g[0].split("|")[0].length + 3);
+          return `<span class="gap"><input id="${id}" type="text" style="width:${w}ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Vul de juiste vorm in van ${esc(g[1])}"><span class="inf">(${esc(g[1])})</span></span>`;
+        });
+        return `<li class="gapitem${it.s.length > 220 ? " is-text" : ""}"><p class="sent">${html}</p><ul class="gapfb" data-item="${ii}" aria-live="polite"></ul></li>`;
+      }).join("");
+      root.innerHTML = `<div class="gapex">${meter(si, sets.length)}<p class="count">${esc(set.label)}</p>
+        <ol class="gaplist">${items}</ol><p class="formmsg" role="alert"></p><button type="button" class="btn check">Controleer</button></div>`;
+      const msg = $(".formmsg", root), btn = $(".check", root);
+      gaps.forEach(x => { x.inp = document.getElementById(x.id); x.inp.addEventListener("input", () => { x.inp.classList.remove("is-retry"); msg.textContent = ""; }); });
+      $(".gapex", root).addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); btn.click(); } });
+      const answer = x => { const a = x.g[0].split("|"); return { all: a, show: x.first ? cap(a[0]) : a[0] }; };
+      function fb() {
+        set.items.forEach((it, ii) => {
+          const list = $(`.gapfb[data-item="${ii}"]`, root);
+          list.innerHTML = gaps.filter(x => x.item === ii && x.state).map(x => {
+            const a = answer(x); const also = a.all.length > 1 ? ` Ook juist: <b>${esc(a.all.slice(1).join(", "))}</b>.` : "";
+            const pre = it.g.length > 1 ? `<span class="inf" style="margin:0 .4rem 0 0">(${esc(x.g[1])})</span>` : "";
+            if (x.state === "ok") return `<li class="ok">${pre}<strong>Juist:</strong> <b>${esc(a.show)}</b>. ${esc(x.g[3])}${also}</li>`;
+            if (x.state === "hint") return `<li class="hint">${pre}<strong>Nog niet juist.</strong> ${x.near ? "Je bent er bijna: kijk nog eens naar het trema of het teken op de letter." : esc(HINTS[x.g[2]])}</li>`;
+            return `<li class="no">${pre}<strong>Het juiste antwoord is</strong> <b>${esc(a.show)}</b>. ${esc(x.g[3])}${also}</li>`;
+          }).join("");
+        });
+      }
+      function check() {
+        const open = gaps.filter(x => !x.done);
+        const empty = open.filter(x => !x.inp.value.trim());
+        if (empty.length) { msg.textContent = empty.length === 1 ? "Vul eerst het lege vakje in." : "Vul eerst alle vakjes in."; empty[0].inp.focus(); return; }
+        open.forEach(x => {
+          const a = answer(x), v = x.inp.value;
+          const hit = a.all.find(y => norm(y) === norm(v));
+          if (hit) { x.done = true; x.state = "ok"; if (x.tries === 0) score++; x.inp.readOnly = true; x.inp.classList.remove("is-retry"); x.inp.classList.add("is-right"); }
+          else {
+            x.tries++; x.near = a.all.some(y => strip(y) === strip(v));
+            if (x.tries >= 2) { x.done = true; x.state = "shown"; x.inp.readOnly = true; x.inp.classList.remove("is-retry"); x.inp.classList.add("is-wrong"); }
+            else { x.state = "hint"; x.inp.classList.add("is-retry"); }
+          }
+        });
+        fb();
+        if (gaps.every(x => x.done)) {
+          msg.textContent = "";
+          const last = si === sets.length - 1;
+          btn.textContent = last ? "Bekijk je resultaat" : "Volgende reeks";
+          btn.removeEventListener("click", check);
+          btn.addEventListener("click", () => { si++; if (si < sets.length) { show(); window.scrollTo(0, 0); } else onDone(score, total); });
+        } else {
+          msg.textContent = "Verbeter de oranje vakjes en controleer opnieuw. Je krijgt nog één kans.";
+          const r = gaps.find(x => !x.done); if (r) r.inp.focus();
+        }
+      }
+      btn.addEventListener("click", check);
+    }
+    show();
+  }
+
+  function sortEx(root, items, onDone) {
+    let i = 0, score = 0; const n = items.length;
+    function show() {
+      const [s, inf, type, ans, why] = items[i];
+      root.innerHTML = `<div class="sortex">${meter(i, n)}<p class="count">Zin ${i + 1} van ${n}</p>
+        <p class="q">${esc(s).replace("{0}", '<span class="blank"></span>')} <span class="inf">(${esc(inf)})</span></p>
+        <div class="step"><p><strong>Stap 1.</strong> Wat komt er op de lege plaats?</p>
+          <div class="choice"><button type="button" data-t="pv">Persoonsvorm in de tegenwoordige tijd</button><button type="button" data-t="vd">Voltooid deelwoord</button></div>
+          <div class="fb fb1" aria-live="polite"></div></div>
+        <div class="step s2" hidden><p><strong>Stap 2.</strong> <label for="sx">Schrijf de juiste vorm van ${esc(inf)}.</label></p>
+          <div class="fixrow"><input id="sx" type="text" style="width:16ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn check">Controleer</button></div>
+          <div class="fb fb2" aria-live="polite"></div></div></div>`;
+      let tries = 0;
+      $$(".choice button", root).forEach(b => b.addEventListener("click", () => {
+        const ok = b.dataset.t === type; if (ok) score++;
+        $$(".choice button", root).forEach(x => { x.disabled = true; if (x.dataset.t === type) x.classList.add("is-right"); else if (x === b) x.classList.add("is-wrong"); });
+        const naam = type === "pv" ? "een persoonsvorm in de tegenwoordige tijd" : "een voltooid deelwoord";
+        $(".fb1", root).innerHTML = `<p class="verdict ${ok ? "ok" : "no"}"><strong>${ok ? "Juist." : "Niet juist."}</strong> Het is ${naam}.</p>`;
+        $(".s2", root).hidden = false; $("#sx", root).focus();
+      }));
+      const inp = $("#sx", root), btn = $(".check", root), fb2 = $(".fb2", root);
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") btn.click(); });
+      function finish(ok) {
+        inp.readOnly = true; btn.remove();
+        fb2.innerHTML = `<p class="verdict ${ok ? "ok" : "no"}"><strong>${ok ? "Juist:" : "Het juiste antwoord is"}</strong> <b>${esc(ans)}</b>. ${esc(why)}</p><button type="button" class="btn next">${i === n - 1 ? "Bekijk je resultaat" : "Volgende zin"}</button>`;
+        const nx = $(".next", root); nx.addEventListener("click", () => { i++; if (i < n) show(); else onDone(score, n * 2); }); nx.focus();
+      }
+      btn.addEventListener("click", () => {
+        const v = inp.value;
+        if (!v.trim()) { fb2.innerHTML = `<p class="formmsg">Vul eerst een antwoord in.</p>`; inp.focus(); return; }
+        if (norm(v) === norm(ans)) { if (tries === 0) score++; finish(true); }
+        else { tries++; if (tries >= 2) finish(false); else { fb2.innerHTML = `<p class="verdict hint"><strong>Nog niet juist.</strong> ${esc(type === "pv" ? "Zoek het onderwerp. Derde persoon enkelvoud krijgt stam + t." : HINTS.vd)} Je krijgt nog één kans.</p>`; inp.focus(); inp.select(); } }
+      });
+    }
+    show();
+  }
+
+  function findErr(root, data, onDone) {
+    let sent = 0;
+    const toks = data.tekst.split(" ").map(t => { const m = t.match(/^(.*?)([.,?!;:]*)$/); const o = { w: m[1], p: m[2], s: sent }; if (/[.?!]/.test(m[2])) sent++; return o; });
+    const keys = Object.keys(data.fouten); const n = keys.length;
+    let fixed = 0, score = 0, miss = 0, cur = null, tries = 0;
+    root.innerHTML = `<div class="finderr"><div class="errtext"><h3>${esc(data.titel)}</h3><p style="margin:0">${toks.map((t, i) => `<button type="button" class="w" data-i="${i}">${esc(t.w)}</button>${esc(t.p)} `).join("")}</p></div>
+      <div class="errbar"><strong class="found">0 van ${n} fouten verbeterd</strong><button type="button" class="btn quiet tipbtn">Geef een tip</button></div>
+      <p class="formmsg" role="status"></p><div class="fixslot"></div></div>`;
+    const msg = $(".formmsg", root), slot = $(".fixslot", root);
+    const isErr = i => data.fouten[toks[i].w.toLowerCase()] && !toks[i].done;
+    function close() { slot.innerHTML = ""; if (cur !== null) { const b = $(`.w[data-i="${cur}"]`, root); b.classList.remove("is-sel"); } cur = null; }
+    function resolve(i, ok) {
+      const b = $(`.w[data-i="${i}"]`, root); const [good, why] = data.fouten[toks[i].w.toLowerCase()];
+      toks[i].done = true; fixed++; if (ok && tries === 0) score++;
+      b.textContent = good; b.disabled = true; b.classList.remove("is-sel", "is-tip"); b.classList.add(ok ? "is-fixed" : "is-shown");
+      $(".found", root).textContent = `${fixed} van ${n} fouten verbeterd`;
+      cur = null;
+      slot.innerHTML = `<p class="verdict ${ok ? "ok" : "no"}"><strong>${ok ? "Juist:" : "Het juiste antwoord is"}</strong> <b>${esc(good)}</b>. ${esc(why)}</p>${fixed === n ? `<button type="button" class="btn next">Bekijk je resultaat</button>` : ""}`;
+      if (fixed === n) { const nx = $(".next", root); nx.addEventListener("click", () => onDone(score, n, miss)); nx.focus(); $(".tipbtn", root).remove(); }
+    }
+    $$(".w", root).forEach(b => b.addEventListener("click", () => {
+      const i = +b.dataset.i; msg.textContent = "";
+      if (!isErr(i)) { miss++; b.classList.remove("is-miss"); void b.offsetWidth; b.classList.add("is-miss"); msg.textContent = `"${toks[i].w}" is juist geschreven. Zoek verder.`; return; }
+      close(); cur = i; tries = 0; b.classList.add("is-sel");
+      slot.innerHTML = `<div class="fixpanel"><p style="margin:0"><strong>Gevonden.</strong> <label for="fx">Hoe schrijf je "${esc(toks[i].w)}" hier juist?</label></p>
+        <div class="fixrow"><input id="fx" type="text" style="width:16ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="btn check">Controleer</button></div><div class="fb" aria-live="polite"></div></div>`;
+      const inp = $("#fx", root), btn = $(".check", root), fb = $(".fixpanel .fb", root);
+      inp.focus();
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") btn.click(); });
+      btn.addEventListener("click", () => {
+        const v = inp.value; const good = data.fouten[toks[i].w.toLowerCase()][0];
+        if (!v.trim()) { fb.innerHTML = `<p class="formmsg">Vul eerst een antwoord in.</p>`; inp.focus(); return; }
+        if (norm(v) === norm(good)) resolve(i, true);
+        else { tries++; if (tries >= 2) resolve(i, false); else { fb.innerHTML = `<p class="verdict hint"><strong>Nog niet juist.</strong> Is het een persoonsvorm of een voltooid deelwoord? Je krijgt nog één kans.</p>`; inp.focus(); inp.select(); } }
+      });
+    }));
+    $(".tipbtn", root).addEventListener("click", () => {
+      const i = toks.findIndex((t, k) => isErr(k)); if (i < 0) return;
+      const s = toks[i].s; const bs = $$(".w", root).filter(b => toks[+b.dataset.i].s === s);
+      bs.forEach(b => b.classList.add("is-tip")); setTimeout(() => bs.forEach(b => b.classList.remove("is-tip")), 3500);
+      msg.textContent = "In de gemarkeerde zin zit een fout.";
+    });
+  }
+
+  function matchEx(root, rounds, onDone, forms) {
+    let ri = 0, score = 0; const total = rounds.reduce((a, r) => a + r.rows.length, 0);
+    function show() {
+      const R = rounds[ri]; const n = R.rows.length;
+      const slots = Array(n).fill(null), locked = Array(n).fill(false), wrong = Array(n).fill(false);
+      const order = shuffle(R.rows.map((_, k) => k)); let sel = null, first = true, note = "";
+      function draw(focusSel) {
+        const placed = slots.filter(x => x !== null);
+        const all = locked.every(Boolean);
+        root.innerHTML = `<div class="matchex${forms ? " forms" : ""}">${meter(ri, rounds.length)}<p class="count">Ronde ${ri + 1} van ${rounds.length}</p><p class="lede" style="font-size:1.05rem">${esc(R.intro)} Kies een kaartje en tik daarna op de plaats waar het hoort.</p>
+          <ol class="mrows">${R.rows.map((r, k) => `<li class="${locked[k] ? "is-locked" : ""}"><p class="msent">${forms ? blank(r.s) : r.s}</p>
+            <button type="button" class="slot${slots[k] !== null ? " filled" : ""}${wrong[k] ? " was-wrong" : ""}" data-r="${k}" ${locked[k] ? "disabled" : ""} aria-label="Plaats bij zin ${k + 1}: ${slots[k] !== null ? esc(R.rows[slots[k]].a) : "leeg"}">${slots[k] !== null ? esc(R.rows[slots[k]].a) : (wrong[k] ? "Probeer een ander kaartje" : "Leg hier een kaartje")}</button>
+            ${locked[k] && all ? `<p class="mwhy">${esc(r.why)}</p>` : ""}</li>`).join("")}</ol>
+          ${all ? "" : `<div class="pool" role="group" aria-label="Kaartjes">${order.filter(k => !placed.includes(k)).map(k => `<button type="button" class="chip" data-c="${k}" aria-pressed="${sel === k}">${esc(R.rows[k].a)}</button>`).join("") || "<p>Alle kaartjes liggen op hun plaats.</p>"}</div>`}
+          <p class="formmsg" role="alert">${esc(note)}</p>
+          <button type="button" class="btn act">${all ? (ri === rounds.length - 1 ? "Bekijk je resultaat" : "Volgende ronde") : "Controleer"}</button></div>`;
+        note = "";
+        $$(".chip", root).forEach(c => c.addEventListener("click", () => { const k = +c.dataset.c; sel = sel === k ? null : k; draw(".chip[aria-pressed='true']"); }));
+        $$(".slot", root).forEach(b => b.addEventListener("click", () => {
+          const r = +b.dataset.r;
+          if (sel !== null) { slots[r] = sel; sel = null; wrong[r] = false; }
+          else if (slots[r] !== null) { slots[r] = null; }
+          else { note = "Kies eerst een kaartje uit de donkere balk."; }
+          draw(`.slot[data-r="${r}"]`);
+        }));
+        $(".act", root).addEventListener("click", () => {
+          if (all) { ri++; if (ri < rounds.length) { show(); window.scrollTo(0, 0); } else onDone(score, total); return; }
+          if (slots.some((x, k) => x === null && !locked[k])) { note = "Geef eerst elke zin een kaartje."; draw(".act"); return; }
+          let bad = 0;
+          slots.forEach((x, k) => { if (locked[k]) return; if (R.rows[x].a === R.rows[k].a) { locked[k] = true; if (first) score++; } else { slots[k] = null; wrong[k] = true; bad++; } });
+          first = false;
+          note = bad ? `${bad === 1 ? "Eén kaartje ligt" : bad + " kaartjes liggen"} nog niet goed. Probeer opnieuw.` : "";
+          draw(".act");
+        });
+        if (focusSel) { const f = $(focusSel, root); if (f) f.focus(); }
+      }
+      draw();
+    }
+    show();
+  }
+
+  function resultHtml(score, total, extra) {
+    const p = total ? score / total : 0;
+    const txt = p >= 0.85 ? "Sterk gevaren. Deze regels zitten goed." : p >= 0.6 ? "Je bent op koers. Bekijk de uitleg bij je fouten en probeer het nog eens." : "Nog wat tegenwind. Lees de regelkaart opnieuw en probeer het daarna nog eens.";
+    return `<div class="result" tabindex="-1"><div class="stamp">${p >= 0.85 ? "volle<br>zeilen" : p >= 0.6 ? "op<br>koers" : "blijf<br>oefenen"}</div>
+      <p class="count" style="margin-top:0">Jouw resultaat</p><p class="score">${score}<small> op ${total}</small></p><p>${txt}</p>${extra || ""}</div>`;
+  }
+  const bars = (dom) => `<div class="bars">${[1, 2, 3, 4, 5].filter(d => dom[d]).map(d => `<div><span>${HAVEN_NAMEN[d]}</span><strong>${dom[d][0]} op ${dom[d][1]}</strong>${meter(dom[d][0], dom[d][1])}</div>`).join("")}</div>`;
+
+  /* ---------- Oefeningen ---------- */
+  const EX = [
+    { id: "a", t: "Tegenwoordige tijd", k: "Invullen", h: 1, intro: "Vul de juiste vorm in de tegenwoordige tijd in. Let goed op elke je: is het jij of jouw?", run: (r, d) => gapEx(r, OEF_A, d) },
+    { id: "b", t: "Kies de juiste vorm", k: "Meerkeuze", h: 3, intro: "Persoonsvorm of voltooid deelwoord? Kies de vorm die in de zin past.", run: (r, d) => mcQuiz(r, OEF_B, x => d(x.score, x.total)) },
+    { id: "c", t: "Persoonsvorm of voltooid deelwoord?", k: "Sorteren en invullen", h: 3, intro: "Beslis eerst wat er moet komen. Schrijf daarna de juiste vorm.", run: (r, d) => sortEx(r, OEF_C, d) },
+    { id: "d", t: "Voltooid deelwoord", k: "Invullen", h: 3, intro: "Vul het voltooid deelwoord in. In reeks 3 en 4 staat het voor een zelfstandig naamwoord.", run: (r, d) => gapEx(r, OEF_D, d) },
+    { id: "e", t: "Verleden tijd", k: "Invullen", h: 2, intro: "Zet de werkwoorden in de verleden tijd. Niet alle werkwoorden zijn regelmatig.", run: (r, d) => gapEx(r, OEF_E, d) },
+    { id: "f", t: "Zoek de fout", k: "Fouten zoeken", h: 3, intro: "In deze tekst staan zeven spelfouten. Tik op een woord dat fout geschreven is en verbeter het.", run: (r, d) => findErr(r, OEF_F, d) },
+    { id: "g", t: "Gebiedende wijs", k: "Meerkeuze", h: 4, intro: "Met of zonder t? Kijk of er een onderwerp in de zin staat.", run: (r, d) => mcQuiz(r, OEF_G, x => d(x.score, x.total)) },
+    { id: "h", t: "Engelse werkwoorden koppelen", k: "Koppelen", h: 5, intro: "Zes zinnen, zes vormen. Welke vorm hoort bij welke zin?", run: (r, d) => matchEx(r, OEF_H, d, true) },
+    { id: "i", t: "Werkwoorden van vreemde oorsprong", k: "Invullen", h: 5, intro: "Vul de juiste vorm in. Tenzij de zin duidelijk iets anders vraagt, gebruik je de tegenwoordige tijd.", run: (r, d) => gapEx(r, OEF_I, d) },
+    { id: "j", t: "Waarom schrijf je het zo?", k: "Koppelen", h: 1, intro: "Een vorm juist schrijven is één ding. Kun je ook uitleggen waarom?", run: (r, d) => matchEx(r, OEF_J, d, false) },
+    { id: "k", t: "Totaaloefening", k: "Invullen", h: 1, intro: "Alles door elkaar: tegenwoordige tijd, verleden tijd, deelwoorden en bevelen.", run: (r, d) => gapEx(r, OEF_K, d) }
+  ];
+
+  /* ---------- Schermen ---------- */
+  function vHome() {
+    const next = STOPS.find(s => !status(s.id).done);
+    const adv = S.instap ? S.instap.adv || [] : [];
+    const ship = `<svg class="ship" viewBox="0 0 420 320" role="img" aria-label="Een zeilschip met aan de vlaggenlijn de letters t, k, f, s, ch en p. Op het dek staat een schaap.">
+      <g class="bob"><path d="M70 222L210 40l140 182" fill="none" stroke="#0f2a43" stroke-width="2"/>
+      <path d="M210 34v188" stroke="#0f2a43" stroke-width="5" stroke-linecap="round"/>
+      <path d="M203 66v138h-91z" fill="#fff" stroke="#0f2a43" stroke-width="3" stroke-linejoin="round"/><path d="M217 86v118h78z" fill="#fff" stroke="#0f2a43" stroke-width="3" stroke-linejoin="round"/>
+      ${[[112, 167, "T", "#ffc83d", "#0f2a43"], [143, 127, "K", "#086f6b", "#fff"], [174, 87, "F", "#fff", "#0f2a43"], [238, 76, "S", "#ef6a1a", "#fff"], [266, 113, "CH", "#0f2a43", "#fff"], [294, 149, "P", "#ffc83d", "#0f2a43"]].map(f => `<g transform="translate(${f[0]} ${f[1]})"><rect x="-17" y="0" width="34" height="25" rx="3" fill="${f[3]}" stroke="#0f2a43" stroke-width="2"/><text x="0" y="18.5" text-anchor="middle" font-family="Bricolage Grotesque, Arial Narrow, sans-serif" font-weight="800" font-size="16" fill="${f[4]}">${f[2]}</text></g>`).join("")}
+      <use href="#sheep" x="298" y="176" width="56" height="49"/>
+      <path d="M56 222h308l-30 50q-124 14-248 0z" fill="#0f2a43"/><path d="M68 238h284" stroke="#ef6a1a" stroke-width="5"/></g>
+      <path d="M12 290q25-16 50 0t50 0 50 0 50 0 50 0 50 0 50 0 48 0" fill="none" stroke="#086f6b" stroke-width="4" stroke-linecap="round"/>
+      <path d="M40 308q25-14 50 0t50 0 50 0 50 0 50 0 50 0 48 0" fill="none" stroke="#086f6b" stroke-width="3" stroke-linecap="round" opacity=".45"/></svg>`;
+    app.innerHTML = `<section class="hero"><div><h1><span>Word jij</span><span>of wordt jij?</span></h1>
+        <p class="lede">Vaar mee op 't kofschip en krijg de werkwoordspelling onder de knie, van stam tot voltooid deelwoord.</p>
+        <ul class="goals"><li>Je begrijpt de regels van de werkwoordspelling.</li><li>Je vervoegt werkwoorden juist, in korte en in lange zinnen.</li><li>Je kunt uitleggen waarom je een werkwoord zo schrijft.</li></ul>
+        <div class="btnrow"><a class="btn" href="#${next ? next.id : "logboek"}">${!S.instap && !exDone() ? "Start met de instaptoets" : next ? "Vaar verder: " + next.t.split(":")[0] : "Bekijk je logboek"}</a></div></div>${ship}</section>
+      ${S.instap ? `<p class="note">Jouw route na de instaptoets: ${["", "de volledige route. Leg aan in elke haven en doe daarna de oefeningen.", adv.length ? "de gerichte route. Bezoek zeker de havens met een oranje label." : "de gerichte route. Herhaal de havens waar je twijfelt.", "de snelle route. Ga meteen naar het oefendek; de havens zijn je naslagwerk."][S.instap.route]}</p>` : ""}
+      ${storageOK ? "" : `<p class="note">Deze browser bewaart je voortgang niet. Kopieer je resultaat in het logboek voor je de pagina sluit.</p>`}
+      <h2>De vaarroute</h2>
+      <ol class="route">${STOPS.map((s, i) => { const st = status(s.id); const a = s.id.startsWith("haven/") && adv.includes(+s.id.slice(6)) && !st.done;
+        return `<li class="${st.done ? "is-done" : ""}${next && next.id === s.id ? " is-next" : ""}"><span class="buoy" aria-hidden="true">${i + 1}</span><a class="stop" href="#${s.id}"><strong>${s.t}</strong>${st.label ? `<span class="tag${st.done ? " done" : ""}">${st.label}</span>` : ""}${a ? `<span class="tag adv">aangeraden</span>` : ""}<span class="d">${s.d}</span></a></li>`; }).join("")}</ol>
+      <p class="foot"><a href="#logboek">Logboek en resultaten</a><a href="#leraar">Voor de leraar: leerplandoelen</a><span>Regels volgens Team Taaladvies van de Vlaamse overheid</span></p>`;
+  }
+
+  function vInstap() {
+    app.innerHTML = head("Instaptoets", "Vijftien vragen over alle regels. De toets telt niet mee: ze toont wat je al kunt en welke havens je best bezoekt.") + `<div id="zone"></div>`;
+    const zone = $("#zone");
+    const start = () => mcQuiz(zone, INSTAP, res => {
+      const route = res.score <= 8 ? 1 : res.score <= 12 ? 2 : 3;
+      const adv = [1, 2, 3, 4, 5].filter(d => res.dom[d] && res.dom[d][0] < res.dom[d][1]);
+      S.instap = { s: res.score, t: res.total, dom: res.dom, route, adv, date: today() }; save();
+      showRes();
+    });
+    function showRes() {
+      const I = S.instap;
+      const g = ["", "<strong>Volledige route.</strong> Je frist alle regels op. Leg aan in elke haven, doe telkens de mini-check en ga dan naar het oefendek. Twijfel je? Vraag hulp aan je leraar.",
+        "<strong>Gerichte route.</strong> Veel zit al goed. Bezoek de havens waar je fouten maakte en ga daarna naar het oefendek.",
+        "<strong>Snelle route.</strong> Je kent de regels. Ga meteen naar het oefendek; de regelkaarten blijven beschikbaar als naslag."][I.route];
+      zone.innerHTML = resultHtml(I.s, I.t, `<p>${g}</p>${bars(I.dom)}
+        <div class="btnrow">${I.route === 3 ? `<a class="btn" href="#dek">Naar het oefendek</a>` : `<a class="btn" href="#haven/${I.route === 1 ? 1 : (I.adv[0] || 1)}">Naar haven ${I.route === 1 ? 1 : (I.adv[0] || 1)}</a>`}<a class="btn quiet" href="#">Bekijk de route</a><button type="button" class="btn quiet again">Toets opnieuw maken</button></div>`);
+      $(".again", zone).addEventListener("click", start);
+      $(".result", zone).focus();
+    }
+    if (S.instap) showRes(); else start();
+  }
+
+  function vKompas() {
+    app.innerHTML = head("Kompas", "Twijfel je over een werkwoord? Beantwoord de vragen en het kompas wijst je de juiste uitgang.") + `<div id="zone"></div>`;
+    const zone = $("#zone"); let path = [], cur = "start";
+    function draw() {
+      const node = KOMPAS[cur];
+      const trail = path.length ? `<ol class="trail">${path.map(p => `<li><span>${esc(p[0])}</span><b>${esc(p[1])}</b></li>`).join("")}</ol>` : "";
+      if (node.r) {
+        if (!S.kompas) { S.kompas = true; save(); }
+        zone.innerHTML = trail + `<div class="kres" tabindex="-1"><h2>${esc(node.r)}</h2><p class="vfs">${node.vb.map(v => vf(v[0], v[1])).join("")}</p><p>${esc(node.body)}</p>
+          <div class="btnrow"><a class="btn" href="#haven/${node.h}">Lees de regel in haven ${node.h}</a><button type="button" class="btn quiet again">Nieuw werkwoord</button></div></div>`;
+        $(".again", zone).addEventListener("click", () => { path = []; cur = "start"; draw(); });
+        $(".kres", zone).focus();
+      } else {
+        zone.innerHTML = trail + `<div class="kq"><h2 id="kq" tabindex="-1">${esc(node.q)}</h2>${node.tip ? `<p class="help">${esc(node.tip)}</p>` : ""}
+          <div class="opts" role="group" aria-labelledby="kq">${node.o.map((o, k) => `<button type="button" class="opt long" data-k="${k}">${esc(o[0])}</button>`).join("")}</div>
+          ${path.length ? `<div class="btnrow"><button type="button" class="btn quiet back">Vorige vraag</button></div>` : ""}</div>`;
+        $$(".opt", zone).forEach(b => b.addEventListener("click", () => { const o = node.o[+b.dataset.k]; path.push([node.q, o[0], cur]); cur = o[1]; draw(); }));
+        const bk = $(".back", zone); if (bk) bk.addEventListener("click", () => { cur = path.pop()[2]; draw(); });
+        if (path.length) $("#kq", zone).focus();
+      }
+    }
+    draw();
+  }
+
+  const HAVENS = {
+    1: () => `<p class="lede">Alles begint bij de stam: wat je hoort als je -⁠en van de infinitief weglaat. Je schrijft de stam zoals elk ander woord.</p>
+      <p class="vfs"><span><span class="who">hakken</span>${vf("hak")}</span><span><span class="who">dromen</span>${vf("droom")}</span><span><span class="who">verhuizen</span>${vf("verhuis")}</span><span><span class="who">zeven</span>${vf("zeef")}</span><span><span class="who">doen</span>${vf("doe")}</span></p>${legend}
+      <section class="rule"><h3>Ik: alleen de stam</h3><p class="vfs"><span><span class="who">ik</span>${vf("word")}</span><span><span class="who">ik</span>${vf("antwoord")}</span><span><span class="who">ik</span>${vf("verhuis")}</span></p>
+        <ul><li>Een v of z aan het einde van de stam schrijf je als f of s: ik zeef, ik verhuis.</li><li>Bij glijden, houden, rijden en snijden mag de d wegvallen: ik houd of ik hou, ik rijd of ik rij.</li><li>Zijn is een buitenbeentje: ik ben.</li></ul></section>
+      <section class="rule"><h3>Jij, u, hij, zij, het: stam + t</h3><p class="vfs"><span><span class="who">jij</span>${vf("word", "t")}</span><span><span class="who">hij</span>${vf("antwoord", "t")}</span><span><span class="who">het</span>${vf("gebeur", "t")}</span><span><span class="who">u</span>${vf("verhuis", "t")}</span></p>
+        <ul><li>Eindigt de stam al op een t, dan komt er geen t bij: hij laat, u wacht.</li><li>Een vorm op dt krijg je dus alleen als de stam op een d eindigt: word + t, vind + t.</li></ul></section>
+      <section class="rule"><h3>Je of jij achter de persoonsvorm: geen t</h3>
+        <div class="pair"><div><small>je is het onderwerp en staat erachter</small><span class="ex">${vf("Word")} je vaak ziek?<br>Morgen ${vf("vind")} je de foto's online.</span></div><div><small>je is niet het onderwerp</small><span class="ex">Morgen ${vf("word", "t")} je man geopereerd.<br>Hij ${vf("vind", "t")} je wel.</span></div></div>
+        <p>Dat gebeurt in vragen en in zinnen die met een ander zinsdeel beginnen. Het geldt alleen voor je en jij, niet voor u: wordt u, vindt u.</p></section>
+      ${sheepTip("Vervang je door jij. Klopt de zin nog en staat jij achter de persoonsvorm? Dan schrijf je geen t. Kun je je alleen vervangen door jouw, dan is je geen onderwerp en krijg je stam + t: Werkt jouw vader die avond?")}
+      <section class="rule"><h3>Meervoud: de infinitief</h3><p class="vfs"><span><span class="who">wij</span>${vf("word", "en")}</span><span><span class="who">jullie</span>${vf("antwoord", "en")}</span><span><span class="who">zij</span>${vf("verhuiz", "en")}</span></p></section>
+      <section class="rule"><h3>Gij en ge: stam + t</h3><p>Gij en ge vervoeg je in de tegenwoordige tijd zoals hij, ook als ze achter de persoonsvorm staan: gij ${vf("word", "t")}, ${vf("word", "t")} gij, ge ${vf("loop", "t")}.</p></section>
+      <section class="rule"><h3>Zes bijzondere werkwoorden</h3><div class="tw"><table><tr><th>werkwoord</th><th>jij</th><th>u</th><th>hij, zij, het</th></tr>
+        <tr><td>hebben</td><td>hebt</td><td>hebt of heeft</td><td>heeft</td></tr><tr><td>zijn</td><td>bent</td><td>bent</td><td>is</td></tr><tr><td>kunnen</td><td>kunt of kan</td><td>kunt of kan</td><td>kan</td></tr>
+        <tr><td>willen</td><td>wilt of wil</td><td>wilt of wil</td><td>wil</td></tr><tr><td>zullen</td><td>zult of zal</td><td>zult of zal</td><td>zal</td></tr><tr><td>mogen</td><td>mag</td><td>mag</td><td>mag</td></tr></table></div></section>
+      <section class="machine"><h3>De vervoegmachine</h3><p>Kies een werkwoord en bekijk waar de t komt.</p><div class="picks" id="vpicks"></div><div class="out" id="vout"></div></section>`,
+    2: () => `<p class="lede">Kijk eerst of de klinker verandert. Blijft hij gelijk (werken, werkte), dan is het werkwoord regelmatig en kies je tussen -⁠te(n) en -⁠de(n). Verandert hij (vinden, vond), dan is het werkwoord onregelmatig.</p>
+      <section class="rule"><h3>Regelmatig: stam + te(n) of de(n)</h3><ol><li>Neem de infinitief en haal -⁠en weg: werk-en, verhuiz-en.</li><li>Luister naar de laatste klank. Is het een medeklinker uit 't kofschip (t, k, f, s, ch, p)? Dan krijg je -⁠te of -⁠ten. Ook de x en de sj-klank van lunchen tellen mee.</li><li>In alle andere gevallen krijg je -⁠de of -⁠den.</li></ol>
+        <p class="vfs">${vf("werk", "te")}${vf("blaf", "te")}${vf("lunch", "te")}${vf("wandel", "de")}${vf("schrob", "de")}${vf("kano", "de")}</p>${legend}
+        <ul><li>Enkelvoud: -⁠te of -⁠de. Meervoud: -⁠ten of -⁠den. Dat hoor je niet altijd, dus kijk naar het onderwerp.</li><li>Na een klinker komt altijd -⁠de(n): kanode, barbecuede. Let op skiën en taxiën: hij skiede, wij taxieden.</li></ul></section>
+      <section class="machine"><h3>Wie mag aan boord?</h3><p>Kies een werkwoord. Hangt de klank voor -⁠en aan de vlaggenlijn van 't kofschip?</p><div class="picks" id="kpicks"></div><div class="flags" id="kflags" aria-hidden="true"></div><div class="out" id="kout" aria-live="polite"></div></section>
+      <section class="rule"><h3>Stam op t of d: twee keer dezelfde letter</h3><p class="vfs">${vf("wacht", "te")}${vf("wacht", "ten")}${vf("antwoord", "de")}${vf("antwoord", "den")}</p>
+        <div class="pair"><div><small>tegenwoordige tijd</small><span class="ex">Wij wachten nu op de bus.</span></div><div><small>verleden tijd</small><span class="ex">Wij wachtten gisteren op de bus.</span></div></div></section>
+      <section class="rule"><h3>V en z: de klank telt, niet de letter</h3><p>In verhuizen en beloven hoor je voor -⁠en een z en een v. Die zitten niet in 't kofschip, dus krijg je -⁠de(n). Je schrijft de stam wel met s of f.</p><p class="vfs">${vf("verhuis", "de")}${vf("beloof", "de")}${vf("bloos", "den")}</p></section>
+      ${sheepTip("Kijk dus niet naar de ik-vorm, maar naar de infinitief. Ik verhuis eindigt op een s, maar in verhuizen staat een z. Daarom: verhuisde.")}
+      <section class="rule"><h3>Onregelmatig: een eigen vorm</h3><p>Het enkelvoud is de verledentijdsvorm zonder uitgang, het meervoud krijgt -⁠en.</p><p class="vfs">${vf("vond")}${vf("bad")}${vf("riep")}${vf("vond", "en")}${vf("bad", "en")}</p>
+        <ul><li>De verleden tijd eindigt nooit op dt: hij vond, zij bad, hij werd.</li><li>Alleen bij gij en ge komt er een t bij, maar die vormen schrijf je zelden: gij liept, vondt ge.</li></ul></section>`,
+    3: () => `<p class="lede">Het voltooid deelwoord staat bij hebben, zijn of worden. Het volgt de verleden tijd.</p>
+      <section class="rule"><h3>-⁠te(n) geeft t, -⁠de(n) geeft d</h3><div class="tw"><table><tr><th>verleden tijd</th><th>voltooid deelwoord</th></tr>
+        <tr><td>${vf("hark", "te")}</td><td>${vf("gehark", "t")}</td></tr><tr><td>${vf("dweil", "de")}</td><td>${vf("gedweil", "d")}</td></tr><tr><td>${vf("verhuis", "de")}</td><td>${vf("verhuis", "d")}</td></tr><tr><td>${vf("beloof", "de")}</td><td>${vf("beloof", "d")}</td></tr></table></div>${legend}
+        <ul><li>Eindigt de stam al op t of d, dan komt er niets bij: gewacht, geantwoord, vergroot, gered.</li><li>Een voltooid deelwoord eindigt nooit op dt.</li><li>Na be-, ge-, her-, ont- en ver- komt er geen ge- bij: beloofd, herenigd, verhuisd.</li><li>Botsen de klinkers na ge-, dan schrijf je een trema: geëist, geïllustreerd, geüpgraded.</li></ul></section>
+      <section class="rule"><h3>Onregelmatig: vaak op -⁠en</h3><p>Onregelmatige werkwoorden hebben meestal een andere klinker en eindigen vaak op -⁠en. Daar bestaat geen vaste regel voor.</p><p class="vfs">${vf("gelop", "en")}${vf("gevond", "en")}${vf("verwet", "en")}${vf("gezocht")}</p></section>
+      <section class="rule"><h3>Persoonsvorm of deelwoord?</h3><p>Ze klinken hetzelfde, maar je schrijft ze anders.</p>
+        <div class="pair"><div><small>persoonsvorm: stam + t</small><span class="ex">Het ${vf("gebeur", "t")} elke dag.<br>Zij ${vf("vermoed", "t")} iets.<br>Hij ${vf("verhuis", "t")} morgen.</span></div><div><small>voltooid deelwoord</small><span class="ex">Het is gisteren ${vf("gebeur", "d")}.<br>Zij heeft iets ${vf("vermoed")}.<br>Hij is ${vf("verhuis", "d")}.</span></div></div></section>
+      ${sheepTip("Twijfel je? Vervang het werkwoord door nemen. Hoor je neemt, dan is het een persoonsvorm. Hoor je genomen, dan is het een voltooid deelwoord.")}
+      <section class="rule"><h3>Voor een zelfstandig naamwoord: + e</h3><p>Gebruik je het deelwoord als bijvoeglijk naamwoord, dan komt er een e bij. Je schrijft het zoals elk ander bijvoeglijk naamwoord, dus zo kort mogelijk.</p>
+        <div class="tw"><table><tr><th>deelwoord</th><th>als bijvoeglijk naamwoord</th><th>zoals</th></tr>
+        <tr><td>vergroot</td><td>de <b>vergrote</b> foto</td><td>groot, grote</td></tr><tr><td>verbreed</td><td>de <b>verbrede</b> straat</td><td>breed, brede</td></tr><tr><td>bezet</td><td>de <b>bezette</b> stad</td><td>net, nette</td></tr><tr><td>verhuisd</td><td>de <b>verhuisde</b> inboedel</td><td></td></tr><tr><td>verwacht</td><td>het <b>verwachte</b> kind</td><td></td></tr></table></div>
+        <p>Een dubbele d of t schrijf je alleen als de infinitief die ook heeft: bezetten geeft bezette, bekladden geeft bekladde. Vergrootte en verbreedde bestaan ook, maar dat is de verleden tijd.</p></section>`,
+    4: () => `<p class="lede">Met de gebiedende wijs geef je een bevel of een raad. De werkwoordsvorm staat vooraan en er is geen onderwerp.</p>
+      <section class="rule"><h3>Geen onderwerp: de ik-vorm</h3><p class="vfs">${vf("Word")}${vf("Meld")}${vf("Wend")}${vf("Zeef")}${vf("Ga")}</p>
+        <p class="ex">Word vandaag nog lid. Meld u aan bij de balie. Wend u tot het secretariaat. Zeef de bloem.</p>
+        <ul><li>Bij glijden, houden, rijden en snijden mag de d wegvallen: houd of hou je aan de regels, snijd of snij het vlees.</li><li>De gebiedende wijs van zijn is wees: wees voorzichtig.</li></ul></section>
+      <section class="rule"><h3>Jij of u als onderwerp: de gewone vorm</h3><p>Staat het onderwerp jij of u er toch bij, dan gebruik je de vorm die bij dat onderwerp hoort.</p>
+        <div class="pair"><div><small>geen onderwerp</small><span class="ex">${vf("Meld")} u aan bij de balie.<br>${vf("Houd")} u aan de regels.</span></div><div><small>u is het onderwerp</small><span class="ex">${vf("Meld", "t")} u zich aan bij de balie.<br>${vf("Houd", "t")} u zich aan de regels.</span></div></div>
+        <p class="ex">Ga jij maar naar huis. Kom jij eens hier.</p></section>
+      ${sheepTip("Zoek het woordje zich. Staat het erbij, dan is u het onderwerp en schrijf je stam + t. Staat het er niet, dan is u geen onderwerp: Meld u aan.")}
+      <section class="rule"><h3>Vaste combinaties met een t</h3><p>De oude gebiedende wijs op -⁠t leeft alleen nog in vaste combinaties: komt allen tezamen, bezint eer ge begint.</p></section>`,
+    5: () => `<p class="lede">Engelse werkwoorden vervoeg je zoals regelmatige Nederlandse werkwoorden. Je vertrekt van de Engelse stam.</p>
+      <section class="rule"><h3>De stam: het Engelse werkwoord</h3><p>Eindigt de Engelse stam op een e, dan blijft die staan.</p><p class="vfs">${vf("save")}${vf("delete")}${vf("fax")}${vf("lease")}${vf("upgrade")}</p>
+        <div class="tw"><table><tr><th>uitzondering</th><th>voorbeelden</th></tr>
+        <tr><td>Dubbele medeklinker wordt enkel</td><td>grill wordt gril, floss wordt flos, volleybal</td></tr><tr><td>Maar niet als de klinker Engels klinkt</td><td>baseball, pass</td></tr>
+        <tr><td>Lange oo: dubbele o, geen eind-e</td><td>promote wordt promoot, score wordt scoor, quote wordt quoot</td></tr><tr><td>Stam op -⁠le: twee vormen juist</td><td>google of googel, scrabble of scrabbel; alleen recycle heeft één vorm</td></tr></table></div></section>
+      <section class="rule"><h3>Vervoegen zoals werken</h3><div class="tw"><table><tr><th>stam</th><th>hij</th><th>verleden tijd</th><th>deelwoord</th></tr>
+        <tr><td>${vf("fax")}</td><td>${vf("fax", "t")}</td><td>${vf("fax", "te")}</td><td>${vf("gefax", "t")}</td></tr><tr><td>${vf("delete")}</td><td>${vf("delete", "t")}</td><td>${vf("delete", "te")}</td><td>${vf("gedelete", "t")}</td></tr>
+        <tr><td>${vf("race")}</td><td>${vf("race", "t")}</td><td>${vf("race", "te")}</td><td>${vf("gerace", "t")}</td></tr><tr><td>${vf("save")}</td><td>${vf("save", "t")}</td><td>${vf("save", "de")}</td><td>${vf("gesave", "d")}</td></tr>
+        <tr><td>${vf("upgrade")}</td><td>${vf("upgrade", "t")}</td><td>${vf("upgrade", "de")}</td><td>${vf("geüpgrade", "d")}</td></tr><tr><td>${vf("barbecue")}</td><td>${vf("barbecue", "t")}</td><td>${vf("barbecue", "de")}</td><td>${vf("gebarbecue", "d")}</td></tr>
+        <tr><td>${vf("scoor")}</td><td>${vf("scoor", "t")}</td><td>${vf("scoor", "de")}</td><td>${vf("gescoor", "d")}</td></tr></table></div>${legend}</section>
+      ${sheepTip("Luister naar de klank voor de eind-e. Delete: een t, dus deletete en gedeletet. Race: een s, dus racete en geracet. Save: een v, dus savede en gesaved.")}
+      <section class="rule"><h3>Soms zijn twee vormen juist</h3><p>Kan de laatste medeklinker van de stam stemloos of stemhebbend klinken, dan mag je in de verleden tijd en het deelwoord kiezen tussen t en d.</p>
+        <div class="tw"><table><tr><th>werkwoord</th><th>verleden tijd</th><th>deelwoord</th></tr><tr><td>leasen</td><td>leaseten of leaseden</td><td>geleaset of geleased</td></tr><tr><td>golfen</td><td>golften of golfden</td><td>gegolft of gegolfd</td></tr><tr><td>briefen</td><td>brieften of briefden</td><td>gebrieft of gebriefd</td></tr></table></div><p>Hetzelfde geldt voor bridgen, cruisen en housen.</p></section>`
+  };
+
+  function vHaven(n) {
+    if (!HAVENS[n]) return vHome();
+    app.innerHTML = head(`Haven ${n}: ${HAVEN_NAMEN[n].toLowerCase()}`, "") + HAVENS[n]() +
+      `<p><a class="src" href="${URLS[n]}" target="_blank" rel="noopener">Lees de volledige regel bij Team Taaladvies</a></p>
+      <h2>Mini-check</h2><p>Drie vragen om te zien of de regel blijft hangen.</p><div id="zone"></div>`;
+    if (n === 1) {
+      const out = $("#vout"), picks = $("#vpicks");
+      const drawV = (k) => {
+        const [inf, st] = VERVOEG[k]; const t = st.endsWith("t") ? "" : "t";
+        picks.innerHTML = VERVOEG.map((v, i) => `<button type="button" aria-pressed="${i === k}" data-k="${i}">${v[0]}</button>`).join("");
+        $$("button", picks).forEach(b => b.addEventListener("click", () => { drawV(+b.dataset.k); $(`button[data-k="${b.dataset.k}"]`, picks).focus(); }));
+        out.innerHTML = `<table><tr><td>ik</td><td>ik ${vf(st)}</td></tr><tr><td>jij voor de persoonsvorm</td><td>jij ${vf(st, t)}</td></tr><tr><td>jij achter de persoonsvorm</td><td>${vf(st)} jij</td></tr>
+          <tr><td>u, hij, zij, het</td><td>hij ${vf(st, t)}</td></tr><tr><td>hij achter de persoonsvorm</td><td>${vf(st, t)} hij</td></tr><tr><td>wij, jullie, zij</td><td>wij ${vf(inf.slice(0, -2), "en")}</td></tr></table>${t ? "" : `<p style="margin:.5rem 0 0">De stam ${st} eindigt al op t: er komt geen extra t bij.</p>`}`;
+      };
+      drawV(1);
+    }
+    if (n === 2) {
+      const FL = ["T", "K", "F", "S", "CH", "P", "X"]; const out = $("#kout"), picks = $("#kpicks"), flags = $("#kflags");
+      const drawK = (k) => {
+        const [inf, kl, fi, st, ui, vd, opm] = KOFSCHIP[k];
+        picks.innerHTML = KOFSCHIP.map((v, i) => `<button type="button" aria-pressed="${i === k}" data-k="${i}">${v[0]}</button>`).join("");
+        $$("button", picks).forEach(b => b.addEventListener("click", () => { drawK(+b.dataset.k); $(`button[data-k="${b.dataset.k}"]`, picks).focus(); }));
+        flags.innerHTML = FL.map((f, i) => `<span class="flag${i === fi ? " on" : ""}">${f}</span>`).join("");
+        out.innerHTML = `<p style="margin:0 0 .5rem"><span class="splash">${fi >= 0 ? `Aan boord: je hoort ${kl} voor -⁠en.` : `Plons: je hoort ${kl} voor -⁠en, en die klank hangt niet aan de lijn.`}</span></p>
+          <table><tr><td>verleden tijd</td><td>${vf(st, ui)} ${vf(st, ui + "n")}</td></tr><tr><td>voltooid deelwoord</td><td>${vf(vd[0], vd[1])}</td></tr></table>${opm ? `<p style="margin:.5rem 0 0">${opm}</p>` : ""}`;
+      };
+      drawK(0);
+    }
+    const zone = $("#zone");
+    const start = () => mcQuiz(zone, CHECKS[n], res => { const old = S.checks[n]; S.checks[n] = { s: old ? Math.max(old.s, res.score) : res.score, t: res.total, date: today() }; save(); done(res); });
+    function done(res) {
+      zone.innerHTML = resultHtml(res.score, res.total, `<div class="btnrow">${n < 5 ? `<a class="btn" href="#haven/${n + 1}">Vaar door naar haven ${n + 1}</a>` : `<a class="btn" href="#dek">Naar het oefendek</a>`}<a class="btn quiet" href="#oef/${EX.find(e => e.h === n).id}">Oefen deze regel</a><button type="button" class="btn quiet again">Mini-check opnieuw</button></div>`);
+      $(".again", zone).addEventListener("click", start); $(".result", zone).focus();
+    }
+    start();
+  }
+
+  function vDek() {
+    app.innerHTML = head("Oefendek", "Elf oefeningen. Je kiest zelf de volgorde; na elk antwoord lees je welke regel erbij hoort. Je beste score blijft bewaard.") +
+      `<ol class="deck">${EX.map((e, i) => { const r = S.ex[e.id]; return `<li class="${r ? "is-done" : ""}"><a href="#oef/${e.id}"><span class="lt" aria-hidden="true">${String.fromCharCode(65 + i)}</span><strong>${e.t}</strong><span class="m">${e.k}, haven ${e.h}</span>${r ? `<span class="tag done">beste score ${r.best} op ${r.total}</span>` : `<span class="tag">nog te doen</span>`}</a></li>`; }).join("")}</ol>
+      <div class="btnrow"><a class="btn" href="#exit">Klaar? Naar het exit ticket</a></div>`;
+  }
+
+  function vOef(id) {
+    const i = EX.findIndex(e => e.id === id); if (i < 0) return vDek();
+    const e = EX[i];
+    app.innerHTML = head(`${String.fromCharCode(65 + i)}. ${e.t}`, e.intro, ["dek", "Terug naar het oefendek"]) + `<p class="noprint" style="margin-top:0"><a href="#haven/${e.h}">Regel vergeten? Bekijk haven ${e.h}</a></p><div id="zone"></div>`;
+    const zone = $("#zone");
+    const start = () => e.run(zone, (score, total, miss) => {
+      const old = S.ex[id];
+      S.ex[id] = { best: old ? Math.max(old.best, score) : score, last: score, total, n: old ? old.n + 1 : 1, date: today() }; save();
+      const nx = EX[i + 1];
+      zone.innerHTML = resultHtml(score, total, `${miss ? `<p>Je tikte ${miss} keer op een woord dat juist geschreven was.</p>` : ""}<div class="btnrow">${nx ? `<a class="btn" href="#oef/${nx.id}">Volgende oefening</a>` : `<a class="btn" href="#exit">Naar het exit ticket</a>`}<button type="button" class="btn quiet again">Opnieuw oefenen</button><a class="btn quiet" href="#dek">Terug naar het oefendek</a></div>`);
+      $(".again", zone).addEventListener("click", () => { start(); window.scrollTo(0, 0); }); $(".result", zone).focus();
+    });
+    start();
+  }
+
+  function vExit() {
+    app.innerHTML = head("Exit ticket", "Acht vragen over de kern. Daarna weet je welke regels goed zitten en welke haven je nog eens bezoekt.") + `<div id="zone"></div>`;
+    const zone = $("#zone");
+    const start = () => mcQuiz(zone, EXIT, res => {
+      zone.innerHTML = `<div class="panel"><h2 style="margin-top:0" id="cq" tabindex="-1">Hoe zeker voel je je nu over werkwoordspelling?</h2><div class="conf" role="group" aria-labelledby="cq">
+        <button type="button" data-c="Ik twijfel nog vaak">Ik twijfel nog vaak</button><button type="button" data-c="Meestal weet ik het">Meestal weet ik het</button><button type="button" data-c="Ik kan het uitleggen aan iemand anders">Ik kan het uitleggen aan iemand anders</button></div></div>`;
+      $("#cq", zone).focus();
+      $$(".conf button", zone).forEach(b => b.addEventListener("click", () => { S.exit = { s: res.score, t: res.total, dom: res.dom, conf: b.dataset.c, date: today() }; save(); showRes(); }));
+    });
+    function showRes() {
+      const X = S.exit; const weak = [1, 2, 3, 4, 5].filter(d => X.dom[d] && X.dom[d][0] < X.dom[d][1]);
+      zone.innerHTML = resultHtml(X.s, X.t, `${bars(X.dom)}<p>Jouw inschatting: ${esc(X.conf.charAt(0).toLowerCase() + X.conf.slice(1))}.</p>
+        <p>${weak.length ? "Bezoek nog eens: " + weak.map(d => `<a href="#haven/${d}">haven ${d} (${HAVEN_NAMEN[d].toLowerCase()})</a>`).join(", ") + "." : "Alle kernregels zitten goed. Test jezelf verder bij Team Taaladvies."}</p>
+        <div class="btnrow"><a class="btn" href="#logboek">Bekijk je logboek</a><a class="btn quiet" href="#verder">Verder oefenen</a><button type="button" class="btn quiet again">Exit ticket opnieuw</button></div>`);
+      $(".again", zone).addEventListener("click", start); $(".result", zone).focus();
+    }
+    if (S.exit) showRes(); else start();
+  }
+
+  function vVerder() {
+    app.innerHTML = head("Verder oefenen", "Alle regels in deze oefenomgeving komen van Team Taaladvies, de taaladviesdienst van de Vlaamse overheid. Daar zoek je een regel op als je twijfelt.") +
+      `<h2>De regels opzoeken</h2><ul class="links">${[1, 2, 3, 4, 5].map(n => `<li><a href="${URLS[n]}" target="_blank" rel="noopener">Werkwoorden vervoegen ${n}: ${HAVEN_NAMEN[n].toLowerCase()}<small>Opent bij Team Taaladvies in een nieuw tabblad</small></a></li>`).join("")}</ul>
+      <h2>Jezelf testen</h2><ul class="links"><li><a href="${URLS.tests}" target="_blank" rel="noopener">Spellingtests van Team Taaladvies<small>Hier vind je meerdere spellingtests om jezelf te testen. Opent in een nieuw tabblad.</small></a></li></ul>
+      <h2>Zoekopdracht</h2><p>Vier vragen waarvan je het antwoord op de pagina's van Team Taaladvies vindt. Open de pagina, zoek de regel en kies dan.</p><div id="zone"></div>`;
+    const zone = $("#zone");
+    const start = () => mcQuiz(zone, ZOEK, res => { const old = S.zoek; S.zoek = { s: old ? Math.max(old.s, res.score) : res.score, t: res.total, date: today() }; save();
+      zone.innerHTML = resultHtml(res.score, res.total, `<div class="btnrow"><a class="btn" href="#logboek">Bekijk je logboek</a><button type="button" class="btn quiet again">Zoekopdracht opnieuw</button></div>`);
+      $(".again", zone).addEventListener("click", start); $(".result", zone).focus(); });
+    start();
+  }
+
+  function summary() {
+    const L = ["Werkwoordspelling: 't Kofschip", "Naam: " + (S.naam || "(niet ingevuld)"), "Datum: " + today(), ""];
+    L.push("Instaptoets: " + (S.instap ? `${S.instap.s} op ${S.instap.t} (route ${S.instap.route}, ${S.instap.date})` : "nog niet gemaakt"));
+    L.push("Kompas: " + (S.kompas ? "bekeken" : "nog niet bekeken"));
+    [1, 2, 3, 4, 5].forEach(n => L.push(`Haven ${n} (${HAVEN_NAMEN[n].toLowerCase()}): ` + (S.checks[n] ? `mini-check ${S.checks[n].s} op ${S.checks[n].t}` : "nog niet gemaakt")));
+    L.push("", "Oefendek:");
+    EX.forEach((e, i) => { const r = S.ex[e.id]; L.push(`  ${String.fromCharCode(65 + i)}. ${e.t}: ` + (r ? `beste score ${r.best} op ${r.total}, ${r.n} keer gemaakt` : "nog niet gemaakt")); });
+    L.push("", "Exit ticket: " + (S.exit ? `${S.exit.s} op ${S.exit.t} (${S.exit.date}). Inschatting: ${S.exit.conf}` : "nog niet gemaakt"));
+    L.push("Zoekopdracht: " + (S.zoek ? `${S.zoek.s} op ${S.zoek.t}` : "nog niet gemaakt"));
+    return L.join("\n");
+  }
+
+  function vLog() {
+    const row = (naam, st, href) => `<tr><td><a href="#${href}">${naam}</a></td><td>${st.label ? `<span class="tag${st.done ? " done" : ""}">${st.label}</span>` : `<span class="tag">nog te doen</span>`}</td></tr>`;
+    app.innerHTML = head("Logboek", storageOK ? "Je voortgang wordt bewaard in deze browser op dit toestel. Ga je verder op een ander toestel, kopieer dan eerst je resultaat." : "Deze browser bewaart je voortgang niet. Kopieer je resultaat voor je de pagina sluit.") +
+      `<div class="field noprint"><label for="naam">Je naam en klas (alleen voor je resultaat)</label><input id="naam" type="text" autocomplete="off" value="${esc(S.naam || "")}"></div>
+      <div class="panel"><div class="tw"><table><tr><th>Stop</th><th>Resultaat</th></tr>${STOPS.map(s => row(s.t, status(s.id), s.id)).join("")}</table></div></div>
+      <h2>Oefendek</h2><div class="panel"><div class="tw"><table><tr><th>Oefening</th><th>Beste score</th><th>Gemaakt</th></tr>${EX.map((e, i) => { const r = S.ex[e.id]; return `<tr><td><a href="#oef/${e.id}">${String.fromCharCode(65 + i)}. ${e.t}</a></td><td>${r ? `${r.best} op ${r.total}` : "nog te doen"}</td><td>${r ? `${r.n} keer, laatst op ${r.date}` : ""}</td></tr>`; }).join("")}</table></div></div>
+      <div class="btnrow"><button type="button" class="btn copybtn">Kopieer mijn resultaat</button><button type="button" class="btn quiet printbtn">Print dit logboek</button><button type="button" class="btn quiet wipe">Wis mijn voortgang</button></div>
+      <p class="formmsg" role="status" style="color:var(--ok)"></p><div class="copyzone"></div>`;
+    const msg = $(".formmsg");
+    $("#naam").addEventListener("input", e => { S.naam = e.target.value.slice(0, 60); save(); });
+    $(".copybtn").addEventListener("click", () => {
+      const txt = summary();
+      const fallback = () => { $(".copyzone").innerHTML = `<textarea class="copy" readonly aria-label="Je resultaat">${esc(txt)}</textarea>`; const ta = $(".copy"); ta.focus(); ta.select(); msg.textContent = "Selecteer de tekst hieronder en kopieer hem."; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => { msg.textContent = "Resultaat gekopieerd. Plak het in een bericht aan je leraar."; }, fallback); else fallback();
+    });
+    $(".printbtn").addEventListener("click", () => window.print());
+    const wipe = $(".wipe"); let armed = false;
+    wipe.addEventListener("click", () => {
+      if (!armed) { armed = true; wipe.textContent = "Zeker? Tik opnieuw om alles te wissen"; setTimeout(() => { if (armed) { armed = false; wipe.textContent = "Wis mijn voortgang"; } }, 5000); return; }
+      S = { ex: {}, checks: {} }; try { localStorage.removeItem(KEY); } catch (e) { /* niets te wissen */ } updateTop(); vLog(); $(".formmsg").textContent = "Je voortgang is gewist.";
+    });
+  }
+
+  function vLeraar() {
+    app.innerHTML = head("Voor de leraar", "Koppeling met het leerplan Nederlands III-Ned-da (Katholiek Onderwijs Vlaanderen, D/2024/13.758/276) en verantwoording van de inhoud.") +
+      `<h2>Lesdoelen</h2><ul><li>De leerling begrijpt de regels van de werkwoordspelling.</li><li>De leerling vervoegt werkwoorden juist, in enkelvoudige en in samengestelde zinnen.</li><li>De leerling kan uitleggen waarom een werkwoord op een bepaalde manier vervoegd wordt.</li></ul>
+      <h2>Leerplandoelen</h2><div class="panel"><div class="tw"><table><tr><th>LPD</th><th>Wat de leerling doet</th><th>Waar</th></tr>
+        <tr><td><strong>12</strong></td><td>Past inzicht in het taalsysteem toe: stam, uitgang en vervoeging, werkwoordstijden, imperatief, inversie, congruentie tussen onderwerp en persoonsvorm, spelling van woorden met een veranderlijk woordbeeld.</td><td>Kern van de hele omgeving</td></tr>
+        <tr><td><strong>14</strong></td><td>Zet strategieën in: voorkennis activeren, het beslisschema volgen, een tekst nakijken, een talig hulpmiddel raadplegen.</td><td>Instaptoets, kompas, oefening F, links en zoekopdracht</td></tr>
+        <tr><td><strong>4</strong></td><td>Werkt aan correct Standaardnederlands met aandacht voor spelling, een minimumvereiste bij schrijven.</td><td>Ondersteunend: er is geen vrije schrijfopdracht</td></tr>
+        <tr><td><strong>2</strong></td><td>Selecteert relevante informatie in een betrouwbare bron.</td><td>Zijdelings: zoekopdracht bij Team Taaladvies</td></tr>
+        <tr><td><strong>13</strong></td><td>Ontmoet laagfrequente woorden in de oefenzinnen (versmaden, ontvreemden, zwichten).</td><td>Zijdelings, zonder expliciete woordenschatinstructie</td></tr></table></div></div>
+      <p>Niet gedekt: LPD 1, 3, 5, 6, 7+, 8, 9, 10 en 11. De instaptoets met drie routes en het exit ticket sluiten aan bij wat het leerplan zegt over differentiatie en formatieve evaluatie.</p>
+      <h2>De drie routes na de instaptoets</h2><div class="panel"><div class="tw"><table><tr><th>Score op 15</th><th>Route</th><th>Komt overeen met</th></tr><tr><td>0 tot 8</td><td>Volledige route: alle havens, daarna oefenen</td><td>groep 1 in de bundel (0 tot 20 op 35)</td></tr><tr><td>9 tot 12</td><td>Gerichte route: havens met fouten, daarna oefenen</td><td>groep 2 (20,5 tot 28)</td></tr><tr><td>13 tot 15</td><td>Snelle route: meteen oefenen</td><td>groep 3 (28,5 tot 35)</td></tr></table></div></div>
+      <h2>Bronnen en keuzes</h2><ul><li>De regels volgen de vijf pagina's Werkwoorden vervoegen van Team Taaladvies; elke haven linkt naar de bijbehorende pagina.</li>
+        <li>De oefeningen A tot F, I en K komen uit de bundel Basisdoelstellingen 1: werkwoordspelling. Oefening H gebruikt werkwoorden uit die bundel in nieuwe zinnen. Oefening G (gebiedende wijs), oefening J (uitleggen waarom), de instaptoets, de mini-checks en het exit ticket zijn nieuw.</li>
+        <li>Enkele zinnen uit de bundel zijn vervangen door neutrale zinnen met hetzelfde werkwoord.</li>
+        <li>Waar Team Taaladvies twee vormen juist noemt (geleaste en geleasede, houd en hou), keurt de omgeving beide goed.</li>
+        <li>Bij een invuloefening krijgt de leerling na een fout eerst een hint en een tweede kans; daarna verschijnt het antwoord met de regel. Alleen een eerste juiste poging telt voor de score.</li>
+        <li>De voortgang wordt alleen lokaal in de browser van de leerling bewaard. Via het logboek kan de leerling het resultaat kopiëren of afdrukken.</li></ul>`;
+  }
+
+  /* ---------- Router ---------- */
+  function render() {
+    const h = decodeURIComponent(location.hash.replace(/^#\/?/, "")); const [a, b] = h.split("/");
+    const views = { "": vHome, instap: vInstap, kompas: vKompas, haven: () => vHaven(+b), dek: vDek, oef: () => vOef(b), exit: vExit, verder: vVerder, logboek: vLog, leraar: vLeraar };
+    (views[a] || vHome)();
+    updateTop(); window.scrollTo(0, 0);
+    if (h) app.focus({ preventScroll: true });
+  }
+  window.addEventListener("hashchange", render);
+  render();
+})();
+
+</script>
+</body>
+</html>

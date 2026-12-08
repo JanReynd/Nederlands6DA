@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teksten verwerken als een pro · Nederlands 3de graad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c2a3d; --ink2:#4a5568; --ink3:#7a8494;
+  --paper:#f6f4ef; --card:#ffffff; --line:#e3dfd5; --line2:#cfc9bb;
+  --acc:#0e6b62; --acc2:#0a5048; --accs:#e2f0ed;
+  --ochre:#a8661a; --ochres:#fbf0dc;
+  --ok:#1d7a4a; --oks:#e5f4ec; --bad:#b4372b; --bads:#fbe9e6;
+  --navy:#22385a;
+  --p1:#0e6b62; --p2:#3d6fa8; --p3:#c9833a; --p4:#7c6aa8; --p5:#a9a397;
+  --serif:"Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+button{font:inherit;cursor:pointer}
+h1,h2,h3,h4,h5{font-family:var(--serif);font-weight:600;line-height:1.25;margin:0 0 .5em}
+h4{font-size:1.05rem} h5{font-size:.98rem;margin-bottom:.3em}
+p{margin:0 0 .8em}
+small{color:var(--ink2)}
+.sr{position:absolute;left:-9999px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:12px 24px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:34px;height:34px;border-radius:8px;background:#fff;display:grid;place-items:center;flex:none}
+.brand b{font-family:var(--serif);font-size:1.15rem;letter-spacing:.2px}
+.brand span{display:block;font-size:.78rem;color:#c5d0e0;line-height:1.2}
+.prog{margin-left:auto;display:flex;align-items:center;gap:10px;min-width:340px}
+.prog .bar{flex:1;height:8px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden}
+.prog .fill{height:100%;background:#6fd0bf;border-radius:5px;transition:width .4s}
+.prog .pct{font-size:.85rem;font-variant-numeric:tabular-nums;color:#e4ebf3;white-space:nowrap}
+.who{font-size:.82rem;color:#c5d0e0;white-space:nowrap}
+
+/* layout */
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100vh - 58px)}
+.side{border-right:1px solid var(--line);background:#efece5;padding:18px 12px;position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto}
+.side .lbl{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:6px 10px 8px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;padding:9px 10px;border-radius:8px;color:var(--ink)}
+.nav button:hover{background:#e5e1d8}
+.nav button.on{background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.nav .num{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:600;background:#e0dcd2;color:var(--ink2);flex:none}
+.nav .done .num{background:var(--acc);color:#fff}
+.nav .part .num{background:var(--accs);color:var(--acc2)}
+.nav .t{flex:1;min-width:0}
+.nav .t b{display:block;font-weight:600;font-size:.93rem}
+.nav .t small{display:block;font-size:.76rem;color:var(--ink3);line-height:1.3}
+.nav .cnt{font-size:.74rem;color:var(--ink3);font-variant-numeric:tabular-nums}
+.side .credit{font-size:.75rem;color:var(--ink3);margin:18px 10px 0;line-height:1.45}
+
+main{padding:30px 40px 80px;max-width:940px;width:100%}
+.mhead{margin-bottom:22px}
+.kicker{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:600}
+.mhead h1{font-size:2.1rem;margin:.15em 0 .3em}
+.mhead .intro{font-size:1.06rem;color:var(--ink2);max-width:720px}
+.lpdrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.lpd{font-size:.72rem;border:1px solid var(--line2);color:var(--ink2);border-radius:20px;padding:2px 9px;background:var(--card);cursor:help}
+.coursetag{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--ochre);background:var(--ochres);border-radius:6px;padding:2px 9px;font-weight:500}
+
+/* theory */
+.theory{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:0 var(--r) var(--r) 0;padding:20px 24px;margin:0 0 20px}
+.theory>h3{font-size:1.25rem;display:flex;align-items:center;gap:10px}
+.theory>h3 .tg{font-family:var(--sans);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);background:var(--accs);padding:2px 8px;border-radius:4px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mini{background:var(--paper);border-radius:8px;padding:12px 14px}
+.mini p{font-size:.92rem;margin:.3em 0 0}
+ul.checks,ul.crosses{list-style:none;padding:0;margin:0}
+ul.checks li,ul.crosses li{position:relative;padding-left:26px;margin-bottom:7px;font-size:.96rem}
+ul.checks li:before{content:"✓";position:absolute;left:3px;color:var(--ok);font-weight:700}
+ul.crosses li:before{content:"✕";position:absolute;left:3px;color:var(--bad);font-weight:700}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 10px}
+ol.steps li{counter-increment:s;position:relative;padding:2px 0 8px 40px}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:600;font-size:.85rem}
+.tip{background:var(--ochres);border-radius:8px;padding:10px 14px;font-size:.94rem;margin:12px 0 0}
+.schemas{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:6px}
+.schema{background:var(--paper);border-radius:8px;padding:12px}
+.schema svg{width:100%;height:46px;margin-bottom:6px}
+.schema p{font-size:.88rem;margin:0 0 4px}
+.schema .sig{color:var(--ink3);font-size:.8rem}
+.sl{stroke:var(--acc);stroke-width:2;fill:none}
+.sf{fill:var(--acc)} .so{fill:#c9e3de} .sa{fill:var(--ochre)}
+.levels{display:flex;flex-direction:column;gap:10px}
+.lvl{border-radius:8px;padding:12px 16px;background:var(--paper)}
+.lvl ul{margin:6px 0 0;padding-left:20px;font-size:.94rem}
+.lh{font-weight:600;display:flex;align-items:center;gap:10px}
+.lh span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.8rem}
+.l1{margin-right:0}.l1 .lh span{background:var(--navy)}
+.l2{margin-left:28px}.l2 .lh span{background:var(--acc)}
+.l3{margin-left:56px}.l3 .lh span{background:var(--ochre)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 16px}
+.compare>div{background:var(--paper);border-radius:8px;padding:12px 16px}
+.compare ul{margin:0;padding-left:18px;font-size:.94rem}
+.rs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.rs>div{background:var(--paper);border-radius:8px;padding:12px;font-size:.92rem}
+.rs .r{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:.78rem;margin-right:6px}
+.rs p{margin:.4em 0 0;font-size:.86rem;color:var(--ink2)}
+.cornell-demo{display:grid;grid-template-columns:1fr 2fr;border:2px solid var(--ink);border-radius:6px;overflow:hidden;margin-bottom:14px;font-size:.88rem}
+.cornell-demo>div{padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.cornell-demo span{color:var(--ink2)}
+.cornell-demo .when{color:var(--acc);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.cd-top{grid-column:1/3;border-bottom:2px solid var(--ink);background:#f0eee8;flex-direction:row!important;gap:10px!important;align-items:baseline}
+.cd-cue{border-right:2px solid var(--ink);background:var(--accs);min-height:140px}
+.cd-notes{min-height:140px}
+.cd-sum{grid-column:1/3;border-top:2px solid var(--ink);background:var(--ochres)}
+
+/* exercise */
+.ex{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:0 0 22px;overflow:hidden}
+.exh{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:#fbfaf7;flex-wrap:wrap}
+.exh .id{font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.exh h3{font-size:1.1rem;margin:0;flex:1;min-width:200px}
+.badge{font-size:.8rem;border-radius:20px;padding:3px 10px;font-weight:600;white-space:nowrap}
+.b-ok{background:var(--oks);color:var(--ok)} .b-mid{background:var(--ochres);color:var(--ochre)} .b-bad{background:var(--bads);color:var(--bad)}
+.b-open{background:#eef0f4;color:var(--ink2)} .b-done{background:var(--accs);color:var(--acc2)}
+.exb{padding:18px 20px 20px}
+.instr{font-weight:500;margin-bottom:14px}
+.source{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin:0 0 16px;font-family:var(--serif);font-size:1.02rem;line-height:1.7}
+.source .st{font-family:var(--sans);display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.source .st b{font-family:var(--serif);font-size:1.12rem}
+.source .st small{font-size:.75rem;color:var(--ink3)}
+.source .pn{display:inline-block;font-family:var(--sans);font-size:.72rem;font-weight:700;color:var(--acc);background:var(--accs);border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:2px}
+.sources2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sources2 h5{font-family:var(--sans);font-size:.85rem;color:var(--acc)}
+.q{padding:12px 0;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0;padding-top:0}
+.qt{font-weight:500;margin-bottom:8px}
+.qt small{display:block;font-weight:400;margin-top:4px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;background:#fff;font-size:.96rem}
+.opt:hover{border-color:var(--line2)}
+.opt input{margin-top:5px;accent-color:var(--acc)}
+.opt.sel{border-color:var(--acc);background:#f4faf8}
+.opt.right{border-color:var(--ok);background:var(--oks)}
+.opt.wrong{border-color:var(--bad);background:var(--bads)}
+.fb{font-size:.9rem;margin-top:8px;padding:8px 12px;border-radius:6px}
+.fb.ok{background:var(--oks);color:#14532d}.fb.no{background:var(--bads);color:#7a2219}
+.mrow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.mrow:first-child{border-top:0}
+.mrow .l{font-size:.95rem}
+select{font:inherit;font-size:.93rem;width:100%;padding:8px 10px;border:1px solid var(--line2);border-radius:8px;background:#fff;color:var(--ink)}
+select.right,input.right{border-color:var(--ok);background:var(--oks)}
+select.wrong,input.wrong{border-color:var(--bad);background:var(--bads)}
+.sol{font-size:.82rem;color:var(--ok);margin-top:3px}
+.srow{padding:10px 0;border-top:1px dashed var(--line)}
+.srow:first-child{border-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{border:1px solid var(--line2);background:#fff;border-radius:20px;padding:4px 12px;font-size:.86rem;color:var(--ink)}
+.chip:hover{border-color:var(--acc)}
+.chip.sel{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.chip.should{border:2px solid var(--ok);color:var(--ok)}
+.olist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.olist li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.olist .pos{width:26px;height:26px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--ink2);flex:none}
+.olist .tx{flex:1;font-size:.94rem}
+.olist .mv{display:flex;gap:4px}
+.olist .mv button{border:1px solid var(--line2);background:#fff;border-radius:6px;width:32px;height:30px;display:grid;place-items:center;color:var(--ink2)}
+.olist .mv button:hover{border-color:var(--acc);color:var(--acc)}
+.olist li.right{border-color:var(--ok);background:var(--oks)}
+.olist li.wrong{border-color:var(--bad);background:var(--bads)}
+.cyclenote{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--acc);margin-top:8px}
+.gapline{margin:0 0 10px}
+input.gap{font:inherit;font-size:.95rem;border:0;border-bottom:2px solid var(--line2);background:#fbfaf7;padding:2px 6px;min-width:90px;border-radius:4px 4px 0 0;color:var(--ink)}
+input.gap:focus{outline:none;border-bottom-color:var(--acc);background:#f1f8f6}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border:1px dashed var(--line2);border-radius:8px;margin-bottom:14px;align-items:center}
+.bank .lb{font-size:.78rem;color:var(--ink3);margin-right:4px}
+.bank button{border:1px solid var(--line2);background:var(--paper);border-radius:6px;padding:3px 10px;font-size:.86rem}
+.bank button:hover{border-color:var(--acc)}
+.tree{display:flex;flex-direction:column;align-items:center;gap:14px;padding:8px 0}
+.tnode{border:1.5px solid var(--acc);border-radius:8px;padding:6px 10px;background:#fff;text-align:center;font-size:.92rem}
+.tnode.root{background:var(--acc);color:#fff;font-weight:700;padding:8px 26px;font-family:var(--serif);font-size:1.1rem}
+.tnode.leaf{border-color:var(--line2);font-size:.86rem}
+.tnode input.gap{min-width:70px;width:100%!important;text-align:center}
+.tbranches{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;position:relative;padding-top:14px;border-top:2px solid var(--acc)}
+.tcol{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.tleaves{display:flex;flex-direction:column;gap:6px;padding-left:14px;border-left:2px solid var(--line2)}
+.pie-wrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.pie{width:190px;height:190px;flex:none}
+.legend{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend .sw{width:14px;height:14px;border-radius:3px;flex:none}
+.legend input.gap{min-width:50px;width:60px;text-align:center}
+.errtext{font-family:var(--serif);font-size:1.05rem;line-height:2.1;background:var(--paper);border-radius:8px;padding:14px 18px}
+.tok{cursor:pointer;border-radius:4px;padding:1px 2px;transition:background .15s}
+.tok:hover{background:#e8e3d6}
+.tok.sel{background:#ffe3a8;box-shadow:inset 0 -2px 0 var(--ochre)}
+.tok.found{background:var(--oks);color:var(--ok);font-weight:600}
+.tok.missed{box-shadow:inset 0 -2px 0 var(--bad);color:var(--bad)}
+.tok.falsep{text-decoration:line-through;color:var(--bad)}
+.tok .fix{font-family:var(--sans);font-size:.72rem;background:var(--ok);color:#fff;border-radius:4px;padding:0 5px;margin-left:3px;vertical-align:3px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:500;font-size:.94rem;margin-bottom:5px}
+textarea,input.txt{width:100%;font:inherit;font-size:.96rem;border:1px solid var(--line2);border-radius:8px;padding:9px 12px;background:#fff;color:var(--ink);resize:vertical;line-height:1.55}
+textarea:focus,input.txt:focus,select:focus{outline:2px solid #9fd3c9;outline-offset:0;border-color:var(--acc)}
+.wc{font-size:.78rem;color:var(--ink3);text-align:right;margin-top:3px}
+.cl{background:var(--paper);border-radius:8px;padding:12px 16px;margin-top:6px}
+.cl b{font-size:.85rem;display:block;margin-bottom:6px}
+.cl label{display:flex;gap:9px;align-items:flex-start;font-size:.92rem;margin-bottom:5px;cursor:pointer}
+.cl input{margin-top:5px;accent-color:var(--acc)}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.links a{display:block;border:1px solid var(--line);border-radius:8px;padding:10px 14px;text-decoration:none;color:var(--ink);background:#fbfaf7}
+.links a:hover{border-color:var(--acc)}
+.links a b{display:flex;gap:6px;align-items:center;color:var(--acc);font-size:.93rem}
+.links a span{font-size:.82rem;color:var(--ink2)}
+.cornellform{border:2px solid var(--ink);border-radius:6px;overflow:hidden;display:grid;grid-template-columns:1fr 2fr}
+.cornellform .ctop{grid-column:1/3;display:grid;grid-template-columns:2fr 1fr;gap:10px;padding:10px;border-bottom:2px solid var(--ink);background:#f0eee8}
+.cornellform .ccue{border-right:2px solid var(--ink);padding:10px;background:#f3f9f7}
+.cornellform .cnot{padding:10px}
+.cornellform .csum{grid-column:1/3;border-top:2px solid var(--ink);padding:10px;background:#fdf8ee}
+.cornellform label{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);font-weight:600;display:block;margin-bottom:4px}
+.cornellform textarea{border-color:transparent;background:transparent;background-image:repeating-linear-gradient(transparent,transparent 29px,#e0dccf 29px,#e0dccf 30px);line-height:30px;padding:0 6px}
+.cornellform textarea:focus{outline:none;border-color:var(--acc)}
+.actions{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.btn{border:1px solid var(--line2);background:#fff;color:var(--ink);border-radius:8px;padding:9px 16px;font-weight:500;font-size:.93rem;display:inline-flex;gap:8px;align-items:center}
+.btn:hover{border-color:var(--ink3)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:var(--acc2)}
+.btn.dang{color:var(--bad);border-color:#e7b8b1}
+.err{color:var(--bad);font-size:.88rem}
+.saved{font-size:.8rem;color:var(--ink3)}
+.result{font-weight:600}
+
+/* start page */
+.hero{background:var(--navy);color:#fff;border-radius:14px;padding:32px 34px;margin-bottom:24px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+.hero h1{font-size:2.2rem;margin:.1em 0 .35em}
+.hero p{color:#d6dfeb}
+.hero .kicker{color:#8fdccd}
+.idcard{background:#fff;color:var(--ink);border-radius:10px;padding:18px}
+.idcard label{font-size:.82rem;font-weight:600;display:block;margin:0 0 4px}
+.idcard .txt{margin-bottom:12px}
+.goals{columns:2;column-gap:28px;padding:0;margin:0;list-style:none}
+.goals li{break-inside:avoid;padding-left:26px;position:relative;margin-bottom:8px;font-size:.95rem}
+.goals li:before{content:"";position:absolute;left:4px;top:8px;width:10px;height:10px;border-radius:50%;border:2px solid var(--acc)}
+.route{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:12px 0 24px}
+.rcard{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px;color:var(--ink)}
+.rcard:hover{border-color:var(--acc)}
+.rcard .n{font-size:.75rem;color:var(--acc);font-weight:700;letter-spacing:.05em}
+.rcard b{font-family:var(--serif);font-size:1.05rem}
+.rcard small{color:var(--ink3)}
+.rcard .st{margin-top:6px;font-size:.78rem}
+details.teacher{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-top:20px}
+details.teacher summary{cursor:pointer;font-weight:600}
+table.t{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}
+table.t th,table.t td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3)}
+table.t td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.foot{display:flex;justify-content:space-between;gap:12px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat small{display:block;font-size:.78rem}
+.stat b{font-size:1.6rem;font-family:var(--serif)}
+.mbar{height:6px;background:var(--paper);border-radius:4px;overflow:hidden;width:100px;display:inline-block;vertical-align:middle;margin-left:8px}
+.mbar i{display:block;height:100%;background:var(--acc)}
+#report{display:none}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}
+  .side .lbl,.side .credit{display:none}
+  .nav{flex-direction:row;overflow-x:auto;gap:4px}
+  .nav button{flex:none;width:auto}
+  .nav .t small,.nav .cnt{display:none}
+  main{padding:22px 16px 60px}
+  .hero,.grid2,.grid3,.compare,.sources2,.links{grid-template-columns:1fr}
+  .rs{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .mrow{grid-template-columns:1fr}
+  .goals{columns:1}
+  .top{padding:10px 14px;gap:10px;flex-wrap:wrap}
+  .who{display:none}
+  .prog{min-width:0;width:100%;order:3}
+  .tbranches{grid-template-columns:1fr}
+  .l2,.l3{margin-left:0}
+}
+
+@media print{
+  @page{margin:15mm}
+  body{background:#fff;font-size:10.5pt}
+  .top,.wrap{display:none!important}
+  #report{display:block;color:#111}
+  #report h1{font-size:18pt;margin:0 0 4pt}
+  #report h2{font-size:13pt;margin:14pt 0 6pt;border-bottom:1.5pt solid #0e6b62;padding-bottom:3pt;break-after:avoid}
+  #report h3{font-size:11pt;margin:10pt 0 4pt;break-after:avoid}
+  #report .meta{display:flex;gap:24pt;font-size:10pt;margin:6pt 0 10pt}
+  #report .item{break-inside:avoid;margin:0 0 6pt}
+  #report .ans{white-space:pre-wrap;border-left:2pt solid #ccc;padding:2pt 8pt;margin:2pt 0 6pt;font-family:Georgia,serif}
+  #report .ok{color:#1d7a4a}#report .no{color:#b4372b}
+  #report table{width:100%;border-collapse:collapse;font-size:9.5pt}
+  #report td,#report th{border:0.5pt solid #bbb;padding:3pt 6pt;text-align:left;vertical-align:top}
+  #report .cg{display:grid;grid-template-columns:1fr 2fr;border:1pt solid #333}
+  #report .cg>div{padding:4pt 6pt;white-space:pre-wrap}
+  #report .cg .c1{border-right:1pt solid #333}
+  #report .cg .c3{grid-column:1/3;border-top:1pt solid #333}
+  #report .small{font-size:8.5pt;color:#555}
+}
+
+.tgrid{border-top:3px solid var(--ink);margin-top:4px}
+.tgrid .mrow{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);border-top:0;padding:8px 0}
+.tgrid .mrow .l{border-right:3px solid var(--ink);padding:6px 12px 6px 0;align-self:stretch;display:flex;align-items:center;font-weight:600}
+.tt{text-align:center;font-family:var(--serif);font-weight:600;font-size:1.1rem}
+input.gap.right{border-bottom-color:var(--ok);background:var(--oks);color:var(--ok)}
+input.gap.wrong{border-bottom-color:var(--bad);background:var(--bads);color:var(--bad)}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22385a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h10M4 10h16M4 15h7M4 20h12"/><path d="M17 13l3 3-3 3"/></svg></div>
+    <div><b>Teksten verwerken als een pro</b><span>Nederlands · 3de graad</span></div></div>
+  <div class="prog" aria-label="Voortgang"><div class="bar"><div class="fill" id="pfill" style="width:0"></div></div><span class="pct" id="ppct"></span></div>
+  <span class="who" id="who"></span>
+</header>
+<div class="wrap">
+  <aside class="side"><div class="lbl">Traject</div><nav class="nav" id="nav"></nav>
+    <p class="credit">Geïnspireerd op de opbouw van de lessen 14, 21, 28 en 35 uit het handboek. Theorie en oefenteksten in eigen woorden.</p></aside>
+  <main id="main"></main>
+</div>
+<div id="report"></div>
+<script>
+/* ===== Inhoud van de webapp ===== */
+const LINKS = {
+  snellezen: "https://snellezen.com/cornell-methode/",
+  uu: "https://www.uu.nl/onderwijs/onderwijsadvies-training/advies-en-professionalisering/hoger-onderwijs/academische-vaardigheden-voor-studenten/studietips/hoe-leer-je-het-meest-van-je-eigen-aantekeningen",
+  cornell: "https://lsc.cornell.edu/how-to-study/taking-notes/cornell-note-taking-system/",
+  toronto: "https://www.utm.utoronto.ca/rgasc/anatomy-cornell-note-taking-system",
+  woordenlijst: "https://woordenlijst.org",
+  taaladvies: "https://taaladvies.net"
+};
+
+const LPD = [
+  {n:"LPD 1", t:"Onderwerp, hoofdgedachte en hoofdpunten bepalen", w:"Kernzinnen en hoofdgedachte zoeken, tekststructuur herkennen (modules 1, 2, 7)"},
+  {n:"LPD 2", t:"Relevante informatie selecteren, kritisch omgaan met bronnen", w:"Hoofd- en bijzaken scheiden, bronnen vergelijken (modules 1, 2, 3, 5)"},
+  {n:"LPD 3", t:"Een geschreven tekst schriftelijk samenvatten", w:"Samenvatting met kernzin- en vraag-antwoordmethode, Cornell-samenvatting (modules 1, 3)"},
+  {n:"LPD 4", t:"Doelgericht schrijven", w:"Herschrijven voor de schoolkrant, syntheseverslag (modules 4, 5)"},
+  {n:"LPD 5", t:"Zich creatief uitdrukken met taal (licht)", w:"Pakkende herschrijving voor een jong publiek (module 4)"},
+  {n:"LPD 10", t:"Taal en identiteit (licht)", w:"Denkvraag over jongerentaal en register (module 4)"},
+  {n:"LPD 11", t:"Inzicht in taalgebruik: tekststructuren, register", w:"Probleemstructuur, register afstemmen op publiek (modules 1, 4, 7)"},
+  {n:"LPD 12", t:"Inzicht in het taalsysteem: spelling en zinsbouw", w:"Foutenjacht op microniveau (module 4)"},
+  {n:"LPD 13", t:"School- en vaktaal inzetten", w:"Begrippen in alle modules, module 6 Woordenschat"},
+  {n:"LPD 14", t:"Doelgericht strategieën inzetten (transversaal)", w:"Methode kiezen, Cornell en de 5 R's, redigeren van macro naar micro (alle modules)"}
+];
+const LPD_NIET = "Niet gedekt: LPD 6 (interactie), LPD 7+ (mening beargumenteren), LPD 8 en 9 (literatuur).";
+
+const MODULES = [
+/* ---------------- 0 START ---------------- */
+{ id:"start", nr:0, title:"Start", sub:"Welkom", lpd:[], blocks:[] },
+
+/* ---------------- 1 SAMENVATTEN ---------------- */
+{ id:"samenvatten", nr:1, title:"Samenvatten", sub:"Hoofdzaken in eigen woorden", lpd:[1,2,3,13,14], course:"les 14",
+  intro:`Een samenvatting geeft in een korte, doorlopende tekst de hoofdzaken van één brontekst weer. Je leert twee methodes: de kernzinmethode en de vraag-en-antwoordmethode.`,
+  blocks:[
+  {type:"theory", title:"Kenmerken van een goede samenvatting", html:`
+    <div class="grid2">
+      <div><h4>Zo doe je het</h4><ul class="checks">
+        <li>Je geeft <b>alle hoofdzaken</b> weer en laat voorbeelden, details en herhalingen weg.</li>
+        <li>Je volgt de <b>volgorde</b> van de brontekst: je begint bij de inleiding en eindigt bij de conclusie.</li>
+        <li>Je schrijft een <b>doorlopende tekst in eigen woorden</b> en legt met signaalwoorden verbanden tussen de alinea's.</li>
+        <li>Je samenvatting is <b>duidelijk korter</b> dan de brontekst.</li>
+        <li>Je blijft <b>objectief</b> en <b>correct</b>: geen mening, geen beoordeling, geen nieuwe of foute informatie.</li>
+      </ul></div>
+      <div><h4>Valkuilen</h4><ul class="crosses">
+        <li>Te lang: er staan bijzaken in.</li>
+        <li>Inleiding of conclusie ontbreekt.</li>
+        <li>Feiten zijn fout of verward.</li>
+        <li>"Volgens mij…": je eigen mening sluipt erin.</li>
+        <li>De volgorde van de brontekst is door elkaar gehaald.</li>
+        <li>Je schrijft zinnen letterlijk over.</li>
+      </ul></div>
+    </div>`},
+  {type:"ex", ex:{type:"match", id:"1.1", title:"Wat loopt er mis?", course:"Zoals in les 14, opdracht 2", points:4,
+    instr:`Lees de brontekst. Lees daarna de vier samenvattingen en kies bij elke samenvatting de juiste diagnose.`,
+    source:{title:"Waarom pauzes je slimmer maken", note:"Oefentekst", html:`
+      <p>Veel leerlingen denken dat ze het meest onthouden als ze urenlang aan één stuk blokken. Toch toont onderzoek naar ons geheugen steeds opnieuw aan dat korte pauzes het leren net versterken.</p>
+      <p>Tijdens een pauze verwerken de hersenen wat je net hebt gelezen. Het brein herhaalt in rust de nieuwe informatie en koppelt ze aan wat het al weet. Wie nooit pauzeert, geeft het brein daar geen tijd voor.</p>
+      <p>Daarnaast helpen pauzes tegen vermoeidheid. Na een tijd geconcentreerd werken neemt de aandacht merkbaar af. Een korte wandeling of een glas water laat de concentratie weer stijgen. Scrollen op je smartphone werkt veel minder goed, omdat je hersenen dan nieuwe prikkels blijven verwerken.</p>
+      <p>Ook gespreid leren levert betere resultaten op dan alles op de laatste avond instuderen. Wie de leerstof over meerdere dagen verdeelt en telkens herhaalt, onthoudt ze langer.</p>
+      <p>Pauzes zijn dus geen tijdverlies, maar een onderdeel van slim studeren. Wie ze bewust inplant, leert efficiënter en houdt het blokken langer vol.</p>`},
+    items:[
+      {left:`<b>A</b> Hoewel veel leerlingen denken dat urenlang blokken het meest oplevert, versterken korte pauzes het leren. Tijdens een pauze verwerkt het brein nieuwe informatie en koppelt het die aan voorkennis. Pauzes gaan ook vermoeidheid tegen, als je je hersenen echt rust geeft. Leerstof spreiden over meerdere dagen zorgt er bovendien voor dat je langer onthoudt. Pauzes zijn dus een onderdeel van slim studeren.`, right:"Goede samenvatting"},
+      {left:`<b>B</b> Tijdens een pauze vergeten de hersenen een deel van de leerstof. Daarom kun je het best op je smartphone scrollen, want dan blijft het brein actief. Alles op de laatste avond instuderen werkt even goed als gespreid leren.`, right:"Geen inleiding en foute informatie"},
+      {left:`<b>C</b> Ik vind pauzes nemen eerlijk gezegd heel nuttig. Wie leerstof spreidt, onthoudt langer. Volgens mij zijn pauzes dus slim. Het begon allemaal met leerlingen die urenlang blokken, en dat is natuurlijk geen goed idee.`, right:"Subjectief en volgorde niet gerespecteerd"},
+      {left:`<b>D</b> Veel leerlingen denken dat ze het meest onthouden als ze urenlang blokken, maar onderzoek naar het geheugen toont iets anders aan. In rust herhaalt het brein nieuwe informatie en koppelt het die aan wat het al weet. Na een tijd neemt de aandacht af. Een korte wandeling of een glas water drinken helpt dan, terwijl scrollen op je smartphone minder goed werkt omdat de hersenen nieuwe prikkels blijven verwerken. Ook gespreid leren over meerdere dagen werkt beter dan alles op de laatste avond instuderen…`, right:"Te lang, met te veel bijzaken"}
+    ],
+    options:["Goede samenvatting","Te lang, met te veel bijzaken","Geen inleiding en foute informatie","Subjectief en volgorde niet gerespecteerd"],
+    fb:`Een goede samenvatting is kort, volledig, correct, objectief en volgt de brontekst.`}},
+
+  {type:"theory", title:"Methode 1: de kernzinmethode", html:`
+    <ol class="steps">
+      <li><b>Bepaal de hoofdgedachte</b> van de hele tekst: wat is de belangrijkste boodschap?</li>
+      <li><b>Markeer of formuleer per alinea de kernzin</b>: de zin die de hoofdgedachte van die alinea weergeeft. Die staat vaak in het begin of op het einde van de alinea, maar soms moet je hem zelf formuleren.</li>
+      <li><b>Schrijf je samenvatting</b>: verbind de kernzinnen met signaalwoorden (daarnaast, bovendien, daardoor, toch, kortom…) tot een vlotte tekst.</li>
+    </ol>`},
+  {type:"ex", ex:{type:"mc", id:"1.2", title:"Kernzinnen zoeken", course:"Zoals in les 14, opdracht 3 en 4",
+    instr:`Lees de tekst. Kies per alinea de zin die de kern het best weergeeft. Bepaal daarna de hoofdgedachte en de tekststructuur.`,
+    source:{title:"Microplastics: klein, maar overal", note:"Oefentekst", html:`
+      <p><span class="pn">1</span> Microplastics zijn uitgegroeid tot een wereldwijd milieuprobleem. Het gaat om plastic deeltjes die kleiner zijn dan vijf millimeter. Onderzoekers vinden ze in de oceaan, in landbouwgrond en zelfs in sneeuw op afgelegen bergtoppen.</p>
+      <p><span class="pn">2</span> Een groot deel van die deeltjes ontstaat wanneer grotere stukken plastic in de natuur langzaam uiteenvallen. Ook bij het wassen van fleecetruien en andere synthetische kleding komen piepkleine vezels vrij. Verder slijten autobanden af op het wegdek. Microplastics hebben dus verschillende bronnen.</p>
+      <p><span class="pn">3</span> Voor dieren kunnen de gevolgen ernstig zijn. Vissen, mosselen en zeevogels zien de deeltjes aan voor voedsel. In hun maag nemen ze plaats in, waardoor de dieren minder echte voeding opnemen.</p>
+      <p><span class="pn">4</span> Ook mensen krijgen microplastics binnen, via voedsel, drinkwater en de lucht die we inademen. Wat dat precies betekent voor onze gezondheid, weten wetenschappers nog niet. Er loopt veel onderzoek, maar duidelijke conclusies ontbreken voorlopig.</p>
+      <p><span class="pn">5</span> Om het probleem aan te pakken, zijn maatregelen op verschillende niveaus nodig. De Europese Unie beperkt intussen het bewust toevoegen van microplastics aan producten. Fabrikanten werken aan filters voor wasmachines, en consumenten kunnen zelf minder wegwerpplastic gebruiken.</p>`},
+    questions:[
+      {q:"Kernzin van alinea 1", opts:["Microplastics vind je zelfs in sneeuw op bergtoppen.","Microplastics zijn een wereldwijd milieuprobleem.","Microplastics zijn kleiner dan vijf centimeter."], a:1, fb:"De eerste zin vat de alinea samen; de rest is uitleg en voorbeelden. Let op: het gaat om vijf millimeter."},
+      {q:"Kernzin van alinea 2", opts:["Bij het wassen van fleecetruien komen vezels vrij.","Microplastics ontstaan vooral door autobanden.","Microplastics hebben verschillende bronnen."], a:2, fb:"Hier staat de kernzin op het einde. De drie andere zinnen zijn voorbeelden van bronnen."},
+      {q:"Kernzin van alinea 3", opts:["Voor dieren kunnen microplastics ernstige gevolgen hebben.","Zeevogels eten graag plastic.","Mosselen leven in zee."], a:0, fb:"Zin 1 is de kernzin; vissen, mosselen en zeevogels zijn voorbeelden."},
+      {q:"Kernzin van alinea 4", opts:["Microplastics zijn gevaarlijk voor de gezondheid van de mens.","Mensen krijgen microplastics binnen, maar de gevolgen voor de gezondheid zijn nog onduidelijk.","We ademen microplastics in."], a:1, fb:"Hier formuleer je de kernzin zelf door twee zinnen te combineren. Optie A is fout: de tekst zegt dat de gevolgen nog niet bekend zijn."},
+      {q:"Kernzin van alinea 5", opts:["De EU heeft microplastics volledig verboden.","Consumenten moeten minder plastic gebruiken.","Het probleem vraagt maatregelen op verschillende niveaus."], a:2, fb:"De EU, fabrikanten en consumenten zijn drie niveaus. Optie A is fout: de EU beperkt het toevoegen, ze verbiedt niet alles."},
+      {q:"Wat is de hoofdgedachte van de hele tekst?", opts:["Microplastics zijn een wereldwijd probleem met verschillende oorzaken en gevolgen, dat op meerdere niveaus aangepakt moet worden.","Wetenschappers weten nog niet of microplastics schadelijk zijn.","Fleecetruien zijn de belangrijkste oorzaak van microplastics."], a:0, fb:"De hoofdgedachte omvat de hele tekst, niet één alinea."},
+      {q:"Welke tekststructuur herken je?", opts:["Chronologische structuur","Probleemstructuur: probleem, oorzaken, gevolgen, oplossingen","Voor- en nadelenstructuur"], a:1, fb:"Alinea 1 = probleem, 2 = oorzaken, 3-4 = gevolgen, 5 = oplossingen."}
+    ]}},
+
+  {type:"theory", title:"Methode 2: de vraag-en-antwoordmethode", html:`
+    <ol class="steps">
+      <li><b>Bepaal de hoofdgedachte</b> van de tekst.</li>
+      <li><b>Noteer per alinea of alineagroep op welke vraag</b> de tekst een antwoord geeft (hoe? waarom? wat zijn de gevolgen?).</li>
+      <li><b>Maak een beknopt vraag-en-antwoordschema</b>: onder elke vraag schrijf je meteen het antwoord.</li>
+      <li><b>Zet je schema om in een doorlopende samenvatting.</b></li>
+    </ol>
+    <p class="tip"><b>Handig in andere vakken:</b> deze methode werkt goed bij teksten over onderzoek (biologie, aardrijkskunde, economie) en sluit aan bij de cuekolom van de Cornell-methode (module 3).</p>`},
+  {type:"ex", ex:{type:"match", id:"1.3", title:"Welke vraag beantwoordt de tekst?", course:"Zoals in les 14, opdracht 5 en 6", points:4,
+    instr:`Lees de tekst. Kies bij elke alineagroep de vraag die erin beantwoord wordt. Eén vraag blijft over.`,
+    source:{title:"Lezen jongeren nog voor hun plezier?", note:"Oefentekst over een fictief onderzoek", html:`
+      <p><span class="pn">1</span> Hoeveel lezen Vlaamse jongeren nog in hun vrije tijd? Om dat te weten, vroeg een onderzoeksteam aan 1500 leerlingen uit het secundair onderwijs om een week lang bij te houden hoeveel tijd ze aan lezen besteedden.</p>
+      <p><span class="pn">2</span> Niet alleen romans telden mee. Ook strips, manga, nieuwssites en lange berichten op sociale media golden als lezen. Na die week vulden de leerlingen een vragenlijst in over hun leesplezier.</p>
+      <p><span class="pn">3</span> Uit de resultaten blijkt dat ongeveer een derde van de jongeren nooit voor zijn plezier leest. Een kleine groep leest daarentegen meer dan een uur per dag.</p>
+      <p><span class="pn">4</span> Opvallend is dat jongeren wel veel lezen op hun smartphone, maar vooral korte teksten. Bij lange, doorlopende teksten haken ze sneller af.</p>
+      <p><span class="pn">5</span> De onderzoekers zien verschillende oorzaken. Jongeren hebben minder vrije tijd, schermen trekken voortdurend de aandacht en veel leerlingen verbinden lezen vooral met verplichte schoolboeken.</p>
+      <p><span class="pn">6</span> Volgens het team kunnen scholen het tij keren. Ze raden aan om leerlingen meer vrije keuze te geven, leestijd in de les in te bouwen en strips en graphic novels als volwaardige lectuur te erkennen.</p>`},
+    items:[
+      {left:"Alinea 1 en 2", right:"Hoe verliep het onderzoek?"},
+      {left:"Alinea 3 en 4", right:"Wat zijn de resultaten?"},
+      {left:"Alinea 5", right:"Hoe verklaren de onderzoekers de resultaten?"},
+      {left:"Alinea 6", right:"Wat kunnen scholen doen?"}
+    ],
+    options:["Hoe verliep het onderzoek?","Wat zijn de resultaten?","Hoe verklaren de onderzoekers de resultaten?","Wat kunnen scholen doen?","Welke boeken lezen jongeren het liefst?"],
+    fb:`Een alineagroep beantwoordt samen één vraag. De vraag over lievelingsboeken komt niet aan bod.`}},
+  {type:"ex", ex:{type:"open", id:"1.4", title:"Vraag-en-antwoordschema", course:"Zoals in les 14, opdracht 6",
+    instr:`Schrijf onder elke vraag kort het antwoord uit de tekst over lezen. Zet je schema daarna om in een doorlopende samenvatting.`,
+    fields:[
+      {id:"v1", label:"Hoe verliep het onderzoek?", rows:2},
+      {id:"v2", label:"Wat zijn de resultaten?", rows:2},
+      {id:"v3", label:"Hoe verklaren de onderzoekers de resultaten?", rows:2},
+      {id:"v4", label:"Wat kunnen scholen doen?", rows:2},
+      {id:"sam", label:"Samenvatting (doorlopende tekst)", rows:6, wc:true}
+    ],
+    checklist:["Elke vraag heeft een kort, correct antwoord.","Mijn samenvatting begint met het onderwerp van de tekst.","Ik volg de volgorde van de tekst.","Ik gebruik signaalwoorden.","Ik schrijf in eigen woorden en geef geen mening."]}},
+
+  {type:"ex", ex:{type:"open", id:"1.5", title:"Check: vat samen met de kernzinmethode", course:"Uit de Check, opdracht 2",
+    instr:`Lees de tekst over digitale detox. Zoek de kernzin van elke alinea, formuleer de hoofdgedachte en schrijf je samenvatting als doorlopende tekst.`,
+    source:{title:"De kracht van offline gaan", note:"Tekst uit de Check", html:`
+      <p><span class="pn">1</span> Smartphones zijn een onmisbaar deel van ons dagelijks leven geworden, maar ze zorgen ook voor toenemende mentale stress. Veel jongeren ervaren de constante stroom aan meldingen van sociale media als overweldigend. Dit leidt vaak tot concentratieproblemen op school en een aanhoudend gejaagd gevoel in hun vrije tijd.</p>
+      <p><span class="pn">2</span> Om deze stress te verminderen, kiezen steeds meer mensen voor een zogenaamde 'digitale detox'. Hierbij leggen ze hun telefoon bewust voor een bepaalde periode weg, bijvoorbeeld tijdens het avondeten of het uur vlak voor het slapengaan. Door bewust offline te gaan, krijgt het brein de kans om echt tot rust te komen zonder prikkels.</p>
+      <p><span class="pn">3</span> Uit recent onderzoek blijkt dat zo'n digitale pauze aanzienlijke voordelen heeft voor het algemeen welzijn. Mensen die regelmatig offline zijn, slapen beter, voelen zich doorheen de dag energieker en ervaren meer diepgang in hun persoonlijke gesprekken.</p>`},
+    fields:[
+      {id:"k1", label:"Kernzin alinea 1", rows:2},
+      {id:"k2", label:"Kernzin alinea 2", rows:2},
+      {id:"k3", label:"Kernzin alinea 3", rows:2},
+      {id:"hg", label:"Hoofdgedachte van de hele tekst", rows:2},
+      {id:"sam", label:"Samenvatting (doorlopende tekst)", rows:6, wc:true}
+    ],
+    checklist:["Mijn samenvatting bevat de kern van elke alinea.","Ik volg de volgorde van de tekst.","Mijn samenvatting is duidelijk korter dan de tekst.","Ik verbind de zinnen met signaalwoorden.","Ik geef geen eigen mening en voeg niets toe.","Ik schrijf in eigen woorden."]}},
+
+  {type:"ex", ex:{type:"mc", id:"1.6", title:"Check: theorie samenvatten", course:"Uit de Check, opdracht 1",
+    instr:`Kies telkens het juiste antwoord.`,
+    questions:[
+      {q:"Wat is een essentiële eigenschap van een goede samenvatting?", opts:["Een goede samenvatting groepeert de informatie volgens een nieuwe, logischere structuur dan de brontekst.","Een goede samenvatting behandelt elk essentieel punt in dezelfde chronologische volgorde als de originele tekst.","Een goede samenvatting bevat altijd een persoonlijke evaluatie om de tekst kritisch te benaderen."], a:1, fb:"Een samenvatting volgt de volgorde van de brontekst. Een nieuwe structuur hoort eerder bij een synthese."},
+      {q:"Welke veelvoorkomende fout maakt een samenvatting direct onbruikbaar of zwak?", opts:["Het weglaten van de inleiding, waardoor de samenvatting direct met de conclusie begint.","Het weglaten van details en bijzaken, waardoor de tekst aanzienlijk korter is.","Het toevoegen van subjectieve elementen en persoonlijke meningen."], a:2, fb:"Een samenvatting is objectief. Details weglaten is net de bedoeling."}
+    ]}}
+  ]
+},
+
+/* ---------------- 2 SCHEMATISEREN ---------------- */
+{ id:"schematiseren", nr:2, title:"Schematiseren", sub:"Inhoud visueel ordenen", lpd:[1,2,13,14], course:"les 21",
+  intro:`Met een schema stel je de inhoud van een tekst visueel voor. Je ziet in één oogopslag hoe de informatie samenhangt. De kunst is het juiste schema te kiezen voor de juiste tekst.`,
+  blocks:[
+  {type:"theory", title:"Vijf soorten schema's", html:`<div class="schemas">
+    <div class="schema"><svg viewBox="0 0 120 50" aria-hidden="true"><line x1="10" y1="25" x2="110" y2="25" class="sl"/><circle cx="15" cy="25" r="6" class="sf"/><circle cx="45" cy="25" r="6" class="sf"/><circle cx="75" cy="25" r="6" class="sf"/><circle cx="105" cy="25" r="6" class="sf"/></svg>
+      <h4>Feitenketting</h4><p>Ordent gegevens die <b>chronologisch</b> na elkaar komen.</p><p class="sig">Signalen: jaartallen, eerst, daarna, in 1954…</p></div>
+    <div class="schema"><svg viewBox="0 0 120 50" aria-hidden="true"><rect x="45" y="3" width="30" height="12" rx="3" class="sf"/><line x1="60" y1="15" x2="25" y2="33" class="sl"/><line x1="60" y1="15" x2="60" y2="33" class="sl"/><line x1="60" y1="15" x2="95" y2="33" class="sl"/><rect x="12" y="33" width="26" height="12" rx="3" class="so"/><rect x="47" y="33" width="26" height="12" rx="3" class="so"/><rect x="82" y="33" width="26" height="12" rx="3" class="so"/></svg>
+      <h4>Boomschema</h4><p>Toont een <b>hiërarchische</b> structuur: een geheel met onderdelen en deeltjes.</p><p class="sig">Signalen: bestaat uit, valt onder, soorten, onderverdeeld in…</p></div>
+    <div class="schema"><svg viewBox="0 0 120 50" aria-hidden="true"><line x1="15" y1="10" x2="105" y2="10" class="sl" stroke-width="3"/><line x1="50" y1="10" x2="50" y2="47" class="sl" stroke-width="3"/><line x1="20" y1="22" x2="42" y2="22" class="sl"/><line x1="58" y1="22" x2="100" y2="22" class="sl"/><line x1="20" y1="36" x2="42" y2="36" class="sl"/><line x1="58" y1="36" x2="95" y2="36" class="sl"/></svg>
+      <h4>T-schema</h4><p>Boven de T het onderwerp, links de <b>deelonderwerpen</b>, rechts de <b>hoofdzaken</b> in telegramstijl.</p><p class="sig">Handig om begrippen, kenmerken en hoofd- en bijzaken te ordenen.</p></div>
+    <div class="schema"><svg viewBox="0 0 120 50" aria-hidden="true"><circle cx="60" cy="25" r="18" fill="none" class="sl" stroke-dasharray="4 3"/><circle cx="60" cy="7" r="5" class="sf"/><circle cx="78" cy="25" r="5" class="sf"/><circle cx="60" cy="43" r="5" class="sf"/><circle cx="42" cy="25" r="5" class="sf"/></svg>
+      <h4>Cyclusschema</h4><p>Geeft een <b>patroon dat zich herhaalt</b> weer: na de laatste stap begint alles opnieuw.</p><p class="sig">Signalen: kringloop, opnieuw, cyclus, telkens weer…</p></div>
+    <div class="schema"><svg viewBox="0 0 120 50" aria-hidden="true"><circle cx="60" cy="25" r="20" class="so"/><path d="M60 25 L60 5 A20 20 0 0 1 79 31 Z" class="sf"/><path d="M60 25 L79 31 A20 20 0 0 1 48 41 Z" class="sa"/></svg>
+      <h4>Taartdiagram</h4><p>Laat zien hoe <b>een geheel in delen</b> verdeeld is.</p><p class="sig">Signalen: procent, aandeel, de helft, een derde…</p></div>
+  </div>
+  <p class="tip"><b>In andere vakken:</b> een feitenketting voor geschiedenis, een cyclusschema voor de watercyclus (aardrijkskunde) of de conjunctuur (economie), een boomschema voor de indeling van levende wezens (biologie), een taartdiagram bij statistieken.</p>`},
+
+  {type:"ex", ex:{type:"order", id:"2.1", title:"Feitenketting: de geschiedenis van onze spelling", course:"Zoals in les 21, opdracht 1",
+    instr:`Zet de gebeurtenissen in de juiste chronologische volgorde. Gebruik de pijltjes.`,
+    items:["1804 · Siegenbeek legt voor het eerst officieel een spelling vast, zo veel mogelijk gebaseerd op de uitspraak.","1844 · In België wordt de spelling-Willems officieel.","1863 · De Vries en Te Winkel ontwerpen een spelling voor het grote woordenboek, het WNT.","1934 · De spelling-Marchant schrapt overbodige letters, naar de ideeën van Kollewijn.","1954 · Het eerste Groene Boekje legt de spelling voor België en Nederland vast.","1980 · De Nederlandse Taalunie wordt opgericht.","1995 · Het tweede Groene Boekje schaft de dubbelspelling af en voert nieuwe regels voor de tussen-n in.","2005 · De Taalunie herziet onder meer het hoofdlettergebruik en de tussen-n."]}},
+
+  {type:"ex", ex:{type:"match", id:"2.2", title:"T-schema: graffititaal", course:"Zoals in les 21, opdracht 2", points:6, tTitle:"Graffititaal",
+    instr:`In een T-schema staan links de deelonderwerpen en rechts de hoofdzaken in telegramstijl. Koppel elk graffitibegrip aan de juiste uitleg.`,
+    items:[
+      {left:"tag", right:"snelle handtekening van de kunstenaar"},
+      {left:"throw-up", right:"grote, eenvoudige letters, snel gezet, weinig detail"},
+      {left:"piece", right:"groot en gedetailleerd werk, veel tijd en techniek (van masterpiece)"},
+      {left:"wildstyle", right:"ingewikkelde, in elkaar verweven letters, bijna abstract"},
+      {left:"blockstyle", right:"dikke blokletters, van ver leesbaar"},
+      {left:"stencil", right:"afbeelding gespoten via een uitgesneden sjabloon"}
+    ],
+    fb:`Merk op: rechts staan geen volzinnen, maar korte notities in telegramstijl.`}},
+
+  {type:"ex", ex:{type:"gap", id:"2.3", title:"Boomschema: een dag in Gent", course:"Zoals in les 21, opdracht 3",
+    instr:`Lees de tekst en vul het boomschema aan. Typ telkens één of enkele woorden.`,
+    source:{title:"Een dag in Gent", note:"Oefentekst", html:`<p>Gent heeft voor elke bezoeker iets te bieden. Wie van geschiedenis houdt, kan terecht in het Gravensteen, een middeleeuwse burcht midden in de stad, of in de Sint-Baafskathedraal met het beroemde Lam Gods. Liefhebbers van lekker eten vinden hun gading in het Patershol, een oude wijk vol restaurants, of proeven een cuberdon, het typische Gentse snoepje. Wie liever rustig rondkuiert, wandelt langs de Graslei en de Korenlei of huurt een fiets om de stad te verkennen.</p>`},
+    html:`<div class="tree">
+      <div class="tnode root">Gent</div>
+      <div class="tbranches">
+        <div class="tcol"><div class="tnode">[[geschiedenis|erfgoed|cultuur|historie]]</div><div class="tleaves"><div class="tnode leaf">[[Gravensteen|het Gravensteen]]</div><div class="tnode leaf">Sint-Baafskathedraal</div></div></div>
+        <div class="tcol"><div class="tnode">[[eten|lekker eten|culinair|eten en drinken]]</div><div class="tleaves"><div class="tnode leaf">Patershol</div><div class="tnode leaf">[[cuberdon|cuberdons|een cuberdon]]</div></div></div>
+        <div class="tcol"><div class="tnode">[[ontspannen|wandelen|rondkuieren|rust|ontspanning]]</div><div class="tleaves"><div class="tnode leaf">[[Graslei en Korenlei|Graslei|Korenlei|Graslei en de Korenlei]]</div><div class="tnode leaf">[[fietsen|fiets huren|een fiets huren|fiets]]</div></div></div>
+      </div></div>`}},
+
+  {type:"ex", ex:{type:"order", id:"2.4", title:"Cyclusschema: de watercyclus", course:"Zoals in les 21, opdracht 4", cycle:true,
+    instr:`Zet de fasen van de watercyclus in de juiste volgorde. Begin bij verdamping. Na de laatste fase begint de cyclus opnieuw.`,
+    items:["verdamping: water wordt door de warmte van de zon waterdamp","condensatie: waterdamp koelt af en vormt druppels en wolken","neerslag: regen, sneeuw of hagel valt op het aardoppervlak","afstroming en infiltratie: water stroomt naar rivieren en zee of dringt in de bodem","opslag: water verzamelt in zeeën, meren en als grondwater"]}},
+
+  {type:"ex", ex:{type:"order", id:"2.5", title:"Cyclusschema: de economische cyclus", course:"Zoals in les 21, opdracht 6", cycle:true,
+    instr:`Zet de fasen van de economische cyclus (conjunctuur) in de juiste volgorde. Begin bij expansie.`,
+    items:["expansie: de economie groeit, de productie stijgt","hoogtepunt: maximale groei en activiteit","recessie: de groei neemt af of wordt negatief","depressie: langdurige neergang en hoge werkloosheid","herstel: de economie krijgt langzaam weer kracht"]}},
+
+  {type:"ex", ex:{type:"gap", id:"2.6", title:"Taartdiagram: hoe komen leerlingen naar school?", course:"Zoals in les 21, opdracht 5",
+    instr:`Lees de tekst en vul de legende onder het taartdiagram aan met de juiste percentages (alleen het getal).`,
+    source:{title:"Fiets blijft favoriet", note:"Oefentekst met fictieve cijfers", html:`<p>Uit een bevraging bij 600 leerlingen van een Vlaamse school blijkt dat de fiets met 42 procent het populairste vervoermiddel blijft. De bus volgt met 27 procent. 15 procent van de leerlingen wordt met de auto gebracht, 10 procent komt te voet en de overige 6 procent neemt de trein of een ander vervoermiddel.</p>`},
+    html:`<div class="pie-wrap"><svg viewBox="0 0 200 200" class="pie" aria-label="Taartdiagram vervoermiddelen">PIE</svg>
+      <ul class="legend">
+        <li><span class="sw" style="background:var(--p1)"></span>fiets: [[42]] %</li>
+        <li><span class="sw" style="background:var(--p2)"></span>bus: [[27]] %</li>
+        <li><span class="sw" style="background:var(--p3)"></span>auto: [[15]] %</li>
+        <li><span class="sw" style="background:var(--p4)"></span>te voet: [[10]] %</li>
+        <li><span class="sw" style="background:var(--p5)"></span>trein en andere: [[6]] %</li>
+      </ul></div>`,
+    pie:[42,27,15,10,6]}},
+
+  {type:"ex", ex:{type:"mc", id:"2.7", title:"Check: welk schema past?", course:"Uit de Check, opdracht 3", motivate:true,
+    instr:`Kies voor elk fragment het schema dat het best past en motiveer je keuze kort op basis van de theorie.`,
+    questions:[
+      {q:`<b>Fragment A</b> "In 2004 werd Facebook opgericht door Mark Zuckerberg. Drie jaar later, in 2007, introduceerde Apple de eerste iPhone, wat mobiel internet toegankelijk maakte voor het grote publiek. Deze twee factoren zorgden er in 2012 voor dat het aantal actieve socialemediagebruikers wereldwijd explodeerde."`, opts:["feitenketting","taartdiagram","cyclusschema","T-schema","boomschema"], a:0, fb:"Gebeurtenissen met jaartallen die elkaar opvolgen: een chronologisch verband."},
+      {q:`<b>Fragment B</b> "Onze school wordt geleid door de directie, bestaande uit de algemeen directeur en de adjunct-directeur. Onder hen vallen de coördinatoren van de eerste, tweede en derde graad. Elke coördinator is op zijn beurt verantwoordelijk voor de vakleerkrachten en de klastitularissen binnen die specifieke graad."`, opts:["taartdiagram","boomschema","cyclusschema","T-schema","feitenketting"], a:1, fb:"'Onder hen vallen' wijst op een hiërarchische structuur."},
+      {q:`<b>Fragment C</b> "Een burn-out ontstaat vaak door aanhoudende stress op de werkvloer, wat onvermijdelijk leidt tot extreme vermoeidheid. Door deze vermoeidheid presteert de werknemer minder goed, wat op zijn beurt zorgt voor extra druk en nóg meer stress. Zo blijft het patroon zich steeds herhalen."`, opts:["cyclusschema","boomschema","taartdiagram","T-schema","feitenketting"], a:0, fb:"'Het patroon blijft zich herhalen': de laatste stap leidt terug naar de eerste."}
+    ]}},
+
+  {type:"ex", ex:{type:"mc", id:"2.8", title:"Check: theorie schematiseren", course:"Uit de Check, opdracht 1",
+    instr:`Kies telkens het juiste antwoord.`,
+    questions:[
+      {q:"Welk schema is het meest geschikt om de geschiedenis van de Belgische spellingsregels (van 1804 tot 2005) visueel voor te stellen?", opts:["Een boomschema","Een feitenketting","Een T-schema"], a:1, fb:"Een reeks gebeurtenissen in de tijd vraagt een feitenketting."},
+      {q:"Waarvoor gebruik je specifiek een T-schema?", opts:["Om hoofdzaken van bijzaken te onderscheiden en deelonderwerpen te ordenen.","Om aan te tonen hoe een geheel in verschillende percentages of delen is verdeeld.","Om gegevens voor te stellen die zich in een hiërarchische structuur bevinden."], a:0, fb:"Percentages horen bij een taartdiagram, hiërarchie bij een boomschema."},
+      {q:"Je leest een tekst over de economische marktbewegingen van expansie naar recessie, naar depressie, naar herstel en weer terug naar expansie. Welk schema past hier het best bij?", opts:["Een cyclusschema","Een feitenketting","Een taartdiagram"], a:0, fb:"'Weer terug naar expansie': een patroon dat zich herhaalt."}
+    ]}}
+  ]
+},
+
+/* ---------------- 3 CORNELL ---------------- */
+{ id:"cornell", nr:3, title:"Cornell-methode", sub:"Slim notities nemen", lpd:[2,3,13,14],
+  intro:`In het hoger onderwijs krijg je zelden een kant-en-klare samenvatting. Tijdens een hoorcollege moet je zelf bepalen wat belangrijk is. De Cornell-methode helpt je om gestructureerd notities te nemen én ze achteraf echt te gebruiken om te studeren.`,
+  blocks:[
+  {type:"theory", title:"Hoe ziet een Cornell-blad eruit?", html:`
+    <div class="cornell-demo">
+      <div class="cd-top"><b>Onderwerp en datum</b><span>bovenaan het blad</span></div>
+      <div class="cd-cue"><b>Cuekolom</b><span>smal, links (ongeveer een derde)</span><span class="when">na de les</span><span>kernwoorden en vragen die je notities samenvatten</span></div>
+      <div class="cd-notes"><b>Notitiekolom</b><span>breed, rechts</span><span class="when">tijdens de les of het lezen</span><span>hoofdzaken in telegramstijl, afkortingen, kleine schema's, voorbeelden</span></div>
+      <div class="cd-sum"><b>Samenvatting</b><span class="when">na de les</span><span>enkele zinnen in eigen woorden: wat is de kern van deze pagina?</span></div>
+    </div>
+    <p>De methode werd in de jaren 1950 bedacht door <b>Walter Pauk</b>, die studiebegeleiding gaf aan de Amerikaanse Cornell University. Ze wordt nog altijd aanbevolen aan hogescholen en universiteiten.</p>
+    <p class="tip"><b>Alles komt samen:</b> in de notitiekolom <i>selecteer en schematiseer</i> je, de cuekolom lijkt op de <i>vraag-en-antwoordmethode</i>, en onderaan <i>vat je samen</i>.</p>`},
+  {type:"theory", title:"De 5 R's", html:`<div class="rs">
+    <div><span class="r">1</span><b>Record</b> noteren<p>Tijdens de les noteer je de hoofdzaken in de notitiekolom.</p></div>
+    <div><span class="r">2</span><b>Reduce</b> reduceren<p>Na de les vat je je notities samen in kernwoorden en vragen in de cuekolom.</p></div>
+    <div><span class="r">3</span><b>Recite</b> opzeggen<p>Dek de notitiekolom af en beantwoord de vragen uit de cuekolom hardop, in eigen woorden.</p></div>
+    <div><span class="r">4</span><b>Reflect</b> reflecteren<p>Denk na: hoe hangt dit samen met andere leerstof? Welk voorbeeld bedenk je zelf?</p></div>
+    <div><span class="r">5</span><b>Review</b> herhalen<p>Bekijk je notities regelmatig opnieuw, bijvoorbeeld elke week een paar minuten.</p></div>
+  </div>`},
+  {type:"ex", ex:{type:"open", id:"3.1", title:"Webspeurtocht: ontdek de kenmerken",
+    instr:`Bezoek minstens twee van de websites hieronder en beantwoord de vragen in je eigen woorden.`,
+    links:[
+      {u:LINKS.snellezen, t:"Snellezen: de Cornell-methode", d:"Nederlandstalige uitleg. Het adres stuurt je door naar tijdwinst.com."},
+      {u:LINKS.uu, t:"Universiteit Utrecht: hoe leer je het meest van je eigen aantekeningen?", d:"Studietips voor studenten in het hoger onderwijs."},
+      {u:LINKS.cornell, t:"Cornell University: The Cornell Note Taking System", d:"De bron zelf, in het Engels, met video's."},
+      {u:LINKS.toronto, t:"University of Toronto: anatomy of the Cornell note-taking system", d:"Engelstalig overzicht met voorbeeldblad."}
+    ],
+    fields:[
+      {id:"w1", label:"Welke zones heeft een Cornell-blad en wat schrijf je in elke zone?", rows:3},
+      {id:"w2", label:"Wanneer vul je welke zone in: tijdens of na de les?", rows:2},
+      {id:"w3", label:"Noteer twee voordelen van de methode die je op de websites vindt.", rows:3},
+      {id:"w4", label:"Waarom is alleen notities maken niet genoeg? Wat moet je er volgens de Universiteit Utrecht nog mee doen?", rows:3},
+      {id:"w5", label:"Welke website vond je het handigst, en waarom?", rows:2}
+    ],
+    checklist:["Ik heb minstens twee websites bekeken.","Ik heb in eigen woorden geantwoord.","Ik kan uitleggen waarom herhalen belangrijk is."]}},
+  {type:"ex", ex:{type:"gap", id:"3.2", title:"Begrippen rond de Cornell-methode",
+    instr:`Vul de juiste woorden in. Gebruik de woordenbank.`,
+    bank:["notitiekolom","cuekolom","samenvatting","telegramstijl","vragen","herhalen","Pauk","eigen woorden"],
+    html:`<p class="gapline">1. De methode werd bedacht door Walter [[Pauk]].</p>
+      <p class="gapline">2. Tijdens de les noteer je de hoofdzaken in de brede [[notitiekolom]].</p>
+      <p class="gapline">3. Je schrijft daar in [[telegramstijl]]: korte notities zonder volledige zinnen.</p>
+      <p class="gapline">4. Na de les noteer je in de smalle [[cuekolom]] kernwoorden en [[vragen]].</p>
+      <p class="gapline">5. Onderaan schrijf je een [[samenvatting]] van enkele zinnen in [[eigen woorden]].</p>
+      <p class="gapline">6. Wie zijn notities regelmatig blijft [[herhalen]], onthoudt de leerstof langer.</p>`}},
+  {type:"ex", ex:{type:"sort", id:"3.3", title:"Welke R is dit?",
+    instr:`Bij welke van de 5 R's hoort elke actie?`,
+    cats:["Record","Reduce","Recite","Reflect","Review"],
+    items:[
+      {t:"Sara noteert tijdens de geschiedenisles de belangrijkste oorzaken van de Eerste Wereldoorlog.", c:"Record"},
+      {t:"Na de les schrijft ze in de linkerkolom: 'Welke vier oorzaken?'", c:"Reduce"},
+      {t:"Ze dekt haar notities af en legt de oorzaken hardop uit.", c:"Recite"},
+      {t:"Ze vergelijkt de oorzaken met wat ze in de les Nederlands las over oorlogspoëzie.", c:"Reflect"},
+      {t:"Elke zondag bekijkt ze tien minuten de notities van die week.", c:"Review"},
+      {t:"Tijdens een hoorcollege biologie noteert Ilias de stappen van de celdeling in telegramstijl.", c:"Record"}
+    ]}},
+  {type:"ex", ex:{type:"cornell", id:"3.4", title:"Toepassing: een Cornell-blad bij een biologietekst",
+    instr:`Lees de tekst alsof het een stuk hoorcollege is. Vul het Cornell-blad in: eerst de notitiekolom, dan de cuekolom en tot slot de samenvatting.`,
+    source:{title:"Hoe verdedigt ons lichaam zich?", note:"Oefentekst biologie", html:`
+      <p>Ons lichaam wordt voortdurend aangevallen door ziekteverwekkers zoals bacteriën en virussen. Om zich te verdedigen, beschikt het over twee afweersystemen die samenwerken.</p>
+      <p>De eerste verdedigingslinie is de <b>aangeboren afweer</b>. De huid en de slijmvliezen houden veel indringers tegen. Komen ziekteverwekkers toch binnen, dan ruimen bepaalde witte bloedcellen ze op door ze in te sluiten en te verteren. Ook een ontsteking, met roodheid, zwelling en warmte, hoort bij deze afweer. Ze werkt snel, maar maakt geen onderscheid tussen verschillende indringers.</p>
+      <p>Daarnaast is er de <b>verworven afweer</b>. Die werkt trager, maar veel gerichter. Lymfocyten, een ander soort witte bloedcellen, herkennen een specifieke ziekteverwekker. B-lymfocyten maken antistoffen die de indringer onschadelijk maken, terwijl T-lymfocyten geïnfecteerde cellen opruimen.</p>
+      <p>Het grote voordeel van de verworven afweer is het <b>geheugen</b>. Na een infectie blijven er geheugencellen achter. Komt dezelfde ziekteverwekker later terug, dan reageert het lichaam veel sneller. Op dat principe zijn vaccins gebaseerd: ze laten het lichaam kennismaken met een onschadelijke vorm van de ziekteverwekker, zodat het geheugen al klaarstaat.</p>`},
+    checklist:["Mijn notities zijn in telegramstijl en bevatten alleen hoofdzaken.","De cuekolom bevat kernwoorden en vragen die bij de notities passen.","Met de vragen uit mijn cuekolom kan ik mezelf overhoren.","Mijn samenvatting staat in eigen woorden en geeft de kern weer.","Ik heb een titel en de datum ingevuld."]}},
+  {type:"theory", title:"Cornell in het hoger onderwijs", html:`<div class="grid3">
+    <div class="mini"><b>Hoorcollege</b><p>Noteer tijdens het college in de notitiekolom. Vul dezelfde dag nog de cuekolom en de samenvatting aan, zolang alles vers is.</p></div>
+    <div class="mini"><b>Handboek of paper</b><p>Lees eerst een stuk, noteer dan pas. Zo selecteer je beter en schrijf je niet alles over.</p></div>
+    <div class="mini"><b>Digitaal</b><p>Maak een tabel met twee kolommen en een rij eronder in je tekstverwerker of notitieapp. Met de hand noteren helpt vaak om beter te verwerken.</p></div>
+  </div>`}
+  ]
+},
+
+/* ---------------- 4 REDIGEREN ---------------- */
+{ id:"redigeren", nr:4, title:"Redigeren", sub:"Van macro naar micro", lpd:[4,5,10,11,12,13,14], course:"les 28",
+  intro:`Een tekst redigeren betekent dat je hem grondig naleest en bijstuurt. Je werkt daarbij van groot naar klein: eerst de hele tekst, dan de alinea's en pas op het einde de woorden en zinnen.`,
+  blocks:[
+  {type:"theory", title:"Drie niveaus", html:`<div class="levels">
+    <div class="lvl l1"><div class="lh"><span>1</span>Macroniveau · de hele tekst</div><ul><li>Welk doel en welk publiek heeft de tekst? Wordt het doel bereikt?</li><li>Welke structuur heeft de tekst (inleiding, midden, slot)?</li><li>Is de tekst inhoudelijk coherent: hoort alle informatie bij het onderwerp?</li><li>Past het register bij het publiek?</li></ul></div>
+    <div class="lvl l2"><div class="lh"><span>2</span>Mesoniveau · de alinea's</div><ul><li>Is de hoofdgedachte duidelijk?</li><li>Zijn de alinea's logisch opgebouwd, met één kerngedachte per alinea?</li><li>Vertonen de alinea's cohesie?</li><li>Worden er voldoende signaal- en verwijswoorden gebruikt?</li></ul></div>
+    <div class="lvl l3"><div class="lh"><span>3</span>Microniveau · woorden en zinnen</div><ul><li>Staan er spelfouten in de tekst (dt, hoofdletters, aaneenschrijven)?</li><li>Staan er taalfouten in (die of dat, congruentie)?</li><li>Staan er stijlfouten in (te lange zinnen, herhaling, dubbelop)?</li></ul></div>
+  </div>
+  <p class="tip"><b>Waarom van groot naar klein?</b> Het heeft geen zin om de komma's in een alinea te verbeteren die je daarna toch schrapt. Twijfel je over spelling? Kijk op <a href="${LINKS.woordenlijst}" target="_blank" rel="noopener">woordenlijst.org</a> of <a href="${LINKS.taaladvies}" target="_blank" rel="noopener">taaladvies.net</a>.</p>`},
+  {type:"ex", ex:{type:"sort", id:"4.1", title:"Op welk niveau hoort deze vraag?", course:"Zoals in les 28, opdracht 1 tot 3",
+    instr:`Bij welk niveau van redigeren hoort elke controlevraag?`,
+    cats:["macroniveau","mesoniveau","microniveau"],
+    items:[
+      {t:"Bereikt de tekst zijn doel?", c:"macroniveau"},
+      {t:"Staan er dt-fouten in de tekst?", c:"microniveau"},
+      {t:"Heeft elke alinea één duidelijke kerngedachte?", c:"mesoniveau"},
+      {t:"Heeft de tekst een inleiding, een midden en een slot?", c:"macroniveau"},
+      {t:"Worden er genoeg signaalwoorden gebruikt tussen de zinnen?", c:"mesoniveau"},
+      {t:"Is de zin te lang of staat er een herhaling in?", c:"microniveau"},
+      {t:"Past het taalgebruik bij de lezers van de tekst?", c:"macroniveau"},
+      {t:"Verwijst 'die' of 'dat' naar het juiste woord?", c:"microniveau"},
+      {t:"Volgen de alinea's logisch op elkaar?", c:"mesoniveau"}
+    ]}},
+  {type:"ex", ex:{type:"mc", id:"4.2", title:"Waar loopt het vooral mis?",
+    instr:`Lees de fragmenten. Op welk niveau ligt het grootste probleem?`,
+    questions:[
+      {q:`"Podcasts zijn best wel cool en zo. Ik luister er soms naar op de bus. Mijn nonkel heeft er ook eentje, over vissen. Vroeger had je gewoon radio, maar dat is nu anders denk ik. Er bestaan er echt heel veel."<br><small>Doel: een zakelijke tekst voor de schoolwebsite.</small>`, opts:["macroniveau","mesoniveau","microniveau"], a:0, fb:"Het doel en het register kloppen niet: praattaal, geen structuur, geen duidelijke boodschap."},
+      {q:`"Podcasts winnen aan populariteit. Je kunt ze overal beluisteren. In 2005 was het woord 'podcast' het woord van het jaar in een Amerikaans woordenboek. Je kunt een podcast zelf maken met een smartphone. De meeste podcasts zijn gratis. Veel jongeren luisteren tijdens het sporten."`, opts:["macroniveau","mesoniveau","microniveau"], a:1, fb:"De zinnen zijn correct, maar de alinea springt van de hak op de tak en heeft geen signaalwoorden: een probleem van cohesie."},
+      {q:`"Een podcast word steeds vaker gebruikt in het onderwijs. Leerkrachten die een podcast maakt, merken dat leerlingen beter luisteren. Het is een medium dat zich gemakkelijk laat combineren met andere lesactiviteiten."`, opts:["macroniveau","mesoniveau","microniveau"], a:2, fb:"'word' moet 'wordt' zijn en 'leerkrachten die … maakt' moet 'maken' zijn: spel- en taalfouten."}
+    ]}},
+  {type:"ex", ex:{type:"errors", id:"4.3", title:"Foutenjacht op microniveau", course:"Zoals in les 28, opdracht 6",
+    instr:`In deze tekst staan zeven spel- en taalfouten. Klik op elk fout woord. Een tweede klik maakt je keuze ongedaan.`,
+    text:`Jongerentaal is een taal {{dat|die}} voortdurend verandert. Nieuwe woorden ontstaan op sociale media en {{verspreidt|verspreiden}} zich razendsnel. Veel woorden komen uit het Engels, maar ook het Arabisch en het {{japans|Japans}} leveren nieuwe woorden. Taalkundigen zien jongerentaal niet als een bedreiging: ze {{weerspiegeld|weerspiegelt}} de identiteit van een groep. Ze is diep {{gewortelt|geworteld}} in de leefwereld van jongeren. Toch is het belangrijk dat jongeren ook het Standaardnederlands beheersen. Op school en tijdens een sollicitatiegesprek {{word|wordt}} immers een ander register verwacht. Jongerentaal {{verdiend|verdient}} dus zeker aandacht, maar ook de afwisseling tussen registers is een vaardigheid.`}},
+  {type:"ex", ex:{type:"open", id:"4.4", title:"Herschrijf voor de schoolkrant", course:"Zoals in les 28, opdracht 8",
+    instr:`Deze tekst is correct, maar veel te stijf voor jongeren. Herschrijf hem voor de schoolkrant, zodat leerlingen zin krijgen om zelf een podcast te beluisteren of te maken. Redigeer daarna je eigen tekst op de drie niveaus.`,
+    source:{title:"Het medium podcast", note:"Oefentekst", html:`<p>Het medium podcast kent in de hedendaagse samenleving een aanzienlijke opmars. Het betreft audiobestanden die via diverse platformen op elk gewenst tijdstip kunnen worden beluisterd. Het aanbod omvat een breed spectrum aan thema's, variërend van wetenschap en geschiedenis tot ontspanning. Daarenboven is de drempel om zelf een podcast te produceren relatief laag, aangezien een smartphone met een microfoon in principe volstaat. Bijgevolg kan het medium worden beschouwd als een waardevolle aanvulling op traditionele informatiebronnen.</p>`},
+    fields:[{id:"titel", label:"Titel", rows:1},{id:"tekst", label:"Jouw tekst voor de schoolkrant", rows:9, wc:true}],
+    checklist:["Macro: mijn tekst heeft een duidelijk doel (leerlingen warm maken) en een pakkende titel.","Macro: het register past bij leerlingen: ik spreek de lezer aan met 'je'.","Meso: elke alinea heeft één idee, met signaalwoorden ertussen.","Meso: ik eindig met een slot of een oproep.","Micro: ik heb spelling, dt-vormen en zinsbouw nagekeken.","Ik schrijf in Standaardnederlands, ook al is de toon luchtiger."]}},
+  {type:"ex", ex:{type:"open", id:"4.5", title:"Denkvraag: taal en identiteit",
+    instr:`Denk na over je eigen taalgebruik. Antwoord in een paar zinnen.`,
+    fields:[{id:"d1", label:"Gebruik jij woorden die vooral jouw vriendengroep of leeftijdsgroep begrijpt? Geef een voorbeeld. Wat zeggen die woorden over wie je bent?", rows:3},{id:"d2", label:"Wanneer schakel je over naar een ander register? Waarom doe je dat?", rows:3}],
+    checklist:["Ik geef een concreet voorbeeld.","Ik leg uit waarom ik van register wissel."]}},
+  {type:"ex", ex:{type:"mc", id:"4.6", title:"Check: theorie redigeren", course:"Uit de Check, opdracht 4",
+    instr:`Kies telkens het juiste antwoord.`,
+    questions:[
+      {q:"De hiërarchie van het redigeren: een correcte redactie van een tekst verloopt volgens een vaste hiërarchie van drie niveaus. Welke stelling beschrijft de juiste werkwijze en de focus per niveau correct?", opts:["Men werkt van klein naar groot (bottom-up): eerst worden spelfouten en stijlfouten op microniveau weggewerkt, zodat de alinea's op mesoniveau beter leesbaar zijn en het doel op macroniveau bereikt wordt.","Men start met redigeren op mesoniveau om de structuur van de alinea's vast te leggen, waarna men op macroniveau de inhoudelijke coherentie controleert, om tot slot op microniveau de spelling te corrigeren.","Het redigeren start op macroniveau, waarbij men onder andere controleert of de tekst inhoudelijk coherent is. Pas in de allerlaatste fase, op microniveau, focust men op het elimineren van taal-, spel- en stijlfouten.","Zowel het macro- als mesoniveau richten zich op zinsconstructies en signaalwoorden, terwijl het microniveau exclusief dient om te verifiëren of het globale doel van de tekst bereikt is."], a:2, fb:"Je werkt van groot naar klein: macro, meso, micro."},
+      {q:"Foutenidentificatie: 'Vandaag de dag evolueert het Nederlands nog steeds. Het blijft een taal dat zich aanpast aan de veranderende behoeften. Dit is echter maar een beknopt overzicht van de geschiedenis, een taal die diep gewortelt is in onze cultuur.' Op welk redactieniveau bevinden de fouten in 'een taal dat' (foutief verwijswoord) en 'gewortelt' (spelfout) zich, en waarom?", opts:["Op het mesoniveau, omdat een dt-fout de logische opbouw en de cohesie tussen de alinea's verstoort.","Op het macroniveau, omdat foutieve verwijswoorden de inhoudelijke coherentie van de gehele tekst aantasten.","Op het microniveau, omdat dit niveau zich specifiek richt op het verbeteren van taal-, spel- en stijlfouten op woord- en zinsniveau.","Op het mesoniveau, omdat de grammaticale connectie tussen twee zinsdelen ontbreekt."], a:2, fb:"Spel- en taalfouten op woord- en zinsniveau horen bij het microniveau."},
+      {q:"Een auteur overloopt deze checklist: (1) Is de tekst inhoudelijk coherent? (2) Is de hoofdgedachte duidelijk? (3) Welk doel heeft de tekst en wordt dat bereikt? (4) Worden er voldoende signaalwoorden gebruikt om cohesie te realiseren? Welke vragen behoren uitsluitend tot het mesoniveau?", opts:["Vraag 1, 2 en 4","Vraag 2 en 4","Vraag 1 en 3","Vraag 2, 3 en 4"], a:1, fb:"Coherentie en doel (1 en 3) horen bij het macroniveau."}
+    ]}}
+  ]
+},
+
+/* ---------------- 5 SYNTHESE ---------------- */
+{ id:"synthese", nr:5, title:"Synthetiseren", sub:"Bronnen combineren", lpd:[2,4,11,13,14], course:"les 35",
+  intro:`Bij een synthese raadpleeg je verschillende bronnen over hetzelfde onderwerp en verwerk je de informatie tot één nieuwe tekst. In het hoger onderwijs doe je dat voortdurend, bijvoorbeeld bij een paper of een literatuurstudie.`,
+  blocks:[
+  {type:"theory", title:"Wat is een informatief syntheseverslag?", html:`
+    <p>Een syntheseverslag ontstaat nadat je <b>verschillende bronnen</b> hebt geraadpleegd. Die bronnen kunnen elkaar <b>aanvullen</b>, maar ook <b>tegenspreken</b>. Een <b>informatief</b> syntheseverslag geeft neutraal de stand van zaken weer: welke kanten heeft het onderwerp, welke standpunten nemen de bronnen in en met welke argumenten?</p>
+    <div class="compare"><div><h4>Samenvatting</h4><ul><li>één bron</li><li>volgorde van de bron</li><li>geen bronvermelding nodig in de tekst</li></ul></div><div><h4>Synthese</h4><ul><li>meerdere bronnen</li><li>eigen ordening per deelonderwerp</li><li>bronvermelding: wie zegt wat?</li></ul></div></div>
+    <h4>De vijf onderdelen</h4>
+    <ol class="steps"><li><b>Aanleiding</b>: waarom is het onderwerp actueel?</li><li><b>Definitie</b> van het onderwerp, met bronvermelding.</li><li><b>De ene kant</b>: wat zegt de eerste bron (bijvoorbeeld over de gevaren)?</li><li><b>De andere kant</b>: wat zegt de tweede bron, die het genuanceerder of anders ziet?</li><li><b>Conclusie</b>: wat leert de vergelijking ons?</li></ol>
+    <p class="tip"><b>Handige formuleringen:</b> volgens…, … stelt dat…, ook … wijst op…, in tegenstelling tot…, … voegt daaraan toe dat…, beide bronnen…, de bronnen zijn het oneens over…</p>`},
+  {type:"ex", ex:{type:"order", id:"5.1", title:"De opbouw van een syntheseverslag", course:"Zoals in les 35, opdracht 4",
+    instr:`Zet de onderdelen van een informatief syntheseverslag in de juiste volgorde.`,
+    items:["Aanleiding: het onderwerp krijgt veel media-aandacht.","Definitie van het onderwerp, met bronvermelding.","De ene kant: de eerste bron legt de nadruk op de gevaren.","De andere kant: de tweede bron geeft een genuanceerdere visie.","Conclusie: de bronnen zijn het niet helemaal eens."]}},
+  {type:"ex", ex:{type:"sort", id:"5.2", title:"Bronnen vergelijken: huiswerk", course:"Zoals in les 35, opdracht 1 tot 3",
+    instr:`Lees de twee bronnen. Staat de informatie alleen in bron A, alleen in bron B of in beide bronnen?`,
+    source:{title:"Twee bronnen over huiswerk", note:"Fictieve oefenbronnen", html:`
+      <div class="sources2"><div><h5>Bron A · artikel in een onderwijsmagazine</h5><p>Huiswerk staat opnieuw ter discussie. Toch blijkt huiswerk vooral bij oudere leerlingen positieve effecten te hebben: wie thuis leerstof herhaalt, onthoudt ze beter. Bovendien leren leerlingen zo zelfstandig plannen, een vaardigheid die ze in het hoger onderwijs nodig hebben. Het magazine waarschuwt wel: te veel huiswerk leidt tot stress en neemt de tijd voor hobby's en rust weg.</p></div>
+      <div><h5>Bron B · blog van een oudervereniging</h5><p>Herhalen is nuttig, dat ontkent niemand. Maar huiswerk vergroot de verschillen tussen leerlingen. Niet elke jongere heeft thuis een rustige plek om te werken of iemand die kan helpen. Daarom pleit de vereniging ervoor dat scholen huiswerkbegeleiding op school organiseren, zodat elke leerling dezelfde kansen krijgt.</p></div></div>`},
+    cats:["alleen in bron A","alleen in bron B","in beide bronnen"],
+    items:[
+      {t:"Huiswerk helpt om leerstof te herhalen.", c:"in beide bronnen"},
+      {t:"Te veel huiswerk zorgt voor stress.", c:"alleen in bron A"},
+      {t:"Niet elke leerling heeft thuis een rustige plek om te werken.", c:"alleen in bron B"},
+      {t:"Huiswerk heeft vooral bij oudere leerlingen effect.", c:"alleen in bron A"},
+      {t:"Scholen zouden huiswerkbegeleiding moeten organiseren.", c:"alleen in bron B"},
+      {t:"Huiswerk leert leerlingen zelfstandig plannen.", c:"alleen in bron A"}
+    ]}},
+  {type:"ex", ex:{type:"mc", id:"5.3", title:"Welke zin hoort in een synthese?",
+    instr:`Kies telkens de beste zin voor een informatief syntheseverslag over huiswerk.`,
+    questions:[
+      {q:"Welke zin is de beste definitie of afbakening met bronvermelding?", opts:["Huiswerk is gewoon saai, dat weet iedereen.","Zowel het onderwijsmagazine als de oudervereniging bespreken huiswerk als schoolwerk dat leerlingen thuis maken om leerstof te herhalen.","Ik denk dat huiswerk vooral bedoeld is om leerlingen bezig te houden."], a:1, fb:"Neutraal, met de bronnen erbij vernoemd."},
+      {q:"Welke zin vergelijkt de bronnen het best?", opts:["Waar het onderwijsmagazine vooral wijst op het nut van huiswerk voor oudere leerlingen, legt de oudervereniging de nadruk op ongelijke kansen.","Het onderwijsmagazine zegt dat huiswerk goed is. De oudervereniging zegt ook iets.","Huiswerk zorgt voor stress, omdat leerlingen thuis niet kunnen werken."], a:0, fb:"Een goede synthesezin legt een verband ('waar…, legt… de nadruk op') en vermeldt wie wat zegt. Zin C mengt de bronnen en klopt niet."},
+      {q:"Welke zin is een geschikte conclusie voor een informatief syntheseverslag?", opts:["Huiswerk moet dus onmiddellijk afgeschaft worden.","Beide bronnen erkennen het nut van herhalen, maar ze verschillen in wat ze het grootste risico vinden: stress of ongelijkheid.","Kortom, de oudervereniging heeft gelijk."], a:1, fb:"Een informatief verslag blijft neutraal en kiest geen partij."}
+    ]}},
+  {type:"ex", ex:{type:"open", id:"5.4", title:"Schrijf je syntheseverslag", course:"Zoals in les 35, opdracht 6",
+    instr:`Schrijf een informatief syntheseverslag van ongeveer 150 tot 200 woorden over de twee bronnen over huiswerk. Maak eerst een kort vergelijkingsschema.`,
+    fields:[
+      {id:"schemaA", label:"Vergelijkingsschema: hoofdzaken bron A (telegramstijl)", rows:3},
+      {id:"schemaB", label:"Vergelijkingsschema: hoofdzaken bron B (telegramstijl)", rows:3},
+      {id:"titel", label:"Titel", rows:1},
+      {id:"verslag", label:"Syntheseverslag", rows:10, wc:true}
+    ],
+    checklist:["Ik vermeld de aanleiding.","Ik geef een definitie met bronvermelding.","Ik combineer de informatie uit beide bronnen en vermeld telkens wie wat zegt.","Ik gebruik formuleringen om te vergelijken (in tegenstelling tot, beide bronnen…).","Mijn conclusie is neutraal: ik geef geen eigen mening.","Mijn tekst heeft een passende titel.","Ik heb mijn tekst geredigeerd: macro, meso, micro."]}},
+  {type:"ex", ex:{type:"mc", id:"5.5", title:"Check: theorie synthetiseren", course:"Uit de Check, opdracht 4",
+    instr:`Kies telkens het juiste antwoord.`,
+    questions:[
+      {q:"De functie van bronnen in een syntheseverslag: wat stelt de theorie expliciet over de aard en het doel van de geraadpleegde bronnen in een informatief syntheseverslag?", opts:["De bronnen dienen in de eerste plaats geselecteerd te worden op basis van consensus; bronnen die elkaar tegenspreken verminderen de validiteit van het verslag.","De bronnen worden uitsluitend gebruikt om de aanleiding van een mediadebat te schetsen, waarna de auteur zijn eigen mening over het probleem formuleert.","De bronnen geven de stand van zaken rondom een onderwerp weer en mogen elkaar tegenspreken, aangezien het verslag bedoeld is om de verschillende standpunten en argumenten neutraal te belichten.","De bronnen moeten elkaar altijd aanvullen om tot één sluitend, nieuw argument te komen dat bewijst welke partij het bij het rechte eind heeft."], a:2, fb:"Bronnen mogen elkaar tegenspreken; het verslag belicht ze neutraal."},
+      {q:"De structurele opbouw: welke reeks toont de correcte volgorde van de vijf onderdelen van een informatief syntheseverslag?", opts:["1. Aanleiding ➔ 2. Focus op de gevaren ➔ 3. De genuanceerde visie ➔ 4. Definitie met bronvermelding ➔ 5. Conclusie","1. Aanleiding ➔ 2. Definitie met bronvermelding ➔ 3. Focus op de ene kant (bijv. gevaren) ➔ 4. De andere (genuanceerde) visie ➔ 5. Conclusie","1. Aanleiding ➔ 2. Definitie met bronvermelding ➔ 3. Synthese van overeenkomsten ➔ 4. Synthese van verschillen ➔ 5. Conclusie","1. Definitie met bronvermelding ➔ 2. Aanleiding ➔ 3. Focus op de gevaren ➔ 4. De genuanceerde visie ➔ 5. Conclusie"], a:1, fb:"Aanleiding, definitie, de ene kant, de andere kant, conclusie."}
+    ]}}
+  ]
+},
+
+/* ---------------- 6 WOORDENSCHAT ---------------- */
+{ id:"woordenschat", nr:6, title:"Woordenschat", sub:"Vaktaal onder de knie", lpd:[13],
+  intro:`Wie over teksten praat, gebruikt vaktaal. Die begrippen kom je ook in het hoger onderwijs tegen, in elk vak waarin je teksten verwerkt.`,
+  blocks:[
+  {type:"ex", ex:{type:"match", id:"6.1", title:"Begrippen koppelen", points:11,
+    instr:`Koppel elk begrip aan de juiste omschrijving.`,
+    items:[
+      {left:"kernzin", right:"zin die de hoofdgedachte van een alinea weergeeft"},
+      {left:"hoofdgedachte", right:"de belangrijkste boodschap van de hele tekst"},
+      {left:"telegramstijl", right:"korte notities zonder volledige zinnen"},
+      {left:"signaalwoord", right:"woord dat het verband tussen zinnen of alinea's aangeeft"},
+      {left:"coherentie", right:"inhoudelijke samenhang: alle informatie hoort bij het onderwerp"},
+      {left:"cohesie", right:"zichtbare samenhang tussen zinnen dankzij verwijs- en signaalwoorden"},
+      {left:"register", right:"taalgebruik dat afgestemd is op publiek en situatie"},
+      {left:"bronvermelding", right:"aangeven waar je informatie vandaan komt"},
+      {left:"redigeren", right:"een tekst grondig nalezen en bijsturen"},
+      {left:"synthese", right:"nieuwe tekst die informatie uit meerdere bronnen combineert"},
+      {left:"cuekolom", right:"smalle kolom met kernwoorden en vragen op een Cornell-blad"}
+    ]}},
+  {type:"ex", ex:{type:"gap", id:"6.2", title:"Gap fill: vul de juiste term in",
+    instr:`Vul de zinnen aan met een woord uit de woordenbank.`,
+    bank:["objectief","chronologisch","hiërarchisch","macroniveau","microniveau","aanleiding","tegenspreken","reduceren"],
+    html:`<p class="gapline">1. In een samenvatting geef je geen mening: je blijft [[objectief]].</p>
+      <p class="gapline">2. Een feitenketting ordent gegevens [[chronologisch]].</p>
+      <p class="gapline">3. Een boomschema toont een [[hiërarchisch|hiërarchische]] verband.</p>
+      <p class="gapline">4. Je begint met redigeren op [[macroniveau]] en eindigt op [[microniveau]].</p>
+      <p class="gapline">5. Een syntheseverslag opent met de [[aanleiding]] van het onderwerp.</p>
+      <p class="gapline">6. In een synthese mogen bronnen elkaar [[tegenspreken]].</p>
+      <p class="gapline">7. Bij de tweede R van Cornell ga je je notities [[reduceren]] tot kernwoorden en vragen.</p>`}}
+  ]
+},
+
+/* ---------------- 7 LEESTEST ---------------- */
+{ id:"leestest", nr:7, title:"Leestest", sub:"Alles toepassen", lpd:[1,2,11,13,14],
+  intro:`Lees de tekst aandachtig en beantwoord daarna de vragen. Je past alles toe wat je geleerd hebt.`,
+  blocks:[
+  {type:"ex", ex:{type:"mc", id:"7.1", title:"Leestest: van de schoolbank naar de aula",
+    instr:`Lees de tekst en kies telkens het beste antwoord.`,
+    source:{title:"Van de schoolbank naar de aula", note:"Oefentekst", html:`
+      <p><span class="pn">1</span> Wie na het secundair onderwijs gaat studeren aan een hogeschool of universiteit, komt in een andere leeromgeving terecht. Veel eerstejaars merken dat de studiemethode die op de middelbare school werkte, plots tekortschiet. Dat ligt niet aan hun intelligentie, maar aan de manier waarop het hoger onderwijs georganiseerd is.</p>
+      <p><span class="pn">2</span> Het eerste verschil is de hoeveelheid leerstof. Een hoorcollege duurt vaak twee uur, en een docent behandelt in die tijd soms evenveel stof als een leerkracht in een paar weken. Bovendien krijg je zelden een kant-en-klare samenvatting: je moet zelf bepalen wat de hoofdzaken zijn.</p>
+      <p><span class="pn">3</span> Daarnaast verwacht het hoger onderwijs veel autonomie. Niemand controleert of je je notities bijwerkt of je hoofdstukken op tijd leest. Studenten die hun werk voortdurend uitstellen, of procrastineren, zien de berg leerstof voor de examens snel aangroeien.</p>
+      <p><span class="pn">4</span> Toch kun je die overstap goed voorbereiden. Wie al in het secundair leert om tijdens de les gestructureerd notities te nemen, bijvoorbeeld met de Cornell-methode, heeft een stevige voorsprong. Ook teksten schematiseren en samenvatten in eigen woorden helpt om grote hoeveelheden leerstof te verwerken. Bij paperopdrachten komt bovendien het schrijven van een synthese op basis van verschillende bronnen goed van pas.</p>
+      <p><span class="pn">5</span> Studiebegeleiders benadrukken daarnaast het belang van regelmatig herhalen. Wie zijn notities elke week even herleest en zichzelf vragen stelt, onthoudt de leerstof beter dan wie alles in de laatste week probeert in te halen.</p>
+      <p><span class="pn">6</span> Kortom: de stap naar het hoger onderwijs is groot, maar niet onoverbrugbaar. Wie nu al de juiste studievaardigheden traint, maakt van die stap een opstap.</p>`},
+    questions:[
+      {q:"Wat is de hoofdgedachte van de tekst?", opts:["Eerstejaarsstudenten zijn minder intelligent dan vroeger.","De overstap naar het hoger onderwijs is groot, maar wie nu studievaardigheden traint, kan die goed maken.","Hoorcolleges duren te lang en bevatten te veel leerstof.","De Cornell-methode is de enige manier om te slagen."], a:1, fb:"De hoofdgedachte vat de hele tekst samen; de andere opties zijn details of fout."},
+      {q:"Welke tekststructuur herken je?", opts:["chronologische structuur","probleemstructuur: probleem, oorzaken, oplossingen","vergelijkende structuur van twee bronnen","verhalende structuur"], a:1, fb:"Alinea 1 = probleem, 2-3 = oorzaken, 4-5 = oplossingen, 6 = conclusie."},
+      {q:"Wat is de kernzin van alinea 3?", opts:["Niemand controleert je notities.","Het hoger onderwijs verwacht veel autonomie.","De berg leerstof groeit snel aan.","Studenten lezen hun hoofdstukken niet."], a:1, fb:"De eerste zin is de kernzin; de rest licht toe."},
+      {q:"Wat betekent 'procrastineren' in alinea 3?", opts:["hard doorwerken","werk uitstellen","samenwerken met anderen","notities herlezen"], a:1, fb:"De tekst geeft zelf de betekenis: 'voortdurend uitstellen, of procrastineren'."},
+      {q:"Welk verband geeft het signaalwoord 'Toch' aan het begin van alinea 4 aan?", opts:["een opsomming","een oorzaak","een tegenstelling","een voorbeeld"], a:2, fb:"Na de problemen volgt een tegenstelling: je kunt je wél voorbereiden."},
+      {q:"Je wilt de verschillen tussen het secundair en het hoger onderwijs uit alinea 2 en 3 ordenen per deelonderwerp (leerstof, samenvatting, autonomie). Welk schema past het best?", opts:["T-schema","cyclusschema","taartdiagram","feitenketting"], a:0, fb:"Deelonderwerpen links, hoofdzaken rechts: een T-schema."},
+      {q:"Welke samenvatting van alinea 4 en 5 is het best?", opts:["Notities nemen, schematiseren, samenvatten, syntheses schrijven en regelmatig herhalen helpen om je goed voor te bereiden.","Je moet de Cornell-methode gebruiken, anders slaag je niet.","Volgens mij is herhalen het allerbelangrijkste, nog meer dan notities nemen."], a:0, fb:"Volledig, correct en objectief."},
+      {q:"Welke voorbereiding wordt NIET genoemd in de tekst?", opts:["gestructureerd notities nemen","teksten samenvatten in eigen woorden","een studieplanning laten maken door je ouders","regelmatig herhalen"], a:2, fb:"Dat staat nergens in de tekst: selecteer alleen wat er echt staat."}
+    ]}}
+  ]
+},
+
+/* ---------------- 8 EXIT TICKET ---------------- */
+{ id:"exit", nr:8, title:"Exit ticket", sub:"Begrijp je de kern?", lpd:[1,3,4,13,14], exit:true,
+  intro:`Zes vragen om te controleren of je de kern begrijpt, en één vraag om vooruit te kijken. Antwoord zonder terug te bladeren.`,
+  blocks:[
+  {type:"ex", ex:{type:"mc", id:"8.1", title:"Exit ticket", exit:true,
+    instr:`Kies telkens het juiste antwoord.`,
+    questions:[
+      {q:"Je formuleert bij elke alineagroep de vraag die de tekst beantwoordt. Welke methode gebruik je?", opts:["de kernzinmethode","de vraag-en-antwoordmethode","de feitenketting"], a:1, fb:"Vragen per alineagroep: de vraag-en-antwoordmethode."},
+      {q:"Wat is het belangrijkste verschil tussen een samenvatting en een synthese?", opts:["Een synthese is altijd korter.","Een samenvatting verwerkt één bron in de volgorde van die bron; een synthese combineert meerdere bronnen.","Een samenvatting bevat een mening, een synthese niet."], a:1, fb:"Eén bron tegenover meerdere bronnen."},
+      {q:"In welke zone van een Cornell-blad noteer je na de les kernwoorden en vragen?", opts:["in de notitiekolom","in de cuekolom","in de samenvatting"], a:1, fb:"De smalle cuekolom links."},
+      {q:"Een tekst beschrijft hoe koolstof van de lucht naar planten, dieren en de bodem gaat en daarna weer in de lucht terechtkomt. Welk schema kies je?", opts:["boomschema","taartdiagram","cyclusschema"], a:2, fb:"Een kringloop die zich herhaalt: een cyclusschema."},
+      {q:"Je redigeert een tekst. Waarmee begin je?", opts:["met de dt-fouten","met nagaan of de tekst zijn doel bereikt en logisch opgebouwd is","met de signaalwoorden tussen de zinnen"], a:1, fb:"Eerst macroniveau, dan meso, dan micro."},
+      {q:"Welke zin hoort NIET in een informatief syntheseverslag?", opts:["Volgens bron A leidt te veel huiswerk tot stress.","Beide bronnen erkennen het nut van herhalen.","Ik vind dat huiswerk afgeschaft moet worden."], a:2, fb:"Een informatief verslag blijft neutraal."}
+    ]}},
+  {type:"ex", ex:{type:"open", id:"8.2", title:"Vooruitkijken", exit:true,
+    instr:`Welke vaardigheid uit dit traject ga jij de komende week in een ander vak gebruiken? Hoe pak je het aan?`,
+    fields:[{id:"r", label:"Mijn plan", rows:3}], checklist:[]}}
+  ]
+},
+
+/* ---------------- 9 RESULTATEN ---------------- */
+{ id:"resultaten", nr:9, title:"Scores en PDF", sub:"Overzicht en export", lpd:[], blocks:[] }
+];
+
+</script>
+<script>
+/* ===== Webapp-logica ===== */
+(function(){
+"use strict";
+const KEY = "tekstvaardig-v1";
+const AUTO = ["mc","match","sort","order","gap","errors"];
+let S = {naam:"", klas:"", cur:"start", ex:{}};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+
+const EX = {}; const ORDER = [];
+MODULES.forEach(m => m.blocks.forEach(b => { if (b.type === "ex") { b.ex.mod = m.id; EX[b.ex.id] = b.ex; ORDER.push(b.ex.id); } }));
+MODULES.forEach(m => { m.exIds = m.blocks.filter(b => b.type === "ex").map(b => b.ex.id); });
+
+/* --- helpers --- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const strip = h => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent.replace(/\s+/g," ").trim(); };
+const norm = s => String(s || "").toLowerCase().replace(/[.,;:!?]+$/,"").replace(/\s+/g," ").trim();
+const domId = id => "ex-" + id.replace(/\./g, "-");
+function seed(str){ let h = 1779033703 ^ str.length; for (let i=0;i<str.length;i++){ h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return function(){ h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
+function shuffle(arr, key){ const r = seed(key), a = arr.slice(); for (let i=a.length-1;i>0;i--){ const j = Math.floor(r()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+function st(id){ if (!S.ex[id]) S.ex[id] = {a:{}, c:{}, checked:false}; return S.ex[id]; }
+const IC = {
+  up:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>',
+  down:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  ext:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+  cycle:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-3.9M4 4v4h4M4 13a8 8 0 0 0 14.9 3.9M20 20v-4h-4"/></svg>',
+  pdf:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3 3 3-3"/></svg>',
+  arrowR:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  arrowL:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
+};
+
+/* --- parsing gap and error texts --- */
+function gapAnswers(ex){ const out = []; (ex.html||"").replace(/\[\[(.+?)\]\]/g, (m, g) => { out.push(g.split("|")); return m; }); return out; }
+function errTokens(ex){
+  const toks = []; const re = /\{\{(.+?)\|(.+?)\}\}|(\S+)/g; let m;
+  while ((m = re.exec(ex.text))) { if (m[1]) toks.push({w:m[1], err:true, fix:m[2]}); else toks.push({w:m[3], err:false}); }
+  return toks;
+}
+function orderInit(ex){ const s = st(ex.id); if (!Array.isArray(s.a.order) || s.a.order.length !== ex.items.length) { let o = shuffle(ex.items.map((_,i)=>i), ex.id); if (o.every((v,i)=>v===i)) o.reverse(); s.a.order = o; } return s.a.order; }
+function matchOpts(ex){ return ex.options || shuffle(ex.items.map(it => it.right), ex.id + "o"); }
+
+/* --- scoring --- */
+function maxOf(ex){
+  switch (ex.type){
+    case "mc": return ex.questions.length;
+    case "match": return ex.items.length;
+    case "sort": return ex.items.length;
+    case "order": return ex.items.length;
+    case "gap": return gapAnswers(ex).length;
+    case "errors": return errTokens(ex).filter(t=>t.err).length;
+  } return 0;
+}
+function compute(ex){
+  const s = st(ex.id), a = s.a; let sc = 0;
+  if (ex.type === "mc") ex.questions.forEach((q,i) => { if (a["q"+i] === q.a) sc++; });
+  if (ex.type === "match") ex.items.forEach((it,i) => { if (a["m"+i] === it.right) sc++; });
+  if (ex.type === "sort") ex.items.forEach((it,i) => { if (a["s"+i] === it.c) sc++; });
+  if (ex.type === "order") orderInit(ex).forEach((v,i) => { if (v === i) sc++; });
+  if (ex.type === "gap") gapAnswers(ex).forEach((alts,i) => { if (alts.map(norm).includes(norm(a["g"+i]))) sc++; });
+  if (ex.type === "errors") { const t = errTokens(ex), sel = a.sel || []; let hit = 0, fp = 0; sel.forEach(i => { if (t[i] && t[i].err) hit++; else fp++; }); sc = Math.max(0, hit - fp); }
+  return sc;
+}
+function answeredCount(ex){
+  const a = st(ex.id).a;
+  if (ex.type === "mc") return ex.questions.filter((q,i)=>a["q"+i] !== undefined).length;
+  if (ex.type === "match") return ex.items.filter((q,i)=>a["m"+i]).length;
+  if (ex.type === "sort") return ex.items.filter((q,i)=>a["s"+i]).length;
+  if (ex.type === "gap") return gapAnswers(ex).filter((q,i)=>String(a["g"+i]||"").trim()).length;
+  return null;
+}
+function isDone(ex){ const s = S.ex[ex.id]; if (!s) return false; if (AUTO.includes(ex.type)) return !!s.checked; return Object.values(s.a||{}).some(v => typeof v === "string" && v.trim().length > 0); }
+
+/* --- render: exercise bodies --- */
+function srcHTML(src){ if (!src) return ""; return `<div class="source"><div class="st"><b>${src.title}</b>${src.note?`<small>${src.note}</small>`:""}</div>${src.html}</div>`; }
+
+function bodyMC(ex, s){
+  return ex.questions.map((q,i) => {
+    const sel = s.a["q"+i];
+    const opts = q.opts.map((o,j) => {
+      let cls = "opt"; if (sel === j) cls += " sel";
+      if (s.checked){ if (j === q.a) cls += " right"; else if (sel === j) cls += " wrong"; }
+      return `<label class="${cls}"><input type="radio" name="${ex.id}-q${i}" data-ex="${ex.id}" data-q="${i}" value="${j}" ${sel===j?"checked":""} ${s.checked?"disabled":""}><span>${o}</span></label>`;
+    }).join("");
+    const fb = s.checked ? `<div class="fb ${sel===q.a?"ok":"no"}">${sel===q.a?"Juist. ":"Niet juist. "}${q.fb||""}</div>` : "";
+    const mot = ex.motivate ? `<div class="field" style="margin-top:8px"><label>Motivering voor jouw keuze</label><textarea rows="2" data-ex="${ex.id}" data-f="mot${i}">${esc(s.a["mot"+i]||"")}</textarea></div>` : "";
+    return `<div class="q"><div class="qt">${ex.questions.length>1?(i+1)+". ":""}${q.q}</div><div class="opts">${opts}</div>${fb}${mot}</div>`;
+  }).join("");
+}
+function bodyMatch(ex, s){
+  const opts = matchOpts(ex);
+  return `${ex.tTitle?`<div class="tt">${ex.tTitle}</div>`:""}<div class="${ex.tTitle?"tgrid":""}">${ex.items.map((it,i) => {
+    const v = s.a["m"+i] || ""; const ok = v === it.right;
+    const cls = s.checked ? (ok ? "right" : "wrong") : "";
+    return `<div class="mrow"><div class="l">${it.left}</div><div><select class="${cls}" data-ex="${ex.id}" data-m="${i}" ${s.checked?"disabled":""}><option value="">Kies…</option>${opts.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select>${s.checked && !ok ? `<div class="sol">Juist: ${esc(it.right)}</div>`:""}</div></div>`;
+  }).join("")}</div>${s.checked && ex.fb ? `<div class="fb ok">${ex.fb}</div>`:""}`;
+}
+function bodySort(ex, s){
+  return ex.items.map((it,i) => {
+    const v = s.a["s"+i];
+    const chips = ex.cats.map(c => {
+      let cls = "chip"; if (v === c) cls += " sel";
+      if (s.checked){ if (v === c) cls = "chip " + (c === it.c ? "right" : "wrong"); else if (c === it.c) cls = "chip should"; }
+      return `<button type="button" class="${cls}" data-act="chip" data-ex="${ex.id}" data-i="${i}" data-v="${esc(c)}" ${s.checked?"disabled":""}>${esc(c)}</button>`;
+    }).join("");
+    return `<div class="srow"><div>${it.t}</div><div class="chips">${chips}</div></div>`;
+  }).join("");
+}
+function bodyOrder(ex, s){
+  const o = orderInit(ex);
+  const lis = o.map((itemIdx,pos) => {
+    const cls = s.checked ? (itemIdx === pos ? "right" : "wrong") : "";
+    return `<li class="${cls}"><span class="pos">${pos+1}</span><span class="tx">${esc(ex.items[itemIdx])}</span>${s.checked?"":`<span class="mv"><button type="button" aria-label="Omhoog" data-act="up" data-ex="${ex.id}" data-i="${pos}">${IC.up}</button><button type="button" aria-label="Omlaag" data-act="down" data-ex="${ex.id}" data-i="${pos}">${IC.down}</button></span>`}</li>`;
+  }).join("");
+  const sol = s.checked && compute(ex) < ex.items.length ? `<div class="fb no"><b>Juiste volgorde:</b><br>${ex.items.map((t,i)=>(i+1)+". "+esc(t)).join("<br>")}</div>` : (s.checked ? `<div class="fb ok">Helemaal juist.</div>` : "");
+  return `<ol class="olist">${lis}</ol>${ex.cycle?`<div class="cyclenote">${IC.cycle} Na de laatste fase begint de cyclus opnieuw bij fase 1.</div>`:""}${sol}`;
+}
+function pieSVG(vals){
+  let a0 = -Math.PI/2, out = ""; const tot = vals.reduce((x,y)=>x+y,0);
+  vals.forEach((v,i) => { const a1 = a0 + v/tot*2*Math.PI; const x0 = 100+90*Math.cos(a0), y0 = 100+90*Math.sin(a0), x1 = 100+90*Math.cos(a1), y1 = 100+90*Math.sin(a1); const large = (a1-a0) > Math.PI ? 1 : 0;
+    out += `<path d="M100 100 L${x0.toFixed(2)} ${y0.toFixed(2)} A90 90 0 ${large} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" style="fill:var(--p${i+1})" stroke="#fff" stroke-width="2"/>`; a0 = a1; });
+  return out;
+}
+function bodyGap(ex, s){
+  let i = -1; const ans = gapAnswers(ex);
+  let html = ex.html.replace(/\[\[(.+?)\]\]/g, () => { i++; const v = s.a["g"+i] || ""; const ok = ans[i].map(norm).includes(norm(v)); const w = Math.max(5, ans[i][0].length + 2);
+    return `<input class="gap ${s.checked?(ok?"right":"wrong"):""}" style="width:${w}ch" data-ex="${ex.id}" data-g="${i}" value="${esc(v)}" ${s.checked?"disabled":""} aria-label="Invulveld ${i+1}" autocomplete="off" spellcheck="false">${s.checked && !ok ? `<span class="sol"> ${esc(ans[i][0])}</span>`:""}`; });
+  if (ex.pie) html = html.replace("PIE", pieSVG(ex.pie));
+  const bank = ex.bank ? `<div class="bank"><span class="lb">Woordenbank</span>${shuffle(ex.bank, ex.id+"b").map(w=>`<button type="button" data-act="bank" data-ex="${ex.id}" data-v="${esc(w)}" ${s.checked?"disabled":""}>${esc(w)}</button>`).join("")}</div>` : "";
+  return bank + html;
+}
+function bodyErrors(ex, s){
+  const t = errTokens(ex), sel = s.a.sel || [];
+  const html = t.map((tk,i) => {
+    let cls = "tok"; let extra = "";
+    if (!s.checked){ if (sel.includes(i)) cls += " sel"; }
+    else { if (tk.err && sel.includes(i)) { cls += " found"; extra = `<span class="fix">${esc(tk.fix)}</span>`; } else if (tk.err) { cls += " missed"; extra = `<span class="fix">${esc(tk.fix)}</span>`; } else if (sel.includes(i)) cls += " falsep"; }
+    return `<span class="${cls}" ${s.checked?"":`data-act="tok" data-ex="${ex.id}" data-t="${i}" role="button" tabindex="0"`}>${esc(tk.w)}${extra}</span>`;
+  }).join(" ");
+  const n = t.filter(x=>x.err).length, hit = sel.filter(i=>t[i]&&t[i].err).length, fp = sel.length - hit;
+  return `<div class="errtext">${html}</div><div class="saved" style="margin-top:8px">${s.checked ? `Gevonden: ${hit} van ${n} · ten onrechte aangeduid: ${fp}. Groen = gevonden, rood onderlijnd = gemist, doorstreept = was geen fout.` : `Aangeduid: ${sel.length}`}</div>`;
+}
+function fieldsHTML(ex, s){
+  return (ex.fields||[]).map(f => {
+    const v = s.a[f.id] || "";
+    const input = f.rows === 1 ? `<input class="txt" data-ex="${ex.id}" data-f="${f.id}" value="${esc(v)}">` : `<textarea rows="${f.rows||3}" data-ex="${ex.id}" data-f="${f.id}">${esc(v)}</textarea>`;
+    return `<div class="field"><label>${f.label}</label>${input}${f.wc?`<div class="wc" id="wc-${ex.id.replace(/\./g,"-")}-${f.id}">${wcount(v)} woorden</div>`:""}</div>`;
+  }).join("");
+}
+const wcount = t => (String(t).trim().match(/\S+/g) || []).length;
+function checklistHTML(ex, s){
+  if (!ex.checklist || !ex.checklist.length) return "";
+  return `<div class="cl"><b>Checklist: kijk je eigen werk na</b>${ex.checklist.map((c,i)=>`<label><input type="checkbox" data-ex="${ex.id}" data-c="${i}" ${s.c[i]?"checked":""}><span>${c}</span></label>`).join("")}</div>`;
+}
+function bodyOpen(ex, s){
+  const links = ex.links ? `<div class="links">${ex.links.map(l=>`<a href="${l.u}" target="_blank" rel="noopener"><b>${l.t} ${IC.ext}</b><span>${l.d}</span></a>`).join("")}</div>` : "";
+  return links + fieldsHTML(ex, s) + checklistHTML(ex, s);
+}
+function bodyCornell(ex, s){
+  const v = k => esc(s.a[k] || "");
+  return `<div class="cornellform">
+    <div class="ctop"><div><label>Onderwerp</label><input class="txt" data-ex="${ex.id}" data-f="titel" value="${v("titel")}"></div><div><label>Datum</label><input class="txt" data-ex="${ex.id}" data-f="datum" value="${v("datum")}"></div></div>
+    <div class="ccue"><label>Cuekolom · na de les</label><textarea rows="12" data-ex="${ex.id}" data-f="cue" placeholder="kernwoorden en vragen">${v("cue")}</textarea></div>
+    <div class="cnot"><label>Notitiekolom · tijdens de les</label><textarea rows="12" data-ex="${ex.id}" data-f="notes" placeholder="hoofdzaken in telegramstijl">${v("notes")}</textarea></div>
+    <div class="csum"><label>Samenvatting · na de les</label><textarea rows="4" data-ex="${ex.id}" data-f="sum" placeholder="de kern in enkele zinnen, in eigen woorden">${v("sum")}</textarea><div class="wc" id="wc-${ex.id.replace(/\./g,"-")}-sum">${wcount(s.a.sum||"")} woorden</div></div>
+  </div>` + checklistHTML(ex, s);
+}
+
+function badge(ex){
+  const s = S.ex[ex.id];
+  if (AUTO.includes(ex.type)){
+    if (s && s.checked){ const p = s.score / s.max; const c = p >= .8 ? "b-ok" : p >= .5 ? "b-mid" : "b-bad"; return `<span class="badge ${c}">${s.score} / ${s.max}</span>`; }
+    return `<span class="badge b-open">${maxOf(ex)} punten</span>`;
+  }
+  return isDone(ex) ? `<span class="badge b-done">ingevuld</span>` : `<span class="badge b-open">schrijfopdracht</span>`;
+}
+function renderEx(ex){
+  const s = st(ex.id);
+  let body = "";
+  switch (ex.type){
+    case "mc": body = bodyMC(ex,s); break; case "match": body = bodyMatch(ex,s); break; case "sort": body = bodySort(ex,s); break;
+    case "order": body = bodyOrder(ex,s); break; case "gap": body = bodyGap(ex,s); break; case "errors": body = bodyErrors(ex,s); break;
+    case "open": body = bodyOpen(ex,s); break; case "cornell": body = bodyCornell(ex,s); break;
+  }
+  let actions = "";
+  if (AUTO.includes(ex.type)){
+    actions = s.checked
+      ? `<div class="actions"><span class="result">Score: ${s.score} / ${s.max}</span><button class="btn" data-act="retry" data-ex="${ex.id}">Pas je antwoorden aan</button><button class="btn" data-act="reset" data-ex="${ex.id}">Begin opnieuw</button></div>`
+      : `<div class="actions"><button class="btn pri" data-act="check" data-ex="${ex.id}">Controleer</button><span class="err" id="err-${domId(ex.id)}"></span></div>`;
+  } else {
+    actions = `<div class="actions"><span class="saved">Je antwoorden worden automatisch bewaard en komen in je PDF. Je leerkracht beoordeelt deze opdracht.</span></div>`;
+  }
+  return `<section class="ex" id="${domId(ex.id)}"><div class="exh"><span class="id">${ex.id}</span><h3>${ex.title}</h3>${ex.course?`<span class="coursetag">${ex.course}</span>`:""}${badge(ex)}</div>
+    <div class="exb"><p class="instr">${ex.instr}</p>${srcHTML(ex.source)}${body}${actions}</div></section>`;
+}
+function rerender(id){ const el = document.getElementById(domId(id)); if (el) el.outerHTML = renderEx(EX[id]); updateChrome(); }
+
+/* --- pages --- */
+function lpdChips(m){ if (!m.lpd.length) return ""; return `<div class="lpdrow">${m.lpd.map(n => { const l = LPD.find(x => x.n === "LPD "+n); return `<span class="lpd" title="${esc(l?l.t:"")}">LPD ${n}</span>`; }).join("")}</div>`; }
+function modStatus(m){ const ids = m.exIds; const d = ids.filter(id => isDone(EX[id])).length; return {d, n:ids.length}; }
+
+function pageStart(){
+  const goals = ["Ik bepaal de hoofdgedachte en de kernzinnen van een tekst.","Ik vat een tekst samen met de kernzin- of de vraag-en-antwoordmethode.","Ik kies het gepaste schema en schematiseer een tekst.","Ik neem notities met de Cornell-methode.","Ik redigeer een tekst op macro-, meso- en microniveau.","Ik combineer informatie uit verschillende bronnen in een syntheseverslag.","Ik gebruik de vaktaal over teksten correct.","Ik pas die vaardigheden toe in andere vakken en in het hoger onderwijs."];
+  const route = MODULES.filter(m => m.nr >= 1 && m.nr <= 8).map(m => { const ms = modStatus(m); return `<button class="rcard" data-nav="${m.id}"><span class="n">MODULE ${m.nr}</span><b>${m.title}</b><small>${m.sub}</small><span class="st">${ms.d} / ${ms.n} oefeningen</span></button>`; }).join("");
+  return `<div class="hero"><div><span class="kicker">Nederlands · 3de graad</span><h1>Teksten verwerken als een pro</h1>
+    <p>Samenvatten, schematiseren, notities nemen met de Cornell-methode, redigeren en synthetiseren: vaardigheden die je in elk vak nodig hebt, en zeker in het hoger onderwijs.</p>
+    <p style="font-size:.9rem;margin:0">Je antwoorden worden automatisch bewaard op dit toestel. Aan het einde download je alles als PDF.</p></div>
+    <div class="idcard"><label for="naam">Naam</label><input id="naam" class="txt" data-id="naam" value="${esc(S.naam)}" autocomplete="name"><label for="klas">Klas</label><input id="klas" class="txt" data-id="klas" value="${esc(S.klas)}"><button class="btn pri" data-nav="samenvatten" style="width:100%;justify-content:center">Start met module 1 ${IC.arrowR}</button></div></div>
+    <div class="theory"><h3>Wat leer je?</h3><ul class="goals">${goals.map(g=>`<li>${g}</li>`).join("")}</ul></div>
+    <h3 style="margin-top:8px">Je traject</h3><div class="route">${route}<button class="rcard" data-nav="resultaten"><span class="n">AFSLUITEN</span><b>Scores en PDF</b><small>Overzicht en export</small></button></div>
+    <div class="theory"><h3>Zo werkt het</h3><ol class="steps"><li>Lees de <b>theoriekaders</b> met de groene rand.</li><li>Maak de <b>oefeningen</b>. Klik op <b>Controleer</b> voor feedback en een score. Je kunt je antwoorden daarna nog aanpassen.</li><li><b>Schrijfopdrachten</b> kijk je zelf na met de checklist. Je leerkracht beoordeelt ze op basis van je PDF.</li><li>Sluit af met de <b>leestest</b> en het <b>exit ticket</b>, en exporteer je werk als PDF.</li></ol></div>
+    <details class="teacher"><summary>Voor de leerkracht: leerplandoelen Nederlands III-Ned-da</summary>
+      <p class="saved" style="margin-top:8px">Leerplan Nederlands 3de graad dubbele finaliteit (III-Ned-da, Katholiek Onderwijs Vlaanderen, versie juni 2024).</p>
+      <table class="t"><tr><th>LPD</th><th>Leerplandoel</th><th>Waar in de webapp</th></tr>${LPD.map(l=>`<tr><td><b>${l.n}</b></td><td>${l.t}</td><td>${l.w}</td></tr>`).join("")}</table>
+      <p class="saved" style="margin-top:8px">${LPD_NIET}</p></details>
+    <p class="saved" style="margin-top:18px">De opbouw van deze webapp is geïnspireerd op de lessen 14, 21, 28 en 35 uit het handboek (Campus 5/6, Pelckmans). De theorie is in eigen woorden herschreven en de oefenteksten zijn nieuw, met uitzondering van de opdrachten uit de Checks.</p>`;
+}
+function pageModule(m){
+  const blocks = m.blocks.map(b => b.type === "theory" ? `<div class="theory"><h3><span class="tg">Onthoud</span>${b.title}</h3>${b.html}</div>` : renderEx(b.ex)).join("");
+  return `<div class="mhead"><span class="kicker">Module ${m.nr}${m.course?` · geïnspireerd op ${m.course} van je handboek`:""}</span><h1>${m.title}</h1><p class="intro">${m.intro}</p>${lpdChips(m)}</div>${blocks}`;
+}
+function totals(){
+  let sc = 0, mx = 0, chk = 0, auto = 0, open = 0, openDone = 0;
+  ORDER.forEach(id => { const ex = EX[id], s = S.ex[id];
+    if (AUTO.includes(ex.type)){ auto++; mx += maxOf(ex); if (s && s.checked){ sc += s.score; chk++; } }
+    else { open++; if (isDone(ex)) openDone++; } });
+  return {sc, mx, chk, auto, open, openDone};
+}
+function pageResults(){
+  const T = totals(); const done = ORDER.filter(id=>isDone(EX[id])).length;
+  const rows = MODULES.filter(m=>m.exIds && m.exIds.length).map(m => {
+    const lines = m.exIds.map(id => { const ex = EX[id], s = S.ex[id];
+      let res; if (AUTO.includes(ex.type)) res = s && s.checked ? `${s.score} / ${s.max}` : `<span class="saved">nog niet gecontroleerd</span>`; else res = isDone(ex) ? "ingevuld" : `<span class="saved">nog leeg</span>`;
+      return `<tr><td>${id}</td><td><button class="btn" style="padding:2px 8px;border:0;background:none;color:var(--acc)" data-nav="${m.id}" data-go="${id}">${ex.title}</button></td><td class="num">${res}</td></tr>`; }).join("");
+    let msc = 0, mmx = 0; m.exIds.forEach(id => { const ex = EX[id], s = S.ex[id]; if (AUTO.includes(ex.type)){ mmx += maxOf(ex); if (s && s.checked) msc += s.score; } });
+    return `<tr><th colspan="2" style="padding-top:14px;color:var(--ink)">Module ${m.nr} · ${m.title}</th><th class="num" style="padding-top:14px;color:var(--ink)">${mmx?`${msc} / ${mmx}<span class="mbar"><i style="width:${mmx?Math.round(msc/mmx*100):0}%"></i></span>`:""}</th></tr>${lines}`;
+  }).join("");
+  const ex81 = S.ex["8.1"];
+  return `<div class="mhead"><span class="kicker">Afsluiten</span><h1>Scores en PDF</h1><p class="intro">Bekijk je resultaten en exporteer al je antwoorden als PDF om in te dienen bij je leerkracht.</p></div>
+    <div class="stats"><div class="stat"><small>Totaalscore</small><b>${T.sc} / ${T.mx}</b></div><div class="stat"><small>Percentage</small><b>${T.mx?Math.round(T.sc/T.mx*100):0}%</b></div><div class="stat"><small>Oefeningen afgewerkt</small><b>${done} / ${ORDER.length}</b></div><div class="stat"><small>Exit ticket</small><b>${ex81&&ex81.checked?ex81.score+" / "+ex81.max:"–"}</b></div></div>
+    <div class="theory" style="border-left-color:var(--navy)"><h3>Exporteren als PDF</h3>
+      <p>Klik op de knop. Het afdrukvenster van je browser opent. Kies bij <b>Bestemming</b> of <b>Printer</b> de optie <b>Opslaan als PDF</b> en bewaar het bestand.</p>
+      <div class="actions"><button class="btn pri" data-act="pdf">${IC.pdf} Exporteer als PDF</button><span class="err" id="pdferr"></span></div>
+      <p class="saved" style="margin-top:10px">Schrijfopdrachten: ${T.openDone} van ${T.open} ingevuld. Ze worden door je leerkracht beoordeeld en tellen niet mee in de totaalscore.</p></div>
+    <table class="t">${rows}</table>
+    <div class="actions" style="margin-top:26px"><button class="btn dang" data-act="wipe">Alles wissen en opnieuw beginnen</button><span id="wipeconfirm"></span></div>`;
+}
+
+/* --- chrome --- */
+function updateChrome(){
+  const done = ORDER.filter(id => isDone(EX[id])).length; const pct = Math.round(done / ORDER.length * 100);
+  $("#pfill").style.width = pct + "%"; $("#ppct").textContent = `${pct}% · ${done}/${ORDER.length} oefeningen`;
+  $("#who").textContent = S.naam ? `${S.naam}${S.klas?" · "+S.klas:""}` : "";
+  $("#nav").innerHTML = MODULES.map(m => { const ms = m.exIds.length ? modStatus(m) : null; let cls = ""; if (ms && ms.d === ms.n) cls = "done"; else if (ms && ms.d > 0) cls = "part";
+    const num = m.nr === 0 ? "◆" : m.nr === 9 ? "✓" : m.nr;
+    return `<button class="${cls} ${S.cur===m.id?"on":""}" data-nav="${m.id}"><span class="num">${num}</span><span class="t"><b>${m.title}</b><small>${m.sub}</small></span>${ms?`<span class="cnt">${ms.d}/${ms.n}</span>`:""}</button>`; }).join("");
+}
+function go(id, anchor){
+  S.cur = id; save(); const m = MODULES.find(x => x.id === id) || MODULES[0];
+  let html = m.id === "start" ? pageStart() : m.id === "resultaten" ? pageResults() : pageModule(m);
+  const i = MODULES.indexOf(m); const prev = MODULES[i-1], next = MODULES[i+1];
+  html += `<div class="foot">${prev?`<button class="btn" data-nav="${prev.id}">${IC.arrowL} ${prev.title}</button>`:"<span></span>"}${next?`<button class="btn pri" data-nav="${next.id}">${next.title} ${IC.arrowR}</button>`:""}</div>`;
+  $("#main").innerHTML = html; updateChrome();
+  if (anchor){ const el = document.getElementById(domId(anchor)); if (el) { el.scrollIntoView({block:"start"}); return; } }
+  window.scrollTo(0,0);
+}
+
+/* --- events --- */
+let lastGap = {};
+document.addEventListener("click", e => {
+  const nav = e.target.closest("[data-nav]"); if (nav){ e.preventDefault(); go(nav.dataset.nav, nav.dataset.go); return; }
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const act = b.dataset.act, id = b.dataset.ex, ex = EX[id];
+  if (act === "chip"){ st(id).a["s"+b.dataset.i] = b.dataset.v; save(); rerender(id); }
+  else if (act === "up" || act === "down"){ const o = orderInit(ex), p = +b.dataset.i, q = act === "up" ? p-1 : p+1; if (q < 0 || q >= o.length) return; [o[p],o[q]] = [o[q],o[p]]; save(); rerender(id); const el = document.getElementById(domId(id)); const btn = el && el.querySelector(`[data-act="${act}"][data-i="${q}"]`); if (btn) btn.focus(); }
+  else if (act === "tok"){ const s = st(id); s.a.sel = s.a.sel || []; const t = +b.dataset.t; const k = s.a.sel.indexOf(t); if (k >= 0) s.a.sel.splice(k,1); else s.a.sel.push(t); save(); rerender(id); }
+  else if (act === "bank"){ const el = document.getElementById(domId(id)); let inp = lastGap[id] ? el.querySelector(`input[data-g="${lastGap[id]}"]`) : null; if (!inp || inp.value.trim()) inp = [...el.querySelectorAll("input.gap")].find(x => !x.value.trim()); if (!inp) return; inp.value = b.dataset.v; st(id).a["g"+inp.dataset.g] = b.dataset.v; save(); updateChrome(); const nxt = [...el.querySelectorAll("input.gap")].find(x => !x.value.trim()); if (nxt){ nxt.focus(); lastGap[id] = nxt.dataset.g; } }
+  else if (act === "check"){ const n = answeredCount(ex), mx = maxOf(ex);
+    if (n !== null && n < mx){ const er = document.getElementById("err-"+domId(id)); if (er) er.textContent = `Vul eerst alles in: nog ${mx-n} open.`; return; }
+    if (ex.type === "errors" && !(st(id).a.sel||[]).length){ const er = document.getElementById("err-"+domId(id)); if (er) er.textContent = "Duid eerst minstens één fout aan."; return; }
+    const s = st(id); s.score = compute(ex); s.max = mx; s.checked = true; save(); rerender(id); }
+  else if (act === "retry"){ st(id).checked = false; save(); rerender(id); }
+  else if (act === "reset"){ S.ex[id] = {a:{}, c:{}, checked:false}; save(); rerender(id); }
+  else if (act === "pdf"){ if (!S.naam.trim()){ $("#pdferr").innerHTML = 'Vul eerst je naam in op de <a href="#" data-nav="start">startpagina</a>.'; return; } buildReport(); window.print(); }
+  else if (act === "wipe"){ $("#wipeconfirm").innerHTML = `<span class="err">Al je antwoorden worden gewist.</span> <button class="btn dang" data-act="wipe2">Ja, wis alles</button>`; }
+  else if (act === "wipe2"){ S = {naam:"", klas:"", cur:"start", ex:{}}; save(); go("start"); }
+});
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches('[data-act="tok"]')){ e.preventDefault(); e.target.click(); } });
+document.addEventListener("focusin", e => { if (e.target.matches("input.gap")) lastGap[e.target.dataset.ex] = e.target.dataset.g; });
+document.addEventListener("change", e => {
+  const t = e.target, id = t.dataset.ex;
+  if (t.matches('input[type=radio][data-q]')){ st(id).a["q"+t.dataset.q] = +t.value; save(); rerender(id); }
+  else if (t.matches("select[data-m]")){ st(id).a["m"+t.dataset.m] = t.value; save(); updateChrome(); }
+  else if (t.matches("input[type=checkbox][data-c]")){ st(id).c[t.dataset.c] = t.checked; save(); }
+});
+document.addEventListener("input", e => {
+  const t = e.target, id = t.dataset.ex;
+  if (t.dataset.id){ S[t.dataset.id] = t.value; save(); updateChrome(); return; }
+  if (!id) return;
+  if (t.dataset.f){ st(id).a[t.dataset.f] = t.value; save(); const wc = document.getElementById(`wc-${id.replace(/\./g,"-")}-${t.dataset.f}`); if (wc) wc.textContent = wcount(t.value) + " woorden";
+    const card = document.getElementById(domId(id)); const bd = card && card.querySelector(".exh .badge"); if (bd) bd.outerHTML = badge(EX[id]); updateChrome(); }
+  else if (t.dataset.g !== undefined){ st(id).a["g"+t.dataset.g] = t.value; save(); updateChrome(); }
+});
+
+/* --- report for PDF --- */
+function buildReport(){
+  const T = totals(); const d = new Date();
+  const sec = MODULES.filter(m => m.exIds && m.exIds.length).map(m => `<h2>Module ${m.nr} · ${m.title}</h2>` + m.exIds.map(id => reportEx(EX[id])).join("")).join("");
+  const sumRows = MODULES.filter(m => m.exIds && m.exIds.length).map(m => { let sc=0, mx=0, open=0, od=0; m.exIds.forEach(id => { const ex = EX[id], s = S.ex[id]; if (AUTO.includes(ex.type)){ mx += maxOf(ex); if (s&&s.checked) sc += s.score; } else { open++; if (isDone(ex)) od++; } });
+    return `<tr><td>Module ${m.nr} · ${m.title}</td><td>${mx?sc+" / "+mx:"–"}</td><td>${open?od+" / "+open+" ingevuld":"–"}</td><td>${m.lpd.map(n=>"LPD "+n).join(", ")}</td></tr>`; }).join("");
+  $("#report").innerHTML = `<h1>Teksten verwerken als een pro</h1><div class="small">Nederlands · 3de graad · samenvatten, schematiseren, Cornell-methode, redigeren en synthetiseren</div>
+    <div class="meta"><span><b>Naam:</b> ${esc(S.naam)}</span><span><b>Klas:</b> ${esc(S.klas)}</span><span><b>Datum:</b> ${d.toLocaleDateString("nl-BE")}</span></div>
+    <table><tr><th>Onderdeel</th><th>Score</th><th>Schrijfopdrachten</th><th>Leerplandoelen</th></tr>${sumRows}<tr><td><b>Totaal (automatisch verbeterd)</b></td><td><b>${T.sc} / ${T.mx} (${T.mx?Math.round(T.sc/T.mx*100):0}%)</b></td><td>${T.openDone} / ${T.open}</td><td></td></tr></table>
+    <p class="small">Leerplan Nederlands III-Ned-da. Schrijfopdrachten worden beoordeeld door de leerkracht.</p>${sec}`;
+}
+function reportEx(ex){
+  const s = S.ex[ex.id] || {a:{}, c:{}}; const a = s.a || {};
+  const head = `<h3>${ex.id} ${ex.title} ${AUTO.includes(ex.type) ? (s.checked ? `<span>(${s.score} / ${s.max})</span>` : `<span class="small">(niet gecontroleerd)</span>`) : ""}</h3>`;
+  const mark = ok => s.checked ? (ok ? ' <span class="ok">✓</span>' : ' <span class="no">✗</span>') : "";
+  let b = "";
+  if (ex.type === "mc") b = ex.questions.map((q,i) => { const v = a["q"+i]; const txt = v === undefined ? "<i>geen antwoord</i>" : esc(strip(q.opts[v])); const sol = s.checked && v !== q.a ? ` <span class="small">(juist: ${esc(strip(q.opts[q.a]))})</span>` : "";
+    return `<div class="item"><b>${i+1}.</b> ${esc(strip(q.q).slice(0,220))}<br>→ ${txt}${mark(v===q.a)}${sol}${ex.motivate && a["mot"+i] ? `<div class="ans">Motivering: ${esc(a["mot"+i])}</div>`:""}</div>`; }).join("");
+  if (ex.type === "match") b = `<table>${ex.items.map((it,i)=>`<tr><td>${esc(strip(it.left).slice(0,120))}</td><td>${esc(a["m"+i]||"–")}${mark(a["m"+i]===it.right)}</td></tr>`).join("")}</table>`;
+  if (ex.type === "sort") b = `<table>${ex.items.map((it,i)=>`<tr><td>${esc(strip(it.t))}</td><td>${esc(a["s"+i]||"–")}${mark(a["s"+i]===it.c)}</td></tr>`).join("")}</table>`;
+  if (ex.type === "order"){ const o = orderInit(ex); b = `<ol>${o.map((v,i)=>`<li>${esc(ex.items[v])}${mark(v===i)}</li>`).join("")}</ol>`; }
+  if (ex.type === "gap"){ const ans = gapAnswers(ex); b = ans.map((alts,i)=>{ const v = a["g"+i]||""; const ok = alts.map(norm).includes(norm(v)); return `<span style="margin-right:14pt">${i+1}. ${esc(v)||"–"}${mark(ok)}${s.checked&&!ok?` <span class="small">(${esc(alts[0])})</span>`:""}</span>`; }).join(" "); }
+  if (ex.type === "errors"){ const t = errTokens(ex), sel = a.sel||[]; const found = sel.filter(i=>t[i]&&t[i].err).map(i=>`${esc(t[i].w)} → ${esc(t[i].fix)}`); const fp = sel.filter(i=>t[i]&&!t[i].err).map(i=>esc(t[i].w));
+    b = `<div class="item">Gevonden fouten: ${found.join("; ")||"–"}<br>Ten onrechte aangeduid: ${fp.join(", ")||"–"}</div>`; }
+  if (ex.type === "open") b = (ex.fields||[]).map(f => `<div class="item"><b>${esc(strip(f.label))}</b>${f.wc?` <span class="small">(${wcount(a[f.id]||"")} woorden)</span>`:""}<div class="ans">${esc(a[f.id]||"–")}</div></div>`).join("");
+  if (ex.type === "cornell") b = `<div class="item"><b>Onderwerp:</b> ${esc(a.titel||"–")} · <b>Datum:</b> ${esc(a.datum||"–")}<div class="cg"><div class="c1">${esc(a.cue||"")}</div><div>${esc(a.notes||"")}</div><div class="c3"><b>Samenvatting:</b> ${esc(a.sum||"")}</div></div></div>`;
+  if (ex.checklist && ex.checklist.length) b += `<div class="small">Checklist: ${ex.checklist.map((c,i)=>(s.c&&s.c[i]?"☑ ":"☐ ")+esc(c)).join(" · ")}</div>`;
+  return `<div>${head}${b}</div>`;
+}
+
+go(MODULES.some(m => m.id === S.cur) ? S.cur : "start");
+})();
+
+</script>
+</body>
+</html>
