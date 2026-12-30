@@ -2,6 +2,17 @@
   {
     "jaar": 6,
     "semester": 2,
+    "id": "ex-kerst-analyse",
+    "titel": "EX Kerst - analyse",
+    "vak": "Examen",
+    "tekst": "Je analyseert jouw schriftelijk examen grondig.",
+    "art": "pen",
+    "kleur": "#ffdf8a",
+    "url": "exkerst/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 2,
     "id": "academische-woordenschat",
     "titel": "Academische woordenschat",
     "vak": "Woordenschat",
@@ -20,25 +31,6 @@
     "art": "theater",
     "kleur": "#dbceff",
     "url": "theater/index.html"
-  },
-  {
-    "jaar": 6,
-    "semester": 2,
-    "id": "lexicon",
-    "titel": "Het mentale lexicon",
-    "vak": "Taalbeschouwing",
-    "tekst": "Verken de verbanden tussen woorden in je geheugen.",
-    "art": "brein",
-    "kleur": "#ffdf8a",
-    "url": null,
-    "vraag": "Welke reeks vormt een woordveld rond een atletiekwedstrijd?",
-    "keuzes": [
-      "Sprint, print, lint, wind.",
-      "Startblok, sprint, finish, tijdwaarneming.",
-      "Lopen, liep, gelopen, loopt."
-    ],
-    "juist": 2,
-    "uitleg": "Deze woorden horen inhoudelijk bij hetzelfde onderwerp. De andere reeksen zijn opgebouwd rond klank of werkwoordsvormen."
   },
   {
     "jaar": 6,
@@ -61,17 +53,6 @@
     "art": "stapel",
     "kleur": "#dbceff",
     "url": "Berckmans/index.html"
-  },
-  {
-    "jaar": 6,
-    "semester": 2,
-    "id": "docudrama",
-    "titel": "Docudrama",
-    "vak": "Literatuur & cultuur",
-    "tekst": "Maak kennis met het docudrama",
-    "art": "camera",
-    "kleur": "#ffdf8a",
-    "url": "docudrama/index.html"
   },
   {
     "jaar": 6,
@@ -105,6 +86,17 @@
     "art": "praat",
     "kleur": "#fbc5d2",
     "url": "nonverbaal/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 2,
+    "id": "docudrama",
+    "titel": "Docudrama",
+    "vak": "Literatuur & cultuur",
+    "tekst": "Maak kennis met het docudrama",
+    "art": "camera",
+    "kleur": "#ffdf8a",
+    "url": "docudrama/index.html"
   },
   {
     "jaar": 6,
@@ -152,17 +144,6 @@
   },
   {
     "jaar": 6,
-    "semester": 2,
-    "id": "samenvatten-schematiseren-redigeren-en-synthetiseren-bonus-cornellschema",
-    "titel": "Samenvatten, schematiseren, redigeren en synthetiseren. Bonus: Cornellschema",
-    "vak": "Schrijven",
-    "tekst": "Je traint deze vaardigheden: samenvatten, schematiseren, redigeren en synthetiseren. Bonus: Cornellschema",
-    "art": "checklist",
-    "kleur": "#dbceff",
-    "url": "samenv_schem_redig_synth_cornell_6DA/index.html"
-  },
-  {
-    "jaar": 6,
     "semester": 1,
     "id": "spelling-algemeen",
     "titel": "Spelling: algemeen",
@@ -186,6 +167,17 @@
   {
     "jaar": 6,
     "semester": 2,
+    "id": "samenvatten-schematiseren-redigeren-en-synthetiseren-bonus-cornellschema",
+    "titel": "Samenvatten, schematiseren, redigeren en synthetiseren. Bonus: Cornellschema",
+    "vak": "Schrijven",
+    "tekst": "Je traint deze vaardigheden: samenvatten, schematiseren, redigeren en synthetiseren. Bonus: Cornellschema",
+    "art": "checklist",
+    "kleur": "#dbceff",
+    "url": "samenv_schem_redig_synth_cornell_6DA/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 2,
     "id": "taal-en-context",
     "titel": "Taal en context",
     "vak": "Taalbeschouwing",
@@ -193,17 +185,6 @@
     "art": "praat",
     "kleur": "#ffdf8a",
     "url": "taal_context/index.html"
-  },
-  {
-    "jaar": 6,
-    "semester": 2,
-    "id": "taalvariatie",
-    "titel": "Taalvariatie",
-    "vak": "Taalbeschouwing",
-    "tekst": "Je leert meer over taalvariatie in alle vormen...",
-    "art": "loep",
-    "kleur": "#c7dcff",
-    "url": "taalvariatie6DA/index.html"
   },
   {
     "jaar": 6,
@@ -219,13 +200,13 @@
   {
     "jaar": 6,
     "semester": 2,
-    "id": "vergaderen",
-    "titel": "Vergaderen",
-    "vak": "Spreken",
-    "tekst": "Vergaderen: een vaardigheid apart...",
-    "art": "debat",
-    "kleur": "#fbc5d2",
-    "url": "vergaderen/index.html"
+    "id": "taalvariatie",
+    "titel": "Taalvariatie",
+    "vak": "Taalbeschouwing",
+    "tekst": "Je leert meer over taalvariatie in alle vormen...",
+    "art": "loep",
+    "kleur": "#c7dcff",
+    "url": "taalvariatie6DA/index.html"
   },
   {
     "jaar": 6,
@@ -237,5 +218,16 @@
     "art": "taal",
     "kleur": "#ffdf8a",
     "url": "woordenzinsbetekenis/index.html"
+  },
+  {
+    "jaar": 6,
+    "semester": 2,
+    "id": "vergaderen",
+    "titel": "Vergaderen",
+    "vak": "Spreken",
+    "tekst": "Vergaderen: een vaardigheid apart...",
+    "art": "debat",
+    "kleur": "#fbc5d2",
+    "url": "vergaderen/index.html"
   }
 ]
